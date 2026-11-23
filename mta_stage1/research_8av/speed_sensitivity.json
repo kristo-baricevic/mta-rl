@@ -1,0 +1,105 @@
+{
+  "results": [
+    {
+      "movement_id": "8av_arrive_berth1",
+      "scenario": "base_10mph",
+      "speed_m_s": 4.4704,
+      "speed_mph": 10.0,
+      "required_s": 88.53025015366468,
+      "shortest_published_interval_s": 60,
+      "shortfall_s": 28.53025015366468,
+      "verified_local_speed": false
+    },
+    {
+      "movement_id": "8av_arrive_berth1",
+      "scenario": "previous_5m_s_assumption",
+      "speed_m_s": 5.0,
+      "speed_mph": 11.184681460272012,
+      "required_s": 82.68656721655587,
+      "shortest_published_interval_s": 60,
+      "shortfall_s": 22.686567216555872,
+      "verified_local_speed": false
+    },
+    {
+      "movement_id": "8av_arrive_berth1",
+      "scenario": "hypothetical_15mph",
+      "speed_m_s": 6.7056,
+      "speed_mph": 15.0,
+      "required_s": 69.89480088210225,
+      "shortest_published_interval_s": 60,
+      "shortfall_s": 9.894800882102246,
+      "verified_local_speed": false
+    },
+    {
+      "movement_id": "8av_arrive_berth1",
+      "scenario": "hypothetical_20mph",
+      "speed_m_s": 8.9408,
+      "speed_mph": 20.0,
+      "required_s": 60.335376673086074,
+      "shortest_published_interval_s": 60,
+      "shortfall_s": 0.3353766730860741,
+      "verified_local_speed": false
+    },
+    {
+      "movement_id": "8av_arrive_berth1",
+      "scenario": "calculated_fit_threshold_not_a_speed_recommendation",
+      "speed_m_s": 9.047320516721882,
+      "speed_mph": 20.238279609703568,
+      "required_s": 60.0,
+      "shortest_published_interval_s": 60,
+      "shortfall_s": 0.0,
+      "verified_local_speed": false
+    },
+    {
+      "movement_id": "8av_depart_berth2",
+      "scenario": "base_10mph",
+      "speed_m_s": 4.4704,
+      "speed_mph": 10.0,
+      "required_s": 98.41247700615202,
+      "shortest_published_interval_s": 90,
+      "shortfall_s": 8.412477006152017,
+      "verified_local_speed": false
+    },
+    {
+      "movement_id": "8av_depart_berth2",
+      "scenario": "previous_5m_s_assumption",
+      "speed_m_s": 5.0,
+      "speed_mph": 11.184681460272012,
+      "required_s": 92.5525305470776,
+      "shortest_published_interval_s": 90,
+      "shortfall_s": 2.5525305470775947,
+      "verified_local_speed": false
+    },
+    {
+      "movement_id": "8av_depart_berth2",
+      "scenario": "hypothetical_15mph",
+      "speed_m_s": 6.7056,
+      "speed_mph": 15.0,
+      "required_s": 79.7053761059981,
+      "shortest_published_interval_s": 90,
+      "shortfall_s": 0,
+      "verified_local_speed": false
+    },
+    {
+      "movement_id": "8av_depart_berth2",
+      "scenario": "hypothetical_20mph",
+      "speed_m_s": 8.9408,
+      "speed_mph": 20.0,
+      "required_s": 70.11200770907587,
+      "shortest_published_interval_s": 90,
+      "shortfall_s": 0,
+      "verified_local_speed": false
+    },
+    {
+      "movement_id": "8av_depart_berth2",
+      "scenario": "calculated_fit_threshold_not_a_speed_recommendation",
+      "speed_m_s": 5.269535804178906,
+      "speed_mph": 11.787615882647875,
+      "required_s": 90.0,
+      "shortest_published_interval_s": 90,
+      "shortfall_s": 0.0,
+      "verified_local_speed": false
+    }
+  ],
+  "assumptions": "Only crossover restrictions are changed. Retain storage limit 5 m/s, 155 m clearance envelope, geometry, acceleration 1 m/s2, braking 1.1 m/s2, mainline cap 20 m/s and departure next-stop allowance 10 s. No new terminal approach restriction, brake-test maneuver, conflicts or signal delays are added. Origin preparation remains before departure. Results are optimistic model comparisons, not operational permissions."
+}

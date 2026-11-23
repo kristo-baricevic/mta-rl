@@ -1,0 +1,15 @@
+{
+  "configs/l_fleet_plan.json": "d52372b0f576351c09d36ec5b914abb73898f38f240e778ad9073ebd4339ac2a",
+  "configs/l_operating_assumptions.json": "5369a6ba81e4d27bb6176f65823a7573e467f64dc3586e845b4736f2fd127898",
+  "configs/l_speed_profiles.json": "74a3ce47b7186568f79cfdad08f67710290c2d9141bb2e2593c2b908a8ab86a9",
+  "data/l_initial_positioning.parquet": "b86b445d2e5b0300bad72ea67f8810887126e1fe7a2012517e08641d7fe469be",
+  "data/l_initial_vehicle_positions.parquet": "e965a5095cee94316c4560ee3558e4589de183325a25f5144a21b80a81afc492",
+  "data/l_november_duties.parquet": "ea21c52ba1977248c32438dd5aa67f9573ef87ebdd14f78bfa1710ed031898c3",
+  "data/l_november_vehicle_links.parquet": "d8bc4442ff52f23cd712a598ad2ba4b45f21990db1d2f884722465b70ba7d0a6",
+  "data/l_research_movements_15mph.parquet": "c61fd9acf76516b4be37f424743d576f809f7155188b5883c6bf42546e0fac32",
+  "data/l_research_service_paths.parquet": "63c1b8378650e86eee95a86c51fcd9a61c78da3f5329bc895e7f884d9ab3cf0d",
+  "data/l_review_sections.parquet": "4ce9cae9f0429689d477571b877622f88c8c29627d0fe43f29ffece38bef80a6",
+  "data/stop_times.parquet": "565c50a146be3ef51eda2ca7ebdb5c48dc61cbb14d6b72d0b8fa15cb09d22204",
+  "scripts/finish_l_inputs.py": "3d22f77e3d0b719e95a4e389d0910960c3fb5530e5f833dcbf0a4ab2b25b220a",
+  "scripts/timetable_baseline.py": "6377ac0cb22903da8be35d81ee6947b79745a39eaf5933a21fd644e820c6de3b"
+}

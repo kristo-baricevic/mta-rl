@@ -1,0 +1,9 @@
+{
+  "all_trips_complete": true,
+  "same_25_trains": true,
+  "arrivals_99pct_within_30s": false,
+  "departures_99pct_within_30s": false,
+  "worst_arrival_under_60s": false,
+  "worst_departure_under_60s": false,
+  "no_active_terminal_wait_over_30min": false
+}

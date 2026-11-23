@@ -1,0 +1,34 @@
+{
+  "base_10mph": {
+    "requested": 554,
+    "completed": 554,
+    "departures_within_one_minute": 501,
+    "departures_within_five_minutes": 553,
+    "mean_departure_delay_s": 15.182591647447662,
+    "max_departure_delay_s": 324.7347745895386,
+    "no_positive_delay": 314,
+    "within_30_seconds": 490,
+    "within_one_minute": 511,
+    "within_five_minutes": 554,
+    "mean_delay_s": 20.755947721563953,
+    "median_delay_s": 0.0,
+    "p95_delay_s": 115.1787588596344,
+    "max_delay_s": 280.7473843097687
+  },
+  "comparison_15mph": {
+    "requested": 554,
+    "completed": 554,
+    "departures_within_one_minute": 504,
+    "departures_within_five_minutes": 553,
+    "mean_departure_delay_s": 14.003074377882783,
+    "max_departure_delay_s": 319.96015906333923,
+    "no_positive_delay": 325,
+    "within_30_seconds": 499,
+    "within_one_minute": 517,
+    "within_five_minutes": 554,
+    "mean_delay_s": 14.75155213335361,
+    "median_delay_s": 0.0,
+    "p95_delay_s": 106.5044116973877,
+    "max_delay_s": 296.6274437904358
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "base_10mph": [
+    "scripts/physical_core.py"
+  ],
+  "comparison_15mph": [
+    "scripts/physical_core.py"
+  ]
+}

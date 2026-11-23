@@ -1,0 +1,26 @@
+{
+  "base_10mph": {
+    "requested": 554,
+    "completed": 554,
+    "no_positive_delay": 275,
+    "within_30_seconds": 488,
+    "within_one_minute": 508,
+    "within_five_minutes": 552,
+    "mean_delay_s": 23.522985982120254,
+    "median_delay_s": 5.750608921051025,
+    "p95_delay_s": 115.1787588596344,
+    "max_delay_s": 304.19268226623535
+  },
+  "comparison_15mph": {
+    "requested": 554,
+    "completed": 554,
+    "no_positive_delay": 378,
+    "within_30_seconds": 499,
+    "within_one_minute": 516,
+    "within_five_minutes": 554,
+    "mean_delay_s": 13.850825755174409,
+    "median_delay_s": 0.0,
+    "p95_delay_s": 106.5044116973877,
+    "max_delay_s": 296.6274437904358
+  }
+}

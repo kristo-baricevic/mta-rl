@@ -1,0 +1,42 @@
+{
+  "all_requested_trips_completed": true,
+  "all_requested_trips_retained": true,
+  "arrivals_within_five_minutes": 554,
+  "audit": {
+    "body_samples": 427261,
+    "emergency_events": [],
+    "finished_programs": 25,
+    "minimum_stopping_slack_m": -2.641026286553938e-12,
+    "motion_bounds_errors": [],
+    "occupancy_errors": [],
+    "reservation_intervals": 665109,
+    "rolling_stopped_seconds": 16591.836963176727,
+    "sample_step_s": 5,
+    "stopping_envelope_checks": 2135010,
+    "unprotected_body_samples": [],
+    "vehicles": 25
+  },
+  "completed_trips": 554,
+  "final_storage_complete": true,
+  "fleet_size": 25,
+  "hours": 24,
+  "limitations": "Synthetic operating permissions and speeds; no actual CBTC, passengers, gradients or disruptions. Long empty movements stop at intermediate station positions. No claim of real MTA capacity.",
+  "mainline_step_s": 1.0,
+  "max_completed_arrival_delay_s": 157.70567560195923,
+  "mean_completed_arrival_delay_s": 12.329702776261616,
+  "moves_started": 22945,
+  "pending_at_cutoff": 0,
+  "physical_model": "150 m trains; mainline 25 m cells and 25 m total same-track margin; yard 5 m cells and 10 m total margin, track-specific terminal locks and geometry-scoped connector conflicts, endpoint-derived yard ladder conflicts; analytical acceleration/braking; rolling mainline braking envelopes with progressive rear clearance; exclusive local switch/reversal reservations.",
+  "profile": "base_10mph",
+  "protection_wait_s": 25976.772639274597,
+  "requested_trips": 554,
+  "terminal_coordination": {
+    "completed_exits": 35,
+    "open_claims": [],
+    "pending_exit_requests": [],
+    "staged_exits": 35,
+    "staged_while_platform_occupied": 5
+  },
+  "unfinished_trips": 0,
+  "unstarted_trips": 0
+}

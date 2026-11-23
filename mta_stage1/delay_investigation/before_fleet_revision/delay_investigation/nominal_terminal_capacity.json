@@ -1,0 +1,625 @@
+{
+  "note": "Nominal planned times, not observed execution. Optimistic berth demand: omits shunt time, train clearance, and East 105 positioning. Tests the current 1000-second storage rule without changing assignments.",
+  "preparation_only": {
+    "peak_simultaneous_berths": 2,
+    "seconds_needing_more_than_two": 0
+  },
+  "with_short_layovers_in_platform": {
+    "peak_simultaneous_berths": 5,
+    "seconds_needing_more_than_two": 10140
+  },
+  "short_layovers": [
+    {
+      "vehicle": "L001",
+      "arrival_s": 1794842190,
+      "departure_s": 1794842670,
+      "gap_s": 480
+    },
+    {
+      "vehicle": "L001",
+      "arrival_s": 1794847500,
+      "departure_s": 1794848310,
+      "gap_s": 810
+    },
+    {
+      "vehicle": "L001",
+      "arrival_s": 1794871800,
+      "departure_s": 1794872460,
+      "gap_s": 660
+    },
+    {
+      "vehicle": "L002",
+      "arrival_s": 1794836100,
+      "departure_s": 1794836340,
+      "gap_s": 240
+    },
+    {
+      "vehicle": "L002",
+      "arrival_s": 1794841230,
+      "departure_s": 1794841500,
+      "gap_s": 270
+    },
+    {
+      "vehicle": "L002",
+      "arrival_s": 1794869730,
+      "departure_s": 1794870240,
+      "gap_s": 510
+    },
+    {
+      "vehicle": "L003",
+      "arrival_s": 1794831630,
+      "departure_s": 1794832440,
+      "gap_s": 810
+    },
+    {
+      "vehicle": "L003",
+      "arrival_s": 1794837150,
+      "departure_s": 1794837480,
+      "gap_s": 330
+    },
+    {
+      "vehicle": "L003",
+      "arrival_s": 1794842340,
+      "departure_s": 1794842910,
+      "gap_s": 570
+    },
+    {
+      "vehicle": "L003",
+      "arrival_s": 1794847740,
+      "departure_s": 1794848610,
+      "gap_s": 870
+    },
+    {
+      "vehicle": "L003",
+      "arrival_s": 1794866490,
+      "departure_s": 1794867360,
+      "gap_s": 870
+    },
+    {
+      "vehicle": "L003",
+      "arrival_s": 1794872010,
+      "departure_s": 1794872700,
+      "gap_s": 690
+    },
+    {
+      "vehicle": "L004",
+      "arrival_s": 1794837690,
+      "departure_s": 1794837960,
+      "gap_s": 270
+    },
+    {
+      "vehicle": "L004",
+      "arrival_s": 1794842790,
+      "departure_s": 1794843390,
+      "gap_s": 600
+    },
+    {
+      "vehicle": "L004",
+      "arrival_s": 1794848220,
+      "departure_s": 1794849210,
+      "gap_s": 990
+    },
+    {
+      "vehicle": "L004",
+      "arrival_s": 1794866970,
+      "departure_s": 1794867780,
+      "gap_s": 810
+    },
+    {
+      "vehicle": "L004",
+      "arrival_s": 1794872430,
+      "departure_s": 1794873120,
+      "gap_s": 690
+    },
+    {
+      "vehicle": "L005",
+      "arrival_s": 1794833070,
+      "departure_s": 1794833280,
+      "gap_s": 210
+    },
+    {
+      "vehicle": "L005",
+      "arrival_s": 1794841650,
+      "departure_s": 1794841950,
+      "gap_s": 300
+    },
+    {
+      "vehicle": "L005",
+      "arrival_s": 1794846780,
+      "departure_s": 1794847410,
+      "gap_s": 630
+    },
+    {
+      "vehicle": "L005",
+      "arrival_s": 1794865530,
+      "departure_s": 1794866520,
+      "gap_s": 990
+    },
+    {
+      "vehicle": "L005",
+      "arrival_s": 1794871230,
+      "departure_s": 1794871830,
+      "gap_s": 600
+    },
+    {
+      "vehicle": "L006",
+      "arrival_s": 1794838950,
+      "departure_s": 1794839220,
+      "gap_s": 270
+    },
+    {
+      "vehicle": "L006",
+      "arrival_s": 1794843990,
+      "departure_s": 1794844590,
+      "gap_s": 600
+    },
+    {
+      "vehicle": "L006",
+      "arrival_s": 1794868380,
+      "departure_s": 1794868980,
+      "gap_s": 600
+    },
+    {
+      "vehicle": "L006",
+      "arrival_s": 1794873720,
+      "departure_s": 1794874560,
+      "gap_s": 840
+    },
+    {
+      "vehicle": "L007",
+      "arrival_s": 1794834240,
+      "departure_s": 1794834720,
+      "gap_s": 480
+    },
+    {
+      "vehicle": "L007",
+      "arrival_s": 1794843030,
+      "departure_s": 1794843630,
+      "gap_s": 600
+    },
+    {
+      "vehicle": "L007",
+      "arrival_s": 1794867210,
+      "departure_s": 1794867990,
+      "gap_s": 780
+    },
+    {
+      "vehicle": "L007",
+      "arrival_s": 1794872640,
+      "departure_s": 1794873360,
+      "gap_s": 720
+    },
+    {
+      "vehicle": "L008",
+      "arrival_s": 1794839340,
+      "departure_s": 1794839640,
+      "gap_s": 300
+    },
+    {
+      "vehicle": "L008",
+      "arrival_s": 1794868860,
+      "departure_s": 1794869400,
+      "gap_s": 540
+    },
+    {
+      "vehicle": "L008",
+      "arrival_s": 1794874200,
+      "departure_s": 1794875040,
+      "gap_s": 840
+    },
+    {
+      "vehicle": "L009",
+      "arrival_s": 1794840450,
+      "departure_s": 1794840690,
+      "gap_s": 240
+    },
+    {
+      "vehicle": "L009",
+      "arrival_s": 1794845490,
+      "departure_s": 1794846030,
+      "gap_s": 540
+    },
+    {
+      "vehicle": "L009",
+      "arrival_s": 1794870150,
+      "departure_s": 1794870660,
+      "gap_s": 510
+    },
+    {
+      "vehicle": "L010",
+      "arrival_s": 1794841050,
+      "departure_s": 1794841290,
+      "gap_s": 240
+    },
+    {
+      "vehicle": "L010",
+      "arrival_s": 1794846150,
+      "departure_s": 1794846810,
+      "gap_s": 660
+    },
+    {
+      "vehicle": "L010",
+      "arrival_s": 1794870780,
+      "departure_s": 1794871350,
+      "gap_s": 570
+    },
+    {
+      "vehicle": "L011",
+      "arrival_s": 1794833670,
+      "departure_s": 1794833970,
+      "gap_s": 300
+    },
+    {
+      "vehicle": "L011",
+      "arrival_s": 1794838770,
+      "departure_s": 1794839010,
+      "gap_s": 240
+    },
+    {
+      "vehicle": "L011",
+      "arrival_s": 1794843780,
+      "departure_s": 1794844350,
+      "gap_s": 570
+    },
+    {
+      "vehicle": "L011",
+      "arrival_s": 1794873480,
+      "departure_s": 1794874320,
+      "gap_s": 840
+    },
+    {
+      "vehicle": "L012",
+      "arrival_s": 1794834930,
+      "departure_s": 1794835200,
+      "gap_s": 270
+    },
+    {
+      "vehicle": "L012",
+      "arrival_s": 1794840030,
+      "departure_s": 1794840270,
+      "gap_s": 240
+    },
+    {
+      "vehicle": "L012",
+      "arrival_s": 1794845040,
+      "departure_s": 1794845550,
+      "gap_s": 510
+    },
+    {
+      "vehicle": "L012",
+      "arrival_s": 1794869520,
+      "departure_s": 1794870030,
+      "gap_s": 510
+    },
+    {
+      "vehicle": "L013",
+      "arrival_s": 1794835410,
+      "departure_s": 1794835650,
+      "gap_s": 240
+    },
+    {
+      "vehicle": "L013",
+      "arrival_s": 1794840660,
+      "departure_s": 1794840900,
+      "gap_s": 240
+    },
+    {
+      "vehicle": "L013",
+      "arrival_s": 1794845730,
+      "departure_s": 1794846270,
+      "gap_s": 540
+    },
+    {
+      "vehicle": "L013",
+      "arrival_s": 1794870360,
+      "departure_s": 1794870870,
+      "gap_s": 510
+    },
+    {
+      "vehicle": "L014",
+      "arrival_s": 1794836970,
+      "departure_s": 1794837210,
+      "gap_s": 240
+    },
+    {
+      "vehicle": "L014",
+      "arrival_s": 1794842070,
+      "departure_s": 1794842430,
+      "gap_s": 360
+    },
+    {
+      "vehicle": "L014",
+      "arrival_s": 1794847260,
+      "departure_s": 1794848010,
+      "gap_s": 750
+    },
+    {
+      "vehicle": "L014",
+      "arrival_s": 1794866010,
+      "departure_s": 1794866940,
+      "gap_s": 930
+    },
+    {
+      "vehicle": "L014",
+      "arrival_s": 1794871590,
+      "departure_s": 1794872250,
+      "gap_s": 660
+    },
+    {
+      "vehicle": "L015",
+      "arrival_s": 1794834630,
+      "departure_s": 1794834900,
+      "gap_s": 270
+    },
+    {
+      "vehicle": "L015",
+      "arrival_s": 1794839610,
+      "departure_s": 1794839850,
+      "gap_s": 240
+    },
+    {
+      "vehicle": "L015",
+      "arrival_s": 1794844620,
+      "departure_s": 1794845070,
+      "gap_s": 450
+    },
+    {
+      "vehicle": "L015",
+      "arrival_s": 1794869070,
+      "departure_s": 1794869610,
+      "gap_s": 540
+    },
+    {
+      "vehicle": "L015",
+      "arrival_s": 1794874320,
+      "departure_s": 1794875280,
+      "gap_s": 960
+    },
+    {
+      "vehicle": "L016",
+      "arrival_s": 1794839820,
+      "departure_s": 1794840060,
+      "gap_s": 240
+    },
+    {
+      "vehicle": "L016",
+      "arrival_s": 1794844830,
+      "departure_s": 1794845310,
+      "gap_s": 480
+    },
+    {
+      "vehicle": "L016",
+      "arrival_s": 1794869310,
+      "departure_s": 1794869820,
+      "gap_s": 510
+    },
+    {
+      "vehicle": "L016",
+      "arrival_s": 1794874530,
+      "departure_s": 1794875520,
+      "gap_s": 990
+    },
+    {
+      "vehicle": "L017",
+      "arrival_s": 1794832350,
+      "departure_s": 1794832800,
+      "gap_s": 450
+    },
+    {
+      "vehicle": "L017",
+      "arrival_s": 1794837510,
+      "departure_s": 1794837750,
+      "gap_s": 240
+    },
+    {
+      "vehicle": "L017",
+      "arrival_s": 1794842550,
+      "departure_s": 1794843150,
+      "gap_s": 600
+    },
+    {
+      "vehicle": "L017",
+      "arrival_s": 1794847980,
+      "departure_s": 1794848910,
+      "gap_s": 930
+    },
+    {
+      "vehicle": "L017",
+      "arrival_s": 1794866700,
+      "departure_s": 1794867570,
+      "gap_s": 870
+    },
+    {
+      "vehicle": "L017",
+      "arrival_s": 1794872220,
+      "departure_s": 1794872910,
+      "gap_s": 690
+    },
+    {
+      "vehicle": "L018",
+      "arrival_s": 1794833430,
+      "departure_s": 1794833670,
+      "gap_s": 240
+    },
+    {
+      "vehicle": "L018",
+      "arrival_s": 1794838410,
+      "departure_s": 1794838770,
+      "gap_s": 360
+    },
+    {
+      "vehicle": "L018",
+      "arrival_s": 1794843600,
+      "departure_s": 1794844110,
+      "gap_s": 510
+    },
+    {
+      "vehicle": "L018",
+      "arrival_s": 1794867930,
+      "departure_s": 1794868620,
+      "gap_s": 690
+    },
+    {
+      "vehicle": "L018",
+      "arrival_s": 1794873270,
+      "departure_s": 1794874080,
+      "gap_s": 810
+    },
+    {
+      "vehicle": "L019",
+      "arrival_s": 1794837870,
+      "departure_s": 1794838260,
+      "gap_s": 390
+    },
+    {
+      "vehicle": "L019",
+      "arrival_s": 1794867690,
+      "departure_s": 1794868410,
+      "gap_s": 720
+    },
+    {
+      "vehicle": "L019",
+      "arrival_s": 1794873060,
+      "departure_s": 1794873840,
+      "gap_s": 780
+    },
+    {
+      "vehicle": "L020",
+      "arrival_s": 1794835620,
+      "departure_s": 1794835890,
+      "gap_s": 270
+    },
+    {
+      "vehicle": "L020",
+      "arrival_s": 1794840810,
+      "departure_s": 1794841080,
+      "gap_s": 270
+    },
+    {
+      "vehicle": "L020",
+      "arrival_s": 1794845910,
+      "departure_s": 1794846510,
+      "gap_s": 600
+    },
+    {
+      "vehicle": "L020",
+      "arrival_s": 1794870570,
+      "departure_s": 1794871110,
+      "gap_s": 540
+    },
+    {
+      "vehicle": "L021",
+      "arrival_s": 1794836580,
+      "departure_s": 1794836970,
+      "gap_s": 390
+    },
+    {
+      "vehicle": "L021",
+      "arrival_s": 1794841860,
+      "departure_s": 1794842190,
+      "gap_s": 330
+    },
+    {
+      "vehicle": "L021",
+      "arrival_s": 1794847020,
+      "departure_s": 1794847710,
+      "gap_s": 690
+    },
+    {
+      "vehicle": "L021",
+      "arrival_s": 1794865770,
+      "departure_s": 1794866730,
+      "gap_s": 960
+    },
+    {
+      "vehicle": "L021",
+      "arrival_s": 1794871470,
+      "departure_s": 1794872040,
+      "gap_s": 570
+    },
+    {
+      "vehicle": "L022",
+      "arrival_s": 1794838230,
+      "departure_s": 1794838530,
+      "gap_s": 300
+    },
+    {
+      "vehicle": "L022",
+      "arrival_s": 1794843390,
+      "departure_s": 1794843870,
+      "gap_s": 480
+    },
+    {
+      "vehicle": "L022",
+      "arrival_s": 1794867480,
+      "departure_s": 1794868200,
+      "gap_s": 720
+    },
+    {
+      "vehicle": "L022",
+      "arrival_s": 1794872850,
+      "departure_s": 1794873600,
+      "gap_s": 750
+    },
+    {
+      "vehicle": "L023",
+      "arrival_s": 1794839130,
+      "departure_s": 1794839430,
+      "gap_s": 300
+    },
+    {
+      "vehicle": "L023",
+      "arrival_s": 1794844230,
+      "departure_s": 1794844830,
+      "gap_s": 600
+    },
+    {
+      "vehicle": "L023",
+      "arrival_s": 1794868650,
+      "departure_s": 1794869190,
+      "gap_s": 540
+    },
+    {
+      "vehicle": "L023",
+      "arrival_s": 1794873960,
+      "departure_s": 1794874800,
+      "gap_s": 840
+    },
+    {
+      "vehicle": "L024",
+      "arrival_s": 1794840180,
+      "departure_s": 1794840510,
+      "gap_s": 330
+    },
+    {
+      "vehicle": "L024",
+      "arrival_s": 1794845280,
+      "departure_s": 1794845790,
+      "gap_s": 510
+    },
+    {
+      "vehicle": "L024",
+      "arrival_s": 1794869940,
+      "departure_s": 1794870450,
+      "gap_s": 510
+    },
+    {
+      "vehicle": "L025",
+      "arrival_s": 1794841410,
+      "departure_s": 1794841740,
+      "gap_s": 330
+    },
+    {
+      "vehicle": "L025",
+      "arrival_s": 1794846570,
+      "departure_s": 1794847110,
+      "gap_s": 540
+    },
+    {
+      "vehicle": "L025",
+      "arrival_s": 1794870990,
+      "departure_s": 1794871590,
+      "gap_s": 600
+    }
+  ]
+}

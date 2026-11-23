@@ -1,0 +1,82 @@
+[
+  {
+    "age": 1794712481.6354167,
+    "blockers": {
+      "L001": {
+        "earliest": 1794719190,
+        "pending_label": "service:2026-11-15|BFA26GEN-L028-Sunday-00_000650_L..N21R:0",
+        "position": [
+          "BMT-Q-1::part0",
+          16380.237541771658
+        ]
+      }
+    },
+    "label": "initial_myrtle_storage2_to_canarsie",
+    "time": 1794714282.1212645,
+    "vehicle": "L024"
+  },
+  {
+    "age": 1794887241.2540257,
+    "blockers": {
+      "L004": {
+        "earliest": null,
+        "pending_label": "moving_or_finished",
+        "position": [
+          "BMT-Q-2::part0",
+          16399.269695560935
+        ]
+      }
+    },
+    "label": "putin_10_canarsie:stage",
+    "time": 1794889041.369077,
+    "vehicle": "L008"
+  },
+  {
+    "age": 1794887849.3530025,
+    "blockers": {
+      "L010": {
+        "earliest": null,
+        "pending_label": "moving_or_finished",
+        "position": [
+          "BMT-Q-2::part0",
+          16399.269695560935
+        ]
+      }
+    },
+    "label": "putin_16_canarsie:stage",
+    "time": 1794889649.7245493,
+    "vehicle": "L011"
+  },
+  {
+    "age": 1794888440.3469915,
+    "blockers": {
+      "L008": {
+        "earliest": null,
+        "pending_label": "moving_or_finished",
+        "position": [
+          "BMT-AY-10::part0",
+          187.85270558300184
+        ]
+      }
+    },
+    "label": "putin_11_canarsie:stage",
+    "time": 1794890241.2978776,
+    "vehicle": "L018"
+  },
+  {
+    "age": 1794889642.090113,
+    "blockers": {
+      "L019": {
+        "earliest": null,
+        "pending_label": "moving_or_finished",
+        "position": [
+          "BMT-AY-18::part0",
+          118.77362910545492
+        ]
+      }
+    },
+    "label": "putin_13_canarsie:stage",
+    "time": 1794891442.3179464,
+    "vehicle": "L024"
+  }
+]

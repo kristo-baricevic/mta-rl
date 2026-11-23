@@ -1,0 +1,298 @@
+"""Conservative exclusive-track simulator with continuous analytical motion.
+
+Open-mainline motion uses rolling braking envelopes when enabled. Junction
+movements reserve a clear exit. This is research protection, not actual CBTC.
+"""
+from dataclasses import dataclass
+from collections import defaultdict
+import heapq, math,copy,bisect
+
+class Motion:
+    def __init__(self,segments,acceleration=1.,braking=1.1):
+        speeds=[0.]+[min(a['speed_cap_m_s'],b['speed_cap_m_s']) for a,b in zip(segments,segments[1:])]+[0.]
+        for i,s in enumerate(segments):speeds[i+1]=min(speeds[i+1],math.sqrt(speeds[i]**2+2*acceleration*s['length_m']))
+        for i in range(len(segments)-1,-1,-1):speeds[i]=min(speeds[i],math.sqrt(speeds[i+1]**2+2*braking*segments[i]['length_m']))
+        self.pieces=[];t=x=0.
+        for i,s in enumerate(segments):
+            u,v=speeds[i:i+2];d=s['length_m']
+            peak=min(s['speed_cap_m_s'],math.sqrt((2*acceleration*braking*d+braking*u*u+acceleration*v*v)/(acceleration+braking)))
+            da=(peak*peak-u*u)/(2*acceleration);db=(peak*peak-v*v)/(2*braking)
+            for dt,a,initial in [((peak-u)/acceleration,acceleration,u),(max(0,d-da-db)/peak,0,peak),((peak-v)/braking,-braking,peak)]:
+                if dt>1e-10:self.pieces.append((t,t+dt,x,initial,a));x+=initial*dt+.5*a*dt*dt;t+=dt
+        self.duration=t;self.distance=sum(s['length_m'] for s in segments)
+    def at(self,t):
+        if t>=self.duration-1e-9:return self.distance,0.
+        if t<=0:return 0.,0.
+        for a,b,x,v,acc in self.pieces:
+            if t<=b:
+                dt=t-a;return x+v*dt+.5*acc*dt*dt,max(0,v+acc*dt)
+        raise AssertionError(t)
+    def time_at(self,distance):
+        if distance<=0:return 0.
+        if distance>=self.distance:return self.duration
+        lo,hi=0.,self.duration
+        for _ in range(45):
+            mid=(lo+hi)/2
+            if self.at(mid)[0]<distance:lo=mid
+            else:hi=mid
+        return hi
+
+class Protection:
+    def __init__(self,lengths,groups,length=150,margin=25,cell=25):
+        self.lengths=lengths;self.groups=groups;self.length=length;self.margin=margin;self.cell=cell
+        self.owner={};self.held=defaultdict(set);self.opened={};self.intervals=[];self.now=0.
+    def cell_for(self,part):return min(5,self.cell) if part.startswith('BMT-AY-') else self.cell
+    def margin_for(self,part):return min(10,self.margin) if part.startswith('BMT-AY-') else self.margin
+    def interval_resources(self,part,lo,hi,margin=True):
+        result=set();pad=self.margin_for(part)/2 if margin else 0;cell=self.cell_for(part)
+        lo_cell=max(0,lo-pad);hi_cell=min(self.lengths[part],hi+pad)
+        for i in range(int(lo_cell//cell),int(max(lo_cell,hi_cell-1e-8)//cell)+1):result.add(('cell',part,i))
+        for name,g in self.groups.items():
+            if part in g['parts'] or (part in g['mainline_intervals_m'] and lo<g['mainline_intervals_m'][part][1]-1e-8 and hi>g['mainline_intervals_m'][part][0]+1e-8):
+                if g.get('separate_parallel_tracks'):
+                    # Straight movements lock their own track. Any connector
+                    # locks its connected/crossed tracks (all tracks if unspecified).
+                    lanes=g.get('connector_lanes',{}).get(part,g['mainline_intervals_m']) if part in g['parts'] else [part]
+                    result.update(('switch',name,lane) for lane in lanes)
+                else:result.add(('switch',name))
+        return result
+    def parked(self,part,centre):
+        h=self.length/2
+        assert centre-h>=-1e-6 and centre+h<=self.lengths[part]+1e-6,(part,centre)
+        return self.interval_resources(part,centre-h,centre+h)
+    def can_acquire(self,vehicle,resources):return all(self.owner.get(r,vehicle)==vehicle for r in resources)
+    def acquire(self,vehicle,resources):
+        assert self.can_acquire(vehicle,resources),(vehicle,[(r,self.owner[r]) for r in resources if r in self.owner and self.owner[r]!=vehicle][:3])
+        for r in resources:
+            if r not in self.owner:self.opened[r]=(self.now,vehicle)
+            self.owner[r]=vehicle;self.held[vehicle].add(r)
+    def release_except(self,vehicle,keep):
+        for r in self.held[vehicle]-set(keep):
+            start,v=self.opened.pop(r);self.intervals.append((r,start,self.now,v));del self.owner[r]
+        self.held[vehicle].intersection_update(keep)
+    def park(self,vehicle,part,centre):
+        keep=self.parked(part,centre);self.acquire(vehicle,keep);self.release_except(vehicle,keep)
+    def remove(self,vehicle):self.release_except(vehicle,set())
+
+class Route:
+    def __init__(self,segments,protection):
+        self.segments=segments;self.p=protection;self.spans={};self.distance=sum(s['length_m'] for s in segments)
+        self.start=(segments[0]['part_id'],segments[0]['from_m']);self.end=(segments[-1]['part_id'],segments[-1]['to_m'])
+        cursor=0.;h=protection.length/2
+        for j,s in enumerate(segments):
+            part=s['part_id'];a=s['from_m'];b=s['to_m'];direction=1 if b>a else -1
+            lo,hi=sorted((a,b))
+            # Extend the selected route at both stopping positions for the body.
+            if j==0:
+                tail=a-direction*h;lo=min(lo,tail);hi=max(hi,tail)
+            if j==len(segments)-1:
+                front=b+direction*h;lo=min(lo,front);hi=max(hi,front)
+            lo=max(0,lo);hi=min(protection.lengths[part],hi)
+            resources=protection.interval_resources(part,lo,hi)
+            for r in resources:
+                if r[0]=='cell':
+                    cell=protection.cell_for(part);rl,rh=r[2]*cell,(r[2]+1)*cell;pad=h+protection.margin_for(part)/2
+                else:
+                    g=protection.groups[r[1]];rl,rh=g['mainline_intervals_m'].get(part,(0,protection.lengths[part]));pad=h
+                    # A route can leave this track before the junction's full
+                    # coordinate interval ends. Project only the portion used
+                    # by this route, then include rear clearance. Otherwise an
+                    # unused continuation can hold the switch through a later
+                    # yard reversal even after the whole train has cleared it.
+                    rl=max(rl,lo);rh=min(rh,hi)
+                x,y=sorted((cursor+direction*(rl-a),cursor+direction*(rh-a)))
+                enter,leave=x-pad,y+pad
+                prev=self.spans.get(r,(enter,leave));self.spans[r]=(min(prev[0],enter),max(prev[1],leave))
+            cursor+=s['length_m']
+        self.resources=set(self.spans)|protection.parked(*self.start)|protection.parked(*self.end)
+    def remaining(self,distance):return {r for r,(_,end) in self.spans.items() if end>=distance-1e-7}|self.p.parked(*self.end)
+    def point_at(self,distance):
+        cursor=0
+        for s in self.segments:
+            if distance<=cursor+s['length_m']+1e-8:
+                return s['part_id'],s['from_m']+(1 if s['to_m']>s['from_m'] else -1)*max(0,min(s['length_m'],distance-cursor))
+            cursor+=s['length_m']
+        return self.end
+    def body_resources(self,distance):
+        # Independently intersect the train body with each selected track piece.
+        cursor=0.;h=self.p.length/2;result=set()
+        for i,s in enumerate(self.segments):
+            a=cursor-h if i==0 else cursor
+            b=cursor+s['length_m']+(h if i==len(self.segments)-1 else 0)
+            lo=max(a,distance-h);hi=min(b,distance+h)
+            if hi-lo>1e-7:
+                direction=1 if s['to_m']>s['from_m'] else -1
+                x=s['from_m']+direction*(lo-cursor);y=s['from_m']+direction*(hi-cursor)
+                result.update(self.p.interval_resources(s['part_id'],min(x,y),max(x,y),margin=False))
+            cursor+=s['length_m']
+        return result
+
+@dataclass
+class Task:
+    label:str
+    alternatives:list
+    earliest:float
+    target:float|None=None
+    allow_terminal_storage_fallback:bool=False
+    preferred_choice:int|None=None
+    preferred_wait_s:float=0.
+
+class Engine:
+    def __init__(self,protection,start,rolling_parts=None,step_s=1.):
+        self.p=protection;self.now=start;self.p.now=start;self.positions={};self.programs={};self.pending={};self.events=[];self.serial=0
+        self.moves=[];self.trajectories=[];self.completed=set();self.waits=[];self.cursor='';self.motion_checks=0;self.pending_routes={};self.initial_positions={}
+        self.blocked_details=[];self.logged_blocks=set();self.started=False
+        self.coordinator=None
+        self.pending_durations={}
+        from rolling_motion import Rolling
+        self.rolling=Rolling(self,rolling_parts) if rolling_parts else None
+        assert 0<step_s<=1
+        self.step_s=step_s
+    def event(self,time,priority,kind,vehicle,payload):
+        self.serial+=1;heapq.heappush(self.events,(time,priority,vehicle,self.serial,kind,payload))
+    def add(self,vehicle,program,part,centre):
+        assert not self.started,'The fleet is fixed before simulation starts'
+        assert vehicle not in self.programs,'A physical vehicle may be created only once at initialization'
+        self.initial_positions[vehicle]=(part,centre)
+        self.p.park(vehicle,part,centre);self.positions[vehicle]=(part,centre);self.programs[vehicle]=program;self.next(vehicle,None)
+    def next(self,vehicle,value):
+        try:task=self.programs[vehicle].send(value)
+        except StopIteration:self.completed.add(vehicle);return
+        assert task.alternatives
+        task=copy.deepcopy(task)
+        preparation=max(phases[0].get('pause_before_s',0) for phases in task.alternatives)
+        task.earliest=max(task.earliest,self.now+preparation)
+        for phases in task.alternatives:phases[0]['pause_before_s']=0
+        assert task.preferred_wait_s>=0
+        self.pending[vehicle]=(task,max(self.now,task.earliest))
+        self.pending_routes[vehicle]=[[Route(p['segments'],self.p) for p in phases] for phases in task.alternatives]
+        if task.target is not None and len(task.alternatives)>1:
+            self.pending_durations[vehicle]=[sum(Motion(p['segments']).duration+p.get('pause_before_s',0)
+                for p in phases) for phases in task.alternatives]
+        if task.earliest>self.now:self.event(task.earliest,2,'wake',vehicle,None)
+        if task.preferred_choice is not None and task.preferred_wait_s:
+            assert 0<=task.preferred_choice<len(task.alternatives)
+            self.event(max(self.now,task.earliest)+task.preferred_wait_s,2,'wake',vehicle,None)
+    def dispatch(self):
+        order=sorted(self.pending,key=lambda v:(self.pending[v][1],v<=self.cursor,v))
+        for v in order:
+            task,age=self.pending[v]
+            if task.earliest>self.now+1e-8:continue
+            if self.now-age>1800 and (v,task.label) not in self.logged_blocks and len(self.blocked_details)<100:
+                blockers={self.p.owner[r] for routes in self.pending_routes[v] for route in routes for r in route.resources if r in self.p.owner and self.p.owner[r]!=v}
+                self.blocked_details.append(dict(time=self.now,vehicle=v,label=task.label,age=age,blockers={b:dict(position=self.positions[b],pending_label=self.pending[b][0].label if b in self.pending else 'moving_or_finished',earliest=self.pending[b][0].earliest if b in self.pending else None) for b in blockers}))
+                self.logged_blocks.add((v,task.label))
+            choices=range(len(task.alternatives))
+            if task.target is not None and len(task.alternatives)>1:
+                # Prefer an available path that can meet the arrival time.
+                # Preserve the original order when both can do so. This uses
+                # only present time and prescribed speeds, not future traffic.
+                choices=sorted(choices,key=lambda i:(task.preferred_choice is not None and i!=task.preferred_choice,
+                    max(0.,self.now+self.pending_durations[v][i]-task.target),i))
+            for choice in choices:
+                if (task.preferred_choice is not None and choice!=task.preferred_choice
+                        and self.now<age+task.preferred_wait_s-1e-8):continue
+                phases=task.alternatives[choice]
+                routes=self.pending_routes[v][choice]
+                assert routes[0].start[0]==self.positions[v][0] and abs(routes[0].start[1]-self.positions[v][1])<1e-5,(v,task.label,routes[0].start,self.positions[v])
+                for a,b in zip(routes,routes[1:]):assert a.end[0]==b.start[0] and abs(a.end[1]-b.start[1])<1e-5
+                if self.coordinator and not self.coordinator.permits(v,task,routes):continue
+                if self.rolling and self.rolling.eligible(task,phases,routes[0]):
+                    self.rolling.start(v,task,age,routes[0]);del self.pending[v];self.cursor=v
+                    break
+                needed=set().union(*(r.resources for r in routes))
+                if not self.p.can_acquire(v,needed):continue
+                self.p.acquire(v,needed);del self.pending[v];self.cursor=v
+                if self.coordinator:self.coordinator.started(v,task)
+                self.waits.append(dict(vehicle_id=v,label=task.label,requested_s=age,granted_s=self.now,wait_s=self.now-age))
+                time=self.now;first_motion=None
+                for i,(phase,route) in enumerate(zip(phases,routes)):
+                    time+=phase.get('pause_before_s',0)
+                    if first_motion is None:first_motion=time
+                    fraction=1.
+                    if task.target is not None and len(phases)==1:
+                        for f in [.25,.5,.75,1.]:
+                            trial=Motion([dict(s,speed_cap_m_s=s['speed_cap_m_s']*f) for s in route.segments])
+                            if time+trial.duration<=task.target+1e-8:fraction=f;break
+                    motion=Motion([dict(s,speed_cap_m_s=s['speed_cap_m_s']*fraction) for s in route.segments])
+                    self.trajectories.append((v,time,time+motion.duration,route,motion))
+                    future=set().union(*(r.resources for r in routes[i+1:]))|self.p.parked(*routes[-1].end)
+                    for resource,(_,leave) in route.spans.items():
+                        if resource not in future and 0<leave<route.distance-1e-6:
+                            self.event(time+motion.time_at(leave)+1e-7,0,'release',v,resource)
+                    time+=motion.duration
+                record=dict(vehicle_id=v,label=task.label,start_s=self.now,motion_start_s=first_motion,end_s=time,choice=choice)
+                self.moves.append(record)
+                self.event(time,1,'finish',v,(routes[-1].end,record))
+                break
+            else:
+                if task.allow_terminal_storage_fallback:
+                    # Storage may fill while this final parking request waits.
+                    # Stay at the existing terminal berth only when every yard
+                    # destination is occupied by a train whose program is done.
+                    owners=[{self.p.owner[r] for r in self.p.parked(*routes[-1].end)
+                             if r in self.p.owner and self.p.owner[r]!=v}
+                            for routes in self.pending_routes[v]]
+                    if owners and all(o and o<=self.completed for o in owners):
+                        del self.pending[v]
+                        self.next(v,None)
+    def run(self,until):
+        assert until>=self.now
+        self.started=True
+        self.dispatch()
+        while self.now<until:
+            time=min(until,self.events[0][0] if self.events else until)
+            active=self.rolling and self.rolling.states
+            if active:time=min(time,self.now+self.step_s)
+            updates=self.rolling.advance(time-self.now) if active and time>self.now else []
+            self.now=time;self.p.now=time
+            if updates:self.rolling.finish_step(updates)
+            batch=[]
+            while self.events and self.events[0][0]<=time+1e-8:batch.append(heapq.heappop(self.events))
+            for _,_,v,_,kind,payload in batch:
+                if kind=='release':self.p.release_except(v,self.p.held[v]-{payload})
+                elif kind=='finish':
+                    endpoint,record=payload;self.positions[v]=endpoint;self.p.park(v,*endpoint);self.next(v,record)
+                elif kind=='emergency_stop':
+                    assert self.rolling
+                    self.rolling.stop(v,**payload)
+            self.dispatch()
+        self.now=until;self.p.now=until
+    def audit(self):
+        grouped=defaultdict(list)
+        for r,a,b,v in self.p.intervals:grouped[r].append((a,b,v))
+        for r,(a,v) in self.p.opened.items():grouped[r].append((a,self.now,v))
+        errors=[]
+        for resource,rows in grouped.items():
+            rows.sort()
+            for a,b in zip(rows,rows[1:]):
+                if a[1]>b[0]+1e-8 and a[2]!=b[2]:errors.append((resource,a,b))
+        return dict(occupancy_errors=errors,reservation_intervals=sum(map(len,grouped.values())),vehicles=len(self.positions),finished_programs=len(self.completed))
+
+    def position_at(self,vehicle,time):
+        relevant=[r for r in self.trajectories if r[0]==vehicle and r[1]<=time]
+        if not relevant:return self.initial_positions[vehicle]
+        _,a,b,route,motion=relevant[-1]
+        return route.point_at(motion.at(min(time-a,b-a))[0])
+
+    def check_body_coverage(self,step=5):
+        histories=defaultdict(list)
+        for r,a,b,v in self.p.intervals:histories[r].append((a,b,v))
+        for r,(a,v) in self.p.opened.items():histories[r].append((a,self.now,v))
+        for rows in histories.values():rows.sort()
+        starts={r:[x[0] for x in rows] for r,rows in histories.items()}
+        errors=[];samples=0;speed_errors=[]
+        for v,a,b,route,motion in self.trajectories:
+            if a>self.now:continue
+            duration=min(b,self.now)-a
+            times={0.,duration}|{min(duration,i*step) for i in range(int(duration/step)+1)}
+            # Include every acceleration/cruise/braking boundary as well.
+            times|={t for piece in motion.pieces for t in piece[:2] if 0<=t<=duration}
+            for dt in sorted(times):
+                t=a+dt;x,speed=motion.at(dt);samples+=1
+                for resource in route.body_resources(x):
+                    rows=histories[resource];index=bisect.bisect_right(starts[resource],t+1e-7)-1
+                    if index<0 or rows[index][2]!=v or rows[index][1]<t-1e-6:
+                        if len(errors)<10:errors.append((v,t,resource))
+                if speed<0 or x<0 or x>route.distance+1e-6:speed_errors.append((v,t,x,speed))
+        return dict(sample_step_s=step,body_samples=samples,unprotected_body_samples=errors,motion_bounds_errors=speed_errors)

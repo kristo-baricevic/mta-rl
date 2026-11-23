@@ -1,0 +1,26 @@
+vehicle_id,part_id,centre_m,location,orientation,release_rule
+L001,BMT-Q-1::part0,16380.237541771658,canarsie_berth1,S,Reverse using the same-berth departure path; retain this vehicle identity.
+L002,BMT-Q-2::part0,16399.269695560935,canarsie_berth2,S,Reverse using the same-berth departure path; retain this vehicle identity.
+L003,BMT-AY-10::part0,187.85270558300186,BMT-AY-10::part0,toward_buffer,putin_10_canarsie
+L004,BMT-AY-11::part0,169.63346127169405,BMT-AY-11::part0,toward_buffer,putin_11_canarsie
+L005,BMT-AY-12::part0,101.64635679781946,BMT-AY-12::part0,toward_buffer,putin_12_canarsie
+L006,BMT-AY-13::part0,137.62429229791394,BMT-AY-13::part0,toward_buffer,putin_13_canarsie
+L007,BMT-AY-14::part0,94.55670499799626,BMT-AY-14::part0,toward_buffer,putin_14_canarsie
+L008,BMT-AY-15::part0,168.31882046907626,BMT-AY-15::part0,toward_buffer,putin_15_canarsie
+L009,BMT-AY-16::part0,223.08182164618466,BMT-AY-16::part0,toward_buffer,putin_16_canarsie
+L010,BMT-AY-17::part0,140.1988785816528,BMT-AY-17::part0,toward_buffer,putin_17_canarsie
+L011,BMT-AY-18::part0,118.77362910545494,BMT-AY-18::part0,toward_buffer,putin_18_canarsie
+L012,BMT-AY-19::part0,140.15790824688972,BMT-AY-19::part0,toward_buffer,putin_19_canarsie
+L013,BMT-AY-20::part0,118.13969313319302,BMT-AY-20::part0,toward_buffer,putin_20_canarsie
+L014,BMT-AY-21::part0,144.4969737467037,BMT-AY-21::part0,toward_buffer,putin_21_canarsie
+L015,BMT-AY-22::part0,163.2987977069616,BMT-AY-22::part0,toward_buffer,putin_22_canarsie
+L016,BMT-AY-3::part0,182.18009301693172,BMT-AY-3::part0,toward_buffer,putin_3_canarsie
+L017,BMT-AY-4::part0,164.2284570436094,BMT-AY-4::part0,toward_buffer,putin_4_canarsie
+L018,BMT-AY-5::part0,143.4564109175753,BMT-AY-5::part0,toward_buffer,putin_5_canarsie
+L019,BMT-AY-6::part0,203.90910040120525,BMT-AY-6::part0,toward_buffer,putin_6_canarsie
+L020,BMT-AY-7::part0,140.92716124275924,BMT-AY-7::part0,toward_buffer,putin_7_canarsie
+L021,BMT-AY-8::part0,120.82689309531762,BMT-AY-8::part0,toward_buffer,putin_8_canarsie
+L022,BMT-AY-9::part0,172.31003494346388,BMT-AY-9::part0,toward_buffer,putin_9_canarsie
+L023,BMT-Q-3/4::part0,135.70598214196647,initial_8av_storage_to_canarsie,S,initial_8av_storage_to_canarsie
+L024,BMT-Q-3/4::part1,350.0,initial_myrtle_storage2_to_canarsie,S,initial_myrtle_storage2_to_canarsie
+L025,BMT-Q-3/4::part1,149.75728427038405,initial_myrtle_storage1_to_canarsie,S,initial_myrtle_storage1_to_canarsie

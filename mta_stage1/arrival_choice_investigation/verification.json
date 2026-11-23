@@ -1,0 +1,13 @@
+{
+  "current_input_and_runtime_hashes_match": true,
+  "checked_canarsie_claims": {
+    "base_10mph_24h": 35,
+    "comparison_15mph_24h": 35,
+    "base_10mph_24h_step0.5s": 35
+  },
+  "half_second_trips": 554,
+  "half_second_zero_delay_arrivals": 410,
+  "mean_absolute_arrival_difference_s": 0.004290866507519884,
+  "max_absolute_arrival_difference_s": 0.5,
+  "all_half_second_trips_completed": true
+}

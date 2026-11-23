@@ -1,0 +1,11 @@
+movement_id,scenario,speed_m_s,speed_mph,required_s,shortest_published_interval_s,shortfall_s,verified_local_speed
+8av_arrive_berth1,base_10mph,4.4704,10.0,88.53025015366468,60,28.53025015366468,False
+8av_arrive_berth1,previous_5m_s_assumption,5.0,11.184681460272012,82.68656721655587,60,22.686567216555872,False
+8av_arrive_berth1,hypothetical_15mph,6.7056,15.0,69.89480088210225,60,9.894800882102246,False
+8av_arrive_berth1,hypothetical_20mph,8.9408,20.0,60.335376673086074,60,0.3353766730860741,False
+8av_arrive_berth1,calculated_fit_threshold_not_a_speed_recommendation,9.047320516721882,20.238279609703568,60.0,60,0.0,False
+8av_depart_berth2,base_10mph,4.4704,10.0,98.41247700615202,90,8.412477006152017,False
+8av_depart_berth2,previous_5m_s_assumption,5.0,11.184681460272012,92.5525305470776,90,2.5525305470775947,False
+8av_depart_berth2,hypothetical_15mph,6.7056,15.0,79.7053761059981,90,0,False
+8av_depart_berth2,hypothetical_20mph,8.9408,20.0,70.11200770907587,90,0,False
+8av_depart_berth2,calculated_fit_threshold_not_a_speed_recommendation,5.269535804178906,11.787615882647875,90.0,90,0.0,False

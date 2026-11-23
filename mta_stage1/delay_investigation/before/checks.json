@@ -1,0 +1,118 @@
+{
+  "L_completion_checks": {
+    "all_24h_requested_trips_physically_completed": true,
+    "all_five_patterns_have_prescribed_movement_rules": true,
+    "all_terminal_variants_fit_published_intervals": false,
+    "assumptions_distinguished_from_NYCT_permissions": true,
+    "east105_starts_require_empty_positioning": true,
+    "finite_fleet_assigned_to_every_requested_trip": true,
+    "initial_25_vehicles_have_distinct_fitting_positions": true,
+    "joint_terminal_yard_and_mainline_timing_simulated": true,
+    "movement_endpoint_continuity_and_junction_angles_checked": true,
+    "myrtle_reversal_has_full_train_clearance": true,
+    "nominal_timetable_performance_verified": false,
+    "nominal_vehicle_duties_do_not_overlap": true,
+    "terminal_berth_arrival_departure_paths_connected": true
+  },
+  "L_operating_input_definition_complete": true,
+  "L_simulator_verified": true,
+  "archive_source_errors": [],
+  "archive_source_files_verified": 126,
+  "audit_date": "2026-11-21",
+  "baseline_completed_by_finish_per_run": 554,
+  "baseline_requested_trips_per_run": 554,
+  "baseline_timing_repeated_exactly": true,
+  "baseline_timing_runs": 4,
+  "download_hash_errors": [],
+  "downloaded_files_hash_checked": 107,
+  "latest_map_review": [
+    "l_operating_movements.png"
+  ],
+  "latest_review": "Main-agent physical implementation review, 57 tests, two speed profiles and exact base repeat",
+  "maximum_terminal_variant_shortfall_s": 28.53025015366468,
+  "physical_base_repeat_identical": true,
+  "physical_baseline_complete": true,
+  "physical_baseline_report": "PHYSICAL_BASELINE.md",
+  "physical_baseline_scope": "L-only 24-hour stopping-movement baseline; not full Stage 2, actual MTA validation, or RL readiness",
+  "physical_provenance_errors": [],
+  "physical_results": {
+    "base_10mph": {
+      "all_requested_trips_completed": true,
+      "all_requested_trips_retained": true,
+      "arrivals_within_five_minutes": 286,
+      "audit": {
+        "body_samples": 394783,
+        "finished_programs": 25,
+        "motion_bounds_errors": [],
+        "occupancy_errors": [],
+        "reservation_intervals": 675551,
+        "sample_step_s": 5,
+        "unprotected_body_samples": [],
+        "vehicles": 25
+      },
+      "completed_trips": 554,
+      "final_storage_complete": true,
+      "fleet_size": 25,
+      "hours": 24,
+      "limitations": "Synthetic operating permissions and speeds; no actual CBTC, passengers, gradients or disruptions. Long empty movements stop at intermediate station positions. No claim of real MTA capacity.",
+      "max_completed_arrival_delay_s": 4041.652099609375,
+      "mean_completed_arrival_delay_s": 597.1432936497114,
+      "moves_started": 22989,
+      "pending_at_cutoff": 0,
+      "physical_model": "150 m trains; mainline 25 m cells and 25 m total same-track margin; yard 5 m cells and 10 m total margin, explicit conflicting switch groups, endpoint-derived yard ladder conflicts; analytical acceleration/braking; conservative full-next-stop reservation with progressive rear clearance.",
+      "profile": "base_10mph",
+      "protection_wait_s": 634479.8393054008,
+      "requested_trips": 554,
+      "unfinished_trips": 0,
+      "unstarted_trips": 0
+    },
+    "comparison_15mph": {
+      "all_requested_trips_completed": true,
+      "all_requested_trips_retained": true,
+      "arrivals_within_five_minutes": 305,
+      "audit": {
+        "body_samples": 394988,
+        "finished_programs": 25,
+        "motion_bounds_errors": [],
+        "occupancy_errors": [],
+        "reservation_intervals": 676036,
+        "sample_step_s": 5,
+        "unprotected_body_samples": [],
+        "vehicles": 25
+      },
+      "completed_trips": 554,
+      "final_storage_complete": true,
+      "fleet_size": 25,
+      "hours": 24,
+      "limitations": "Synthetic operating permissions and speeds; no actual CBTC, passengers, gradients or disruptions. Long empty movements stop at intermediate station positions. No claim of real MTA capacity.",
+      "max_completed_arrival_delay_s": 3917.1488666534424,
+      "mean_completed_arrival_delay_s": 516.3424718633886,
+      "moves_started": 22993,
+      "pending_at_cutoff": 0,
+      "physical_model": "150 m trains; mainline 25 m cells and 25 m total same-track margin; yard 5 m cells and 10 m total margin, explicit conflicting switch groups, endpoint-derived yard ladder conflicts; analytical acceleration/braking; conservative full-next-stop reservation with progressive rear clearance.",
+      "profile": "comparison_15mph",
+      "protection_wait_s": 585896.100246191,
+      "requested_trips": 554,
+      "unfinished_trips": 0,
+      "unstarted_trips": 0
+    }
+  },
+  "physical_runs": 3,
+  "previous_drawing_review": [
+    "canarsie_8av_historical_view.png",
+    "canarsie_rockpark_historical_view.png"
+  ],
+  "previous_map_review": [
+    "platform_evidence.png"
+  ],
+  "previous_pdf_review": [
+    "broadway_junction_study.pdf printed page 58"
+  ],
+  "rebuild_differences": [],
+  "rebuild_files_compared": 109,
+  "require_ready_exit_code": 2,
+  "review": "Main-agent source review, data checks and map inspection; no independent reviewer",
+  "simulation_ready": false,
+  "terminal_variant_interval_failures": 2201,
+  "tests_passed": 57
+}

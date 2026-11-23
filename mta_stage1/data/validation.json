@@ -1,0 +1,73 @@
+{
+  "L_completion": "l_completion.json",
+  "L_operating_review": "l_operating_review.json",
+  "blocking_items": [
+    {
+      "id": "TRACK_MOVEMENTS",
+      "issue": "L movement and finite-fleet definitions are complete under labeled research assumptions. Expanded inputs remain unresolved; L joint timing and behavior still need simulator tests.",
+      "next_action": "Execute the defined L movements and fixed fleet in Stage 2; complete equivalent inputs for expanded services.",
+      "scope": "expanded; L execution checks belong to Stage 2"
+    },
+    {
+      "id": "PLATFORMS",
+      "issue": "L has 48 approximate directional platform positions and historical lengths, explicitly adopted as assumptions. Expanded platforms remain unresolved.",
+      "next_action": "Review station-to-track candidates; select stopping positions and platform lengths with source or explicit research assumptions.",
+      "scope": "L and expanded"
+    },
+    {
+      "id": "EXPANDED_PATHS",
+      "issue": "All service patterns are retained, but none has a reviewed physical-track path. Shared-track and background-service boundaries remain unresolved.",
+      "next_action": "Map every pattern onto physical track resources, including express/local and terminal branches; audit B/D/7/shuttle background movements where they share included tracks.",
+      "scope": "expanded"
+    },
+    {
+      "id": "TRAIN_OPERATING_VALUES",
+      "issue": "L development values are defined. The 10 mph base terminal checks retain shortfalls up to 28.53 seconds. The 15 mph comparison is hypothetical. Full timetable performance, calibration and expanded settings remain unverified.",
+      "next_action": "Populate the parameter ledger with sources or labeled assumptions and low/base/high values; reject missing parameters before simulator use.",
+      "scope": "L and expanded"
+    },
+    {
+      "id": "FLEET",
+      "issue": "L movement and finite-fleet definitions are complete under labeled research assumptions. Expanded inputs remain unresolved; L joint timing and behavior still need simulator tests.",
+      "next_action": "Execute the defined L movements and fixed fleet in Stage 2; complete equivalent inputs for expanded services.",
+      "scope": "expanded; L execution checks belong to Stage 2"
+    }
+  ],
+  "geometry": {
+    "calibration_points": 7672,
+    "centerline_sequence_rows": 1923,
+    "endpoint_candidates": 263,
+    "external_endpoint_candidates": 17,
+    "geometry_has_m_records": 1857,
+    "l_extract_parts": 43,
+    "l_extract_track_records": 42,
+    "length_rule": "geometric XY length in US survey feet converted by 1200/3937; never To_Station minus From_Station",
+    "max_station_centre_distance_m": 7.208286773178008,
+    "ordinate_note": "Arrow WKB read and Shapely has_m checked; native WKB retained separately. Map GeoJSON deliberately 2D. No claim of full ArcGIS LRS behavior.",
+    "physical_track_records": 1857,
+    "q_calibration_points": 79,
+    "q_sequence_rows": 19,
+    "q_track_records": 18,
+    "reader_warnings": [
+      "Measured (M) geometry types are not supported. Original type 'Measured 3D MultiLineString' is converted to 'MultiLineString Z'"
+    ],
+    "station_track_candidates": 48
+  },
+  "missing_source_fields": {
+    "block_id": true,
+    "pathways_txt": true
+  },
+  "no_geometric_crossing_auto_connected": true,
+  "no_passenger_link_used_as_track": true,
+  "schedule_errors": [],
+  "simulation_ready": false,
+  "source_tables_valid": true,
+  "stage_1_complete": false,
+  "supplement": "supplement_validation.json",
+  "time_rule": "GTFS elapsed seconds from local noon minus 12 hours; America/New_York; retain service date for times above 24:00.",
+  "warnings": [
+    "Schedule arrival/departure times are planning data, not measured train performance.",
+    "This audit did not validate actual signal/CBTC rules or operating safety.",
+    "Official October demand estimates and August operating schedules are now available; measured transfer walks and current platform endpoints remain unresolved."
+  ]
+}

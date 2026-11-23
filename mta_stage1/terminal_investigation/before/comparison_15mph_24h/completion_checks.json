@@ -1,0 +1,11 @@
+{
+  "all_requested_trips_completed": true,
+  "all_vehicles_finished_and_stored": true,
+  "fixed_fleet_conserved": true,
+  "full_train_occupancy_checked": true,
+  "initial_and_empty_movements_executed": true,
+  "no_early_departures": true,
+  "physical_movements_implemented": true,
+  "rl_comparisons_ready": false,
+  "switch_conflicts_checked": true
+}

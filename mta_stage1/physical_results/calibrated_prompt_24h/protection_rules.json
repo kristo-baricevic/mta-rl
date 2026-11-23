@@ -1,0 +1,377 @@
+{
+  "8av_throat": {
+    "capacity": 1,
+    "connector_lanes": {
+      "BMT-Q-Q11A_Q11B_s115::part0": [
+        "BMT-Q-1::part0",
+        "BMT-Q-2::part0"
+      ],
+      "BMT-Q-Q13B_Q13A_s115::part0": [
+        "BMT-Q-1::part0",
+        "BMT-Q-2::part0"
+      ],
+      "BMT-Q-Q17B_Q17A_s115::part0": [
+        "BMT-Q-1::part0"
+      ]
+    },
+    "mainline_intervals_m": {
+      "BMT-Q-1::part0": [
+        170,
+        340
+      ],
+      "BMT-Q-2::part0": [
+        170,
+        340
+      ]
+    },
+    "parts": [
+      "BMT-Q-Q11A_Q11B_s115::part0",
+      "BMT-Q-Q13B_Q13A_s115::part0",
+      "BMT-Q-Q17B_Q17A_s115::part0"
+    ],
+    "separate_parallel_tracks": true
+  },
+  "canarsie_throat": {
+    "capacity": 1,
+    "connector_lanes": {
+      "BMT-AY-Q821A_Q821B::part0": [
+        "BMT-Q-2::part0"
+      ],
+      "BMT-AY-Q823B_Q823A::part0": [
+        "BMT-Q-2::part0"
+      ],
+      "BMT-Q-Q841A_Q841B_N138::part0": [
+        "BMT-Q-1::part0",
+        "BMT-Q-2::part0"
+      ],
+      "BMT-Q-Q843B_Q843A_N138::part0": [
+        "BMT-Q-1::part0",
+        "BMT-Q-2::part0"
+      ]
+    },
+    "mainline_intervals_m": {
+      "BMT-Q-1::part0": [
+        15980,
+        16300
+      ],
+      "BMT-Q-2::part0": [
+        15980,
+        16300
+      ]
+    },
+    "parts": [
+      "BMT-Q-Q841A_Q841B_N138::part0",
+      "BMT-Q-Q843B_Q843A_N138::part0",
+      "BMT-AY-Q821A_Q821B::part0",
+      "BMT-AY-Q823B_Q823A::part0"
+    ],
+    "separate_parallel_tracks": true
+  },
+  "ladder:BMT-AY-10::part0": {
+    "mainline_intervals_m": {
+      "BMT-AY-10::part0": [
+        0,
+        10
+      ],
+      "BMT-AY-15::part0": [
+        6.094012158536298,
+        26.094012158536298
+      ]
+    },
+    "parts": []
+  },
+  "ladder:BMT-AY-11::part0": {
+    "mainline_intervals_m": {
+      "BMT-AY-11::part0": [
+        0,
+        10
+      ],
+      "BMT-AY-15::part0": [
+        28.848426877726062,
+        48.84842687772606
+      ]
+    },
+    "parts": []
+  },
+  "ladder:BMT-AY-12::part0": {
+    "mainline_intervals_m": {
+      "BMT-AY-12::part0": [
+        0,
+        10
+      ],
+      "BMT-AY-13::part0": [
+        34.66567222421785,
+        54.66567222421785
+      ]
+    },
+    "parts": []
+  },
+  "ladder:BMT-AY-13::part0": {
+    "mainline_intervals_m": {
+      "BMT-AY-13::part0": [
+        0,
+        10
+      ],
+      "BMT-AY-15::part0": [
+        52.141989143220485,
+        72.14198914322048
+      ]
+    },
+    "parts": []
+  },
+  "ladder:BMT-AY-14::part0": {
+    "mainline_intervals_m": {
+      "BMT-AY-13::part0": [
+        14.486457422827744,
+        34.48645742282774
+      ],
+      "BMT-AY-14::part0": [
+        0,
+        10
+      ]
+    },
+    "parts": []
+  },
+  "ladder:BMT-AY-15::part0": {
+    "mainline_intervals_m": {
+      "BMT-AY-15::part0": [
+        0,
+        10
+      ],
+      "BMT-AY-Y3::part0": [
+        295.16129387317613,
+        315.16129387317613
+      ]
+    },
+    "parts": []
+  },
+  "ladder:BMT-AY-16::part0": {
+    "mainline_intervals_m": {
+      "BMT-AY-16::part0": [
+        0,
+        10
+      ],
+      "BMT-AY-Y3::part0": [
+        235.53130580132301,
+        255.53130580132301
+      ]
+    },
+    "parts": []
+  },
+  "ladder:BMT-AY-17::part0": {
+    "mainline_intervals_m": {
+      "BMT-AY-16::part0": [
+        65.93343593261645,
+        85.93343593261645
+      ],
+      "BMT-AY-17::part0": [
+        0,
+        10
+      ]
+    },
+    "parts": []
+  },
+  "ladder:BMT-AY-18::part0": {
+    "mainline_intervals_m": {
+      "BMT-AY-18::part0": [
+        0,
+        10
+      ],
+      "BMT-AY-19::part0": [
+        27.60613844585368,
+        47.60613844585368
+      ]
+    },
+    "parts": []
+  },
+  "ladder:BMT-AY-19::part0": {
+    "mainline_intervals_m": {
+      "BMT-AY-16::part0": [
+        39.302799781908554,
+        59.302799781908554
+      ],
+      "BMT-AY-19::part0": [
+        0,
+        10
+      ]
+    },
+    "parts": []
+  },
+  "ladder:BMT-AY-20::part0": {
+    "mainline_intervals_m": {
+      "BMT-AY-20::part0": [
+        0,
+        10
+      ],
+      "BMT-AY-21::part0": [
+        17.37072806147395,
+        37.370728061473955
+      ]
+    },
+    "parts": []
+  },
+  "ladder:BMT-AY-21::part0": {
+    "mainline_intervals_m": {
+      "BMT-AY-21::part0": [
+        0,
+        10
+      ],
+      "BMT-AY-22::part0": [
+        8.124212669002684,
+        28.124212669002684
+      ]
+    },
+    "parts": []
+  },
+  "ladder:BMT-AY-22::part0": {
+    "mainline_intervals_m": {
+      "BMT-AY-16::part0": [
+        13.723004119645264,
+        33.72300411964527
+      ],
+      "BMT-AY-22::part0": [
+        0,
+        10
+      ]
+    },
+    "parts": []
+  },
+  "ladder:BMT-AY-23::part0": {
+    "mainline_intervals_m": {
+      "BMT-AY-22::part0": [
+        26.780174117758683,
+        46.78017411775868
+      ],
+      "BMT-AY-23::part0": [
+        0,
+        10
+      ]
+    },
+    "parts": []
+  },
+  "ladder:BMT-AY-3::part0": {
+    "mainline_intervals_m": {
+      "BMT-AY-3::part0": [
+        0,
+        10
+      ],
+      "BMT-AY-6::part0": [
+        10.21205807287149,
+        30.21205807287149
+      ]
+    },
+    "parts": []
+  },
+  "ladder:BMT-AY-4::part0": {
+    "mainline_intervals_m": {
+      "BMT-AY-4::part0": [
+        0,
+        10
+      ],
+      "BMT-AY-6::part0": [
+        29.51582518138016,
+        49.51582518138016
+      ]
+    },
+    "parts": []
+  },
+  "ladder:BMT-AY-5::part0": {
+    "mainline_intervals_m": {
+      "BMT-AY-5::part0": [
+        0,
+        10
+      ],
+      "BMT-AY-6::part0": [
+        49.71851340928584,
+        69.71851340928583
+      ]
+    },
+    "parts": []
+  },
+  "ladder:BMT-AY-6::part0": {
+    "mainline_intervals_m": {
+      "BMT-AY-6::part0": [
+        0,
+        10
+      ],
+      "BMT-AY-Y3::part0": [
+        295.16129387317613,
+        315.16129387317613
+      ]
+    },
+    "parts": []
+  },
+  "ladder:BMT-AY-7::part0": {
+    "mainline_intervals_m": {
+      "BMT-AY-7::part0": [
+        0,
+        10
+      ],
+      "BMT-AY-9::part0": [
+        19.996581755586188,
+        39.99658175558619
+      ]
+    },
+    "parts": []
+  },
+  "ladder:BMT-AY-8::part0": {
+    "mainline_intervals_m": {
+      "BMT-AY-8::part0": [
+        0,
+        10
+      ],
+      "BMT-AY-9::part0": [
+        40.74897252308525,
+        60.74897252308525
+      ]
+    },
+    "parts": []
+  },
+  "ladder:BMT-AY-9::part0": {
+    "mainline_intervals_m": {
+      "BMT-AY-10::part0": [
+        8.889020309480568,
+        28.889020309480568
+      ],
+      "BMT-AY-9::part0": [
+        0,
+        10
+      ]
+    },
+    "parts": []
+  },
+  "myrtle_throat": {
+    "capacity": 1,
+    "connector_lanes": {
+      "BMT-Q-Q317B_Q317A_s128::part0": [
+        "BMT-Q-1::part0",
+        "BMT-Q-3/4::part1"
+      ]
+    },
+    "mainline_intervals_m": {
+      "BMT-Q-1::part0": [
+        9830,
+        9950
+      ],
+      "BMT-Q-2::part0": [
+        9830,
+        9950
+      ],
+      "BMT-Q-3/4::part1": [
+        0,
+        72.25728427038405
+      ]
+    },
+    "parts": [
+      "BMT-Q-Q317B_Q317A_s128::part0"
+    ],
+    "separate_parallel_tracks": true
+  },
+  "yard_access": {
+    "capacity": 1,
+    "mainline_intervals_m": {},
+    "parts": [
+      "BMT-AY-Y3::part0"
+    ]
+  }
+}

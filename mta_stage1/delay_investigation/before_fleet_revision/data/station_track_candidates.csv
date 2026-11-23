@@ -1,0 +1,49 @@
+station_id,station_name,physical_route_id,part_id,offset_along_geometry_m,station_centre_distance_m,candidate_lon,candidate_lat,direction_id,platform_length_m,review_status,position_source
+L01,8 Av,BMT-Q-1,BMT-Q-1::part0,81.37091353998069,5.812098879425944,-74.00261109187646,40.739731111324915,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L01,8 Av,BMT-Q-2,BMT-Q-2::part0,81.35088696330452,5.2356225012546025,-74.0025481936082,40.73981833854317,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L02,6 Av,BMT-Q-1,BMT-Q-1::part0,640.7294897478066,3.764298561973737,-73.99680756916324,40.73730533704929,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L02,6 Av,BMT-Q-2,BMT-Q-2::part0,640.7404016011558,6.454590019871477,-73.9967490216127,40.73738586516022,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L03,14 St-Union Sq,BMT-Q-1,BMT-Q-1::part0,1225.2109060528196,3.991629540340957,-73.99075286395201,40.734757542739295,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L03,14 St-Union Sq,BMT-Q-2,BMT-Q-2::part0,1225.222815808257,6.236434538596852,-73.99069424840319,40.734838135747815,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L05,3 Av,BMT-Q-1,BMT-Q-1::part0,1670.1372206797373,1.846104473468785,-73.98613263476582,40.73283447679966,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L05,3 Av,BMT-Q-2,BMT-Q-2::part0,1670.1670940759548,2.267195864784073,-73.98610893987751,40.732866836075395,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L06,1 Av,BMT-Q-1,BMT-Q-1::part0,2104.244204609884,2.6574297167454954,-73.98164330950122,40.73093209474114,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L06,1 Av,BMT-Q-2,BMT-Q-2::part0,2104.2740921521136,1.4634752139596627,-73.98161956915354,40.730964512863046,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L08,Bedford Av,BMT-Q-1,BMT-Q-1::part0,4695.5505211569825,2.797236782311979,-73.95689304559234,40.71728455547372,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L08,Bedford Av,BMT-Q-2,BMT-Q-2::part0,4697.194430003012,6.428062852348488,-73.95682374697651,40.717348752320596,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L10,Lorimer St,BMT-Q-1,BMT-Q-1::part0,5379.76992348954,4.266037717354111,-73.95027493069567,40.71402458392134,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L10,Lorimer St,BMT-Q-2,BMT-Q-2::part0,5377.992928188548,0.1218411411679459,-73.95027500055258,40.71406190280789,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L11,Graham Av,BMT-Q-1,BMT-Q-1::part0,5909.263351747561,2.5333943694689007,-73.94404924597364,40.71454236605395,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L11,Graham Av,BMT-Q-2,BMT-Q-2::part0,5906.970316707342,1.5489207025691643,-73.94405529155159,40.71457883877657,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L12,Grand St,BMT-Q-1,BMT-Q-1::part0,6392.546435180653,2.6458057211945754,-73.94069995590313,40.7119190660518,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L12,Grand St,BMT-Q-2,BMT-Q-2::part0,6396.510448852971,0.7776833487386325,-73.94066120077078,40.71192805237587,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L13,Montrose Av,BMT-Q-1,BMT-Q-1::part0,6862.796438453724,1.6493458629264575,-73.93986936545664,40.70773714909146,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L13,Montrose Av,BMT-Q-2,BMT-Q-2::part0,6867.347987605478,1.826345370552104,-73.93982855650044,40.70774105051496,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L14,Morgan Av,BMT-Q-1,BMT-Q-1::part0,7625.410088869598,2.220736257475137,-73.93314145597311,40.706132452128266,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L14,Morgan Av,BMT-Q-2,BMT-Q-2::part0,7621.8862751431125,1.8916803913221538,-73.93315172404098,40.706168651135485,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L15,Jefferson St,BMT-Q-1,BMT-Q-1::part0,8535.137195942065,1.0082774076685102,-73.92292056424671,40.706599978285894,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L15,Jefferson St,BMT-Q-2,BMT-Q-2::part0,8536.024922040082,3.1049269925835348,-73.92288968949252,40.706628612391036,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L16,DeKalb Av,BMT-Q-1,BMT-Q-1::part0,9025.294129228221,1.3589326847976528,-73.91843519512378,40.703801536692076,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L16,DeKalb Av,BMT-Q-2,BMT-Q-2::part0,9026.181560549367,2.463107010211032,-73.91840650763406,40.70382814417564,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L17,Myrtle-Wyckoff Avs,BMT-Q-1,BMT-Q-1::part0,9754.463845336082,4.513489542702762,-73.91161742873629,40.699781139219375,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L17,Myrtle-Wyckoff Avs,BMT-Q-2,BMT-Q-2::part0,9755.11098864336,4.758395180755221,-73.91155291595823,40.699848671534205,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L19,Halsey St,BMT-Q-1,BMT-Q-1::part0,10542.362616129458,3.0015183345979035,-73.90410519892653,40.695580315156256,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L19,Halsey St,BMT-Q-2,BMT-Q-2::part0,10543.103320599459,1.190311867351491,-73.9040755932667,40.69561059962745,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L20,Wilson Av,BMT-Q-1,BMT-Q-1::part0,11506.292109594935,7.208286773178008,-73.90411781798036,40.68879899912433,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L20,Wilson Av,BMT-Q-2,BMT-Q-2::part0,11514.550892717647,7.089646986226835,-73.90411666770588,40.688798385284656,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L21,Bushwick Av-Aberdeen St,BMT-Q-1,BMT-Q-1::part0,12209.68021047699,5.851762140407549,-73.90531202400233,40.68280720657748,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L21,Bushwick Av-Aberdeen St,BMT-Q-2,BMT-Q-2::part0,12215.538904003142,1.2725648147341295,-73.9052626843361,40.68282422511021,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L22,Broadway Junction,BMT-Q-1,BMT-Q-1::part0,12685.83588604602,7.119122287090947,-73.90332194272231,40.678841230370175,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L22,Broadway Junction,BMT-Q-2,BMT-Q-2::part0,12692.313259477649,3.4424580205788007,-73.90320140065269,40.67886587109646,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L24,Atlantic Av,BMT-Q-1,BMT-Q-1::part0,13078.844080127546,3.8643751671861195,-73.90314182576829,40.675351800546494,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L24,Atlantic Av,BMT-Q-2,BMT-Q-2::part0,13100.469708305825,3.8387998332843933,-73.90305245042236,40.67533832319327,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L25,Sutter Av,BMT-Q-1,BMT-Q-1::part0,13757.361752373898,1.6533796638094191,-73.9019941905503,40.66936414239309,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L25,Sutter Av,BMT-Q-2,BMT-Q-2::part0,13777.20021767769,2.0152328245869047,-73.90195160961952,40.669370483600275,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L26,Livonia Av,BMT-Q-1,BMT-Q-1::part0,14360.951820249813,1.5233711454695162,-73.90058867401594,40.66403534332995,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L26,Livonia Av,BMT-Q-2,BMT-Q-2::part0,14380.78189878147,2.1940373445194594,-73.90054555058012,40.664041847837716,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L27,New Lots Av,BMT-Q-1,BMT-Q-1::part0,14960.839623137861,2.4918079589447584,-73.89926093101474,40.65872874641396,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L27,New Lots Av,BMT-Q-2,BMT-Q-2::part0,14980.691279185794,0.9838842591997895,-73.89922057666024,40.658734679521736,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L28,East 105 St,BMT-Q-1,BMT-Q-1::part0,15901.290371158993,2.7187184988335793,-73.89951415855546,40.65058330461894,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L28,East 105 St,BMT-Q-2,BMT-Q-2::part0,15924.402387372404,3.460341609849826,-73.89944792828703,40.65055981763814,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L29,Canarsie-Rockaway Pkwy,BMT-Q-1,BMT-Q-1::part0,16380.237541771658,5.319228693266799,-73.90190696429818,40.64667429473511,,,candidate_not_approved,projection of GTFS station centre; not a platform survey
+L29,Canarsie-Rockaway Pkwy,BMT-Q-2,BMT-Q-2::part0,16403.62481473703,5.090194891397174,-73.90179538736294,40.64663474461397,,,candidate_not_approved,projection of GTFS station centre; not a platform survey

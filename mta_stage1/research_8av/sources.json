@@ -1,0 +1,24 @@
+[
+  {
+    "file": "nyct_rules_2016.pdf",
+    "url": "https://www.twulocal100.org/sites/twulocal100.org/files/nyct_rules__regulations_2016_optimized.pdf",
+    "sha256": "90255bb6db3d68897dd4be5667c7b51835b727a50e087509861d6ec37fde64e8",
+    "bytes": 6372860,
+    "access_date": "2026-11-21"
+  },
+  {
+    "file": "ptsb_7983_2004.pdf",
+    "url": "https://www.dot.ny.gov/divisions/operating/osss/ptsb-repository/rail-reports/7983%20Grade%20Crossing%20Case.pdf",
+    "error": "[Errno 54] Connection reset by peer"
+  },
+  {
+    "file": "fta_0045_2013.pdf",
+    "url": "https://www.transit.dot.gov/sites/fta.dot.gov/files/docs/FTA_REPORT_No._0045.pdf",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "file": "fta_0045_2013.pdf",
+    "url": "https://rosap.ntl.bts.gov/view/dot/29266/dot_29266_DS1.pdf",
+    "error": "HTTP Error 403: Forbidden"
+  }
+]

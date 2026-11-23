@@ -1,0 +1,51 @@
+{
+  "L_stage1_complete": true,
+  "L_stage1_complete_definition": "L operating input definitions under declared research assumptions; not full project Stage 1 or demonstrated operational feasibility.",
+  "all_assumed_train_lengths_fit": true,
+  "chain_fragment_note": "Fragments are NOT the number of trains required; gaps, storage, boundaries and November assignments remain unresolved.",
+  "chain_fragments": 412,
+  "complete_operating_paths": 5,
+  "complete_operating_paths_basis": "Research definitions in l_research_service_paths; these replace terminal sections of the preliminary mainline-only l_review_paths.",
+  "completion_checks": {
+    "L_parameter_ledger_complete": true,
+    "November_finite_fleet_complete": true,
+    "all_five_patterns_retained": true,
+    "corrected_links_unique_and_acyclic": true,
+    "normal_mainline_mapping": true,
+    "platform_assumptions_recorded": true,
+    "raw_timestamps_preserved": true,
+    "simulated_baseline_verified": false,
+    "terminal_and_short_trip_paths_complete": true,
+    "timetable_passes_optimistic_bound": true
+  },
+  "mainline_patterns_mapped": 5,
+  "mainline_sections": 46,
+  "mainline_time_check_scope": "The earlier optimistic bound excludes berth-specific terminal movements. Their additional failures are retained in l_terminal_interval_audit.",
+  "max_platform_centre_adjustment_m": 4.355119176096196,
+  "movement_and_fleet_followup": "l_completion.json",
+  "named_geometry_contacts": 33,
+  "next_trip_link_statuses": {
+    "matched_inferred_rollover": 100,
+    "matched_raw": 3806,
+    "missing_next_time": 291,
+    "missing_trip_end_time": 48,
+    "unmatched": 66,
+    "unresolved_rollover": 7
+  },
+  "normal_track_crosswalk_rows": 48,
+  "platform_length_min_m": 157.8864,
+  "platform_positions": 48,
+  "remaining": [
+    "Execute setup and warm-up without overlap or inaccessible storage; verify readiness at scoring start.",
+    "Check the full train footprint, terminal berth selection, switch conflicts, yard ladder access and rear clearance.",
+    "Run all duties with the fixed 25 trains; measure lateness and queues. Revise the development fleet if evidence requires, not during final policy comparisons.",
+    "Verify long storage gaps, final storage, delayed reuse and no vehicles appearing/disappearing."
+  ],
+  "scope": "L only",
+  "simulation_ready": false,
+  "starts_decoded_from_train_id": 52,
+  "templates_checked": 1498,
+  "templates_with_failing_intervals": 0,
+  "timetable_intervals_checked": 34207,
+  "timetable_intervals_failing": 0
+}

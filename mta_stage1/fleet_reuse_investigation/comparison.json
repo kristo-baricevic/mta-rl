@@ -1,0 +1,143 @@
+{
+  "base_10mph_24h": {
+    "before": {
+      "requested": 554,
+      "completed": 554,
+      "departures_within_one_minute": 542,
+      "departures_within_five_minutes": 554,
+      "mean_departure_delay_s": 4.630540877903411,
+      "max_departure_delay_s": 118.5271782875061,
+      "no_positive_delay": 410,
+      "within_30_seconds": 525,
+      "within_one_minute": 545,
+      "within_five_minutes": 554,
+      "mean_delay_s": 9.005480788675026,
+      "median_delay_s": 0.0,
+      "p95_delay_s": 33.24777626991272,
+      "max_delay_s": 157.70567560195923
+    },
+    "after": {
+      "requested": 554,
+      "completed": 554,
+      "departures_within_one_minute": 543,
+      "departures_within_five_minutes": 554,
+      "mean_departure_delay_s": 4.011195572274687,
+      "max_departure_delay_s": 117.55378079414368,
+      "no_positive_delay": 381,
+      "within_30_seconds": 525,
+      "within_one_minute": 546,
+      "within_five_minutes": 554,
+      "mean_delay_s": 10.473473547167726,
+      "median_delay_s": 0.0,
+      "p95_delay_s": 33.24777626991272,
+      "max_delay_s": 157.70567560195923
+    },
+    "storage": {
+      "active_terminal_waits_over_30_minutes": 0,
+      "active_terminal_waits_over_one_hour": 0,
+      "boundary_terminal_holds_over_30_minutes": 4,
+      "long_canarsie_gaps_checked": 22,
+      "long_canarsie_gaps_with_observed_yard_storage": 22,
+      "max_active_terminal_wait_s": {
+        "8av": 818.502991437912,
+        "canarsie": 842.0888817310333
+      },
+      "scope": "Full wait durations overlapping the scored day, while a later passenger duty remains in the run. Setup/warm-up-only and after-final-trip holds are reported separately, not counted as normal between-trip waits."
+    },
+    "checked_yard_exit_claims": 35
+  },
+  "comparison_15mph_24h": {
+    "before": {
+      "requested": 554,
+      "completed": 554,
+      "departures_within_one_minute": 543,
+      "departures_within_five_minutes": 554,
+      "mean_departure_delay_s": 3.374780603264213,
+      "max_departure_delay_s": 110.49841403961182,
+      "no_positive_delay": 421,
+      "within_30_seconds": 533,
+      "within_one_minute": 546,
+      "within_five_minutes": 554,
+      "mean_delay_s": 4.254049709987985,
+      "median_delay_s": 0.0,
+      "p95_delay_s": 11.772942543029785,
+      "max_delay_s": 133.57933831214905
+    },
+    "after": {
+      "requested": 554,
+      "completed": 554,
+      "departures_within_one_minute": 544,
+      "departures_within_five_minutes": 554,
+      "mean_departure_delay_s": 3.1110081065863047,
+      "max_departure_delay_s": 109.52501654624939,
+      "no_positive_delay": 392,
+      "within_30_seconds": 533,
+      "within_one_minute": 546,
+      "within_five_minutes": 554,
+      "mean_delay_s": 4.780419985740194,
+      "median_delay_s": 0.0,
+      "p95_delay_s": 11.772942543029785,
+      "max_delay_s": 133.57933831214905
+    },
+    "storage": {
+      "active_terminal_waits_over_30_minutes": 0,
+      "active_terminal_waits_over_one_hour": 0,
+      "boundary_terminal_holds_over_30_minutes": 4,
+      "long_canarsie_gaps_checked": 22,
+      "long_canarsie_gaps_with_observed_yard_storage": 22,
+      "max_active_terminal_wait_s": {
+        "8av": 818.502991437912,
+        "canarsie": 842.5598282814026
+      },
+      "scope": "Full wait durations overlapping the scored day, while a later passenger duty remains in the run. Setup/warm-up-only and after-final-trip holds are reported separately, not counted as normal between-trip waits."
+    },
+    "checked_yard_exit_claims": 35
+  },
+  "base_10mph_24h_step0.5s": {
+    "before": {
+      "requested": 554,
+      "completed": 554,
+      "departures_within_one_minute": 542,
+      "departures_within_five_minutes": 554,
+      "mean_departure_delay_s": 4.630540877903411,
+      "max_departure_delay_s": 118.5271782875061,
+      "no_positive_delay": 410,
+      "within_30_seconds": 525,
+      "within_one_minute": 545,
+      "within_five_minutes": 554,
+      "mean_delay_s": 9.003880454745103,
+      "median_delay_s": 0.0,
+      "p95_delay_s": 33.24777626991272,
+      "max_delay_s": 157.70567560195923
+    },
+    "after": {
+      "requested": 554,
+      "completed": 554,
+      "departures_within_one_minute": 543,
+      "departures_within_five_minutes": 554,
+      "mean_departure_delay_s": 4.011195572274687,
+      "max_departure_delay_s": 117.55378079414368,
+      "no_positive_delay": 381,
+      "within_30_seconds": 525,
+      "within_one_minute": 546,
+      "within_five_minutes": 554,
+      "mean_delay_s": 10.471873213237803,
+      "median_delay_s": 0.0,
+      "p95_delay_s": 33.24777626991272,
+      "max_delay_s": 157.70567560195923
+    },
+    "storage": {
+      "active_terminal_waits_over_30_minutes": 0,
+      "active_terminal_waits_over_one_hour": 0,
+      "boundary_terminal_holds_over_30_minutes": 4,
+      "long_canarsie_gaps_checked": 22,
+      "long_canarsie_gaps_with_observed_yard_storage": 22,
+      "max_active_terminal_wait_s": {
+        "8av": 818.502991437912,
+        "canarsie": 842.0888817310333
+      },
+      "scope": "Full wait durations overlapping the scored day, while a later passenger duty remains in the run. Setup/warm-up-only and after-final-trip holds are reported separately, not counted as normal between-trip waits."
+    },
+    "checked_yard_exit_claims": 35
+  }
+}

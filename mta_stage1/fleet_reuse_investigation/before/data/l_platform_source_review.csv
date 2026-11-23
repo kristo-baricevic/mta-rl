@@ -1,0 +1,25 @@
+station_id,station_name,historical_length_values_ft,secondary_length_values_ft,differing_length_values,secondary_platform_records,issue,approved_for_simulation
+L01,8 Av,[545],[545],False,1,Platform versus edge definitions and dates require review,False
+L02,6 Av,[610],"[591, 610]",True,2,Platform versus edge definitions and dates require review,False
+L03,14 St-Union Sq,[519],"[519, 522]",True,2,Platform versus edge definitions and dates require review,False
+L05,3 Av,[529],[529],False,2,Platform versus edge definitions and dates require review,False
+L06,1 Av,[534],[534],False,2,Platform versus edge definitions and dates require review,False
+L08,Bedford Av,[530],[530],False,1,Platform versus edge definitions and dates require review,False
+L10,Lorimer St,[530],[530],False,2,Platform versus edge definitions and dates require review,False
+L11,Graham Av,[530],"[526, 530]",True,2,Platform versus edge definitions and dates require review,False
+L12,Grand St,[519],"[529, 530]",True,2,Platform versus edge definitions and dates require review,False
+L13,Montrose Av,[530],"[531, 542]",True,2,Platform versus edge definitions and dates require review,False
+L14,Morgan Av,[540],"[542, 547]",True,2,Platform versus edge definitions and dates require review,False
+L15,Jefferson St,"[530, 538]","[535, 537]",True,2,Platform versus edge definitions and dates require review,False
+L16,DeKalb Av,[540],[540],False,4,Four platform records and track 3 in two-track L station; reject automatic import,False
+L17,Myrtle-Wyckoff Avs,[540],[540],False,1,Platform versus edge definitions and dates require review,False
+L19,Halsey St,[540],"[534, 538]",True,2,Platform versus edge definitions and dates require review,False
+L20,Wilson Av,[540],[540],False,2,Platform versus edge definitions and dates require review,False
+L21,Bushwick Av-Aberdeen St,[540],"[552, 554]",True,2,Platform versus edge definitions and dates require review,False
+L22,Broadway Junction,"[540, 546]","[540, 546]",False,2,Platform versus edge definitions and dates require review,False
+L24,Atlantic Av,[550],"[528, 549]",True,2,Platform versus edge definitions and dates require review,False
+L25,Sutter Av,[518],"[508, 517]",True,2,Platform versus edge definitions and dates require review,False
+L26,Livonia Av,[523],"[511, 524]",True,2,Platform versus edge definitions and dates require review,False
+L27,New Lots Av,"[531, 534]","[529, 531]",True,2,Platform versus edge definitions and dates require review,False
+L28,East 105 St,[575],"[558, 573]",True,2,Platform versus edge definitions and dates require review,False
+L29,Canarsie-Rockaway Pkwy,[561],[561],False,1,Platform versus edge definitions and dates require review,False

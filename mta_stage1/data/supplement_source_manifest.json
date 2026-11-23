@@ -1,0 +1,985 @@
+{
+  "sources": [
+    {
+      "bytes": 38459,
+      "content_type": "application/json; charset=utf-8",
+      "file": "28vm-gjqr_metadata.json",
+      "retrieved_utc": "2026-11-22T02:18:52.605942+00:00",
+      "sha256": "159b03a07946a161e2c35896a3b4e839efcbae6150b58d2d3325e8fe1d5c91f7",
+      "status": 200,
+      "url": "https://data.ny.gov/api/views/28vm-gjqr.json"
+    },
+    {
+      "bytes": 35173,
+      "content_type": "application/json; charset=utf-8",
+      "file": "39hk-dx4f_metadata.json",
+      "retrieved_utc": "2026-11-22T02:18:52.606994+00:00",
+      "sha256": "e034480d1f78dbbd8ba2660eff45650866c0619d35f3b46757b91132c7a11614",
+      "status": 200,
+      "url": "https://data.ny.gov/api/views/39hk-dx4f.json"
+    },
+    {
+      "bytes": 27195,
+      "content_type": "application/json; charset=utf-8",
+      "file": "5wq4-mkjj_metadata.json",
+      "retrieved_utc": "2026-11-22T02:18:52.606809+00:00",
+      "sha256": "5a7be5b9abb5ba8ea014285fe9e84aeb082ad9653767a7fd025e6dfc424a6c9f",
+      "status": 200,
+      "url": "https://data.ny.gov/api/views/5wq4-mkjj.json"
+    },
+    {
+      "bytes": 135712,
+      "content_type": "application/octet-stream",
+      "file": "MTA_SubwayHourlyRidership_DataDictionary.pdf",
+      "retrieved_utc": "2026-11-22T02:19:39.047764+00:00",
+      "sha256": "1b98dec58a8cef6bf787934eb507938dd80a94e2b5b6c3f12696db055d50d76a",
+      "status": 200,
+      "url": "https://data.ny.gov/api/views/5wq4-mkjj/files/3ad6ff48-c4f5-474c-8c5d-2a51173bd554?download=true"
+    },
+    {
+      "bytes": 166753,
+      "content_type": "application/octet-stream",
+      "file": "MTA_SubwayHourlyRidership_Overview.pdf",
+      "retrieved_utc": "2026-11-22T02:19:39.013405+00:00",
+      "sha256": "516fb164655976c07bd6c69639f12c3ba74d697ef16b991e360c9abba34ce0a2",
+      "status": 200,
+      "url": "https://data.ny.gov/api/views/5wq4-mkjj/files/fecde4fe-54f3-4233-9b4f-b9ff58d0402e?download=true"
+    },
+    {
+      "bytes": 103104,
+      "content_type": "application/octet-stream",
+      "file": "MTA_SubwayOriginDestinationRidershipEstimate_DataDictionary.pdf",
+      "retrieved_utc": "2026-11-22T02:19:38.780767+00:00",
+      "sha256": "95d375f1b9877abbc1ba910d0d7bfcb7fab53e60072dbf3545db6cadb0cfcc34",
+      "status": 200,
+      "url": "https://data.ny.gov/api/views/28vm-gjqr/files/4fe76673-f41b-4595-90a2-27bf728add53?download=true"
+    },
+    {
+      "bytes": 148458,
+      "content_type": "application/octet-stream",
+      "file": "MTA_SubwayOriginDestinationRidershipEstimate_Overview.pdf",
+      "retrieved_utc": "2026-11-22T02:19:38.524403+00:00",
+      "sha256": "09c3a16a3d45361a01b6139bcf528d8286c4a67fc0e295aa0e2f4a330343d72a",
+      "status": 200,
+      "url": "https://data.ny.gov/api/views/28vm-gjqr/files/61913406-0796-4ff8-a1b4-3ce056db040e?download=true"
+    },
+    {
+      "bytes": 122549,
+      "content_type": "application/octet-stream",
+      "file": "MTA_SubwayRailStationEnvelopes_DataDictionary.pdf",
+      "retrieved_utc": "2026-11-22T02:19:38.500506+00:00",
+      "sha256": "f79afd6f9dcdaa895d9f8288963bb4d266e3292535a4bf3aefb2c44f61035599",
+      "status": 200,
+      "url": "https://data.ny.gov/api/views/vkng-7ivg/files/526df528-7226-4af2-aa9d-4fa0063c1903?download=true"
+    },
+    {
+      "bytes": 144022,
+      "content_type": "application/octet-stream",
+      "file": "MTA_SubwayRailStationEnvelopes_Overview.pdf",
+      "retrieved_utc": "2026-11-22T02:19:38.347927+00:00",
+      "sha256": "bcdfb294e29dd27536f55cf174f8df943b84503a2a40c03866ca245ccaf6e599",
+      "status": 200,
+      "url": "https://data.ny.gov/api/views/vkng-7ivg/files/49745fa2-3628-4822-b2d0-11afeefc0c48?download=true"
+    },
+    {
+      "bytes": 188490,
+      "content_type": "application/octet-stream",
+      "file": "MTA_SubwaySchedules_DataDictionary.pdf",
+      "retrieved_utc": "2026-11-22T02:24:39.268813+00:00",
+      "sha256": "c6904f680c7e3677df1fa1510588ae6edaf74958389f2875cad2d20d259de30f",
+      "status": 200,
+      "url": "https://data.ny.gov/api/views/g8es-h7gb/files/adf9b90f-657c-4025-8c29-85e27fa10679?download=true"
+    },
+    {
+      "bytes": 144653,
+      "content_type": "application/octet-stream",
+      "file": "MTA_SubwaySchedules_Overview.pdf",
+      "retrieved_utc": "2026-11-22T02:24:38.773039+00:00",
+      "sha256": "c7ac423af5ad7c9e95767e77758c92d7cb76f8d65a4ffa7968a1d4f36a0cffbd",
+      "status": 200,
+      "url": "https://data.ny.gov/api/views/g8es-h7gb/files/175735ee-00ab-439b-97a9-dbf116227982?download=true"
+    },
+    {
+      "bytes": 104865,
+      "content_type": "application/octet-stream",
+      "file": "MTA_SubwayStations_DataDictionary.pdf",
+      "retrieved_utc": "2026-11-22T02:19:37.980967+00:00",
+      "sha256": "d723f81a6a63ca6460cfde322ca9862529db3d0d86a1ba97d46942e95c07504e",
+      "status": 200,
+      "url": "https://data.ny.gov/api/views/39hk-dx4f/files/e4eda342-c857-4052-9c86-85da012f6e6e?download=true"
+    },
+    {
+      "bytes": 112388,
+      "content_type": "application/octet-stream",
+      "file": "MTA_SubwayStations_Overview.pdf",
+      "retrieved_utc": "2026-11-22T02:19:37.580368+00:00",
+      "sha256": "9cc4fe4a4b8996648caebf9fae6a84b916c016e904c3670dad299b24d9b9d299",
+      "status": 200,
+      "url": "https://data.ny.gov/api/views/39hk-dx4f/files/3fe3ae2e-69c7-48ae-a744-61ef0eb56de6?download=true"
+    },
+    {
+      "bytes": 8073047,
+      "content_type": "application/pdf",
+      "file": "broadway_junction_study.pdf",
+      "retrieved_utc": "2026-11-22T02:19:37.305160+00:00",
+      "sha256": "3bbf4b73d8afadf19b40b754ee56784bac3d5eb92ecf02e5e9aee749a37b701d",
+      "status": 200,
+      "url": "https://www.nyc.gov/assets/planning/download/pdf/plans/transportation/broadway_junction_complete.pdf"
+    },
+    {
+      "bytes": 79322,
+      "content_type": "application/json;charset=utf-8",
+      "file": "entries_oct2026_118.json",
+      "retrieved_utc": "2026-11-22T02:23:42.437831+00:00",
+      "sha256": "02339b9b893c82f8287fc70a913a4be173e671a8edf7291cbf30d54375fbfd43",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/5wq4-mkjj.json?%24select=transit_timestamp%2Cstation_complex_id%2Csum%28ridership%29+as+entries%2Csum%28transfers%29+as+fare_transfers&%24where=station_complex_id%3D%27118%27+AND+transit_timestamp+%3E%3D+%272026-10-01T00%3A00%3A00%27+AND+transit_timestamp+%3C+%272026-11-01T00%3A00%3A00%27+AND+transit_mode%3D%27subway%27&%24group=transit_timestamp%2Cstation_complex_id&%24order=transit_timestamp&%24limit=50000"
+    },
+    {
+      "bytes": 85791,
+      "content_type": "application/json;charset=utf-8",
+      "file": "entries_oct2026_119.json",
+      "retrieved_utc": "2026-11-22T02:23:47.833360+00:00",
+      "sha256": "b90110634ac36d7edc8569df24ee897da8f22cb49783757431441b947a541fe9",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/5wq4-mkjj.json?%24select=transit_timestamp%2Cstation_complex_id%2Csum%28ridership%29+as+entries%2Csum%28transfers%29+as+fare_transfers&%24where=station_complex_id%3D%27119%27+AND+transit_timestamp+%3E%3D+%272026-10-01T00%3A00%3A00%27+AND+transit_timestamp+%3C+%272026-11-01T00%3A00%3A00%27+AND+transit_mode%3D%27subway%27&%24group=transit_timestamp%2Cstation_complex_id&%24order=transit_timestamp&%24limit=50000"
+    },
+    {
+      "bytes": 85144,
+      "content_type": "application/json;charset=utf-8",
+      "file": "entries_oct2026_120.json",
+      "retrieved_utc": "2026-11-22T02:23:49.852955+00:00",
+      "sha256": "74b6c9469914050ca4de54d2020cb60d3a13a94121f1d9e3f3705c0aa7a2fece",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/5wq4-mkjj.json?%24select=transit_timestamp%2Cstation_complex_id%2Csum%28ridership%29+as+entries%2Csum%28transfers%29+as+fare_transfers&%24where=station_complex_id%3D%27120%27+AND+transit_timestamp+%3E%3D+%272026-10-01T00%3A00%3A00%27+AND+transit_timestamp+%3C+%272026-11-01T00%3A00%3A00%27+AND+transit_mode%3D%27subway%27&%24group=transit_timestamp%2Cstation_complex_id&%24order=transit_timestamp&%24limit=50000"
+    },
+    {
+      "bytes": 87108,
+      "content_type": "application/json;charset=utf-8",
+      "file": "entries_oct2026_122.json",
+      "retrieved_utc": "2026-11-22T02:23:54.919235+00:00",
+      "sha256": "92a595ddeefb6ad98f75dafd46ecae440bb764b49695f42b05ee56f6661e1a65",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/5wq4-mkjj.json?%24select=transit_timestamp%2Cstation_complex_id%2Csum%28ridership%29+as+entries%2Csum%28transfers%29+as+fare_transfers&%24where=station_complex_id%3D%27122%27+AND+transit_timestamp+%3E%3D+%272026-10-01T00%3A00%3A00%27+AND+transit_timestamp+%3C+%272026-11-01T00%3A00%3A00%27+AND+transit_mode%3D%27subway%27&%24group=transit_timestamp%2Cstation_complex_id&%24order=transit_timestamp&%24limit=50000"
+    },
+    {
+      "bytes": 87314,
+      "content_type": "application/json;charset=utf-8",
+      "file": "entries_oct2026_123.json",
+      "retrieved_utc": "2026-11-22T02:23:55.647235+00:00",
+      "sha256": "f9d0f1dc373347eba4134aa3aaefdfa82aba2c23485a7c685a8f7e4a6167b40a",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/5wq4-mkjj.json?%24select=transit_timestamp%2Cstation_complex_id%2Csum%28ridership%29+as+entries%2Csum%28transfers%29+as+fare_transfers&%24where=station_complex_id%3D%27123%27+AND+transit_timestamp+%3E%3D+%272026-10-01T00%3A00%3A00%27+AND+transit_timestamp+%3C+%272026-11-01T00%3A00%3A00%27+AND+transit_mode%3D%27subway%27&%24group=transit_timestamp%2Cstation_complex_id&%24order=transit_timestamp&%24limit=50000"
+    },
+    {
+      "bytes": 86788,
+      "content_type": "application/json;charset=utf-8",
+      "file": "entries_oct2026_124.json",
+      "retrieved_utc": "2026-11-22T02:23:57.416963+00:00",
+      "sha256": "ccc7539e8c0bba19fbc96574ef1b94c9b144701dd14fbc95b8da97b0b1c7403c",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/5wq4-mkjj.json?%24select=transit_timestamp%2Cstation_complex_id%2Csum%28ridership%29+as+entries%2Csum%28transfers%29+as+fare_transfers&%24where=station_complex_id%3D%27124%27+AND+transit_timestamp+%3E%3D+%272026-10-01T00%3A00%3A00%27+AND+transit_timestamp+%3C+%272026-11-01T00%3A00%3A00%27+AND+transit_mode%3D%27subway%27&%24group=transit_timestamp%2Cstation_complex_id&%24order=transit_timestamp&%24limit=50000"
+    },
+    {
+      "bytes": 86875,
+      "content_type": "application/json;charset=utf-8",
+      "file": "entries_oct2026_125.json",
+      "retrieved_utc": "2026-11-22T02:24:00.118474+00:00",
+      "sha256": "911db321c23bb3f3d3edc8d3b4f1ca6055a0e695de0854f9d97b79f09784b178",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/5wq4-mkjj.json?%24select=transit_timestamp%2Cstation_complex_id%2Csum%28ridership%29+as+entries%2Csum%28transfers%29+as+fare_transfers&%24where=station_complex_id%3D%27125%27+AND+transit_timestamp+%3E%3D+%272026-10-01T00%3A00%3A00%27+AND+transit_timestamp+%3C+%272026-11-01T00%3A00%3A00%27+AND+transit_mode%3D%27subway%27&%24group=transit_timestamp%2Cstation_complex_id&%24order=transit_timestamp&%24limit=50000"
+    },
+    {
+      "bytes": 87079,
+      "content_type": "application/json;charset=utf-8",
+      "file": "entries_oct2026_126.json",
+      "retrieved_utc": "2026-11-22T02:24:04.245726+00:00",
+      "sha256": "c32c8e05a138f25126e26d5af862b79ad31beed4266b50adcdd228eba2baf83f",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/5wq4-mkjj.json?%24select=transit_timestamp%2Cstation_complex_id%2Csum%28ridership%29+as+entries%2Csum%28transfers%29+as+fare_transfers&%24where=station_complex_id%3D%27126%27+AND+transit_timestamp+%3E%3D+%272026-10-01T00%3A00%3A00%27+AND+transit_timestamp+%3C+%272026-11-01T00%3A00%3A00%27+AND+transit_mode%3D%27subway%27&%24group=transit_timestamp%2Cstation_complex_id&%24order=transit_timestamp&%24limit=50000"
+    },
+    {
+      "bytes": 87314,
+      "content_type": "application/json;charset=utf-8",
+      "file": "entries_oct2026_127.json",
+      "retrieved_utc": "2026-11-22T02:24:07.290309+00:00",
+      "sha256": "447ac3c315b74b7d82fd14d94bb4104a0d7f5dc5e887e1bc8023127b32c1ab66",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/5wq4-mkjj.json?%24select=transit_timestamp%2Cstation_complex_id%2Csum%28ridership%29+as+entries%2Csum%28transfers%29+as+fare_transfers&%24where=station_complex_id%3D%27127%27+AND+transit_timestamp+%3E%3D+%272026-10-01T00%3A00%3A00%27+AND+transit_timestamp+%3C+%272026-11-01T00%3A00%3A00%27+AND+transit_mode%3D%27subway%27&%24group=transit_timestamp%2Cstation_complex_id&%24order=transit_timestamp&%24limit=50000"
+    },
+    {
+      "bytes": 87145,
+      "content_type": "application/json;charset=utf-8",
+      "file": "entries_oct2026_129.json",
+      "retrieved_utc": "2026-11-22T02:24:09.592153+00:00",
+      "sha256": "1c4f9365ca34f4f41be40c57154bf979e4fac917afa5ba64b9d491a6b471be5b",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/5wq4-mkjj.json?%24select=transit_timestamp%2Cstation_complex_id%2Csum%28ridership%29+as+entries%2Csum%28transfers%29+as+fare_transfers&%24where=station_complex_id%3D%27129%27+AND+transit_timestamp+%3E%3D+%272026-10-01T00%3A00%3A00%27+AND+transit_timestamp+%3C+%272026-11-01T00%3A00%3A00%27+AND+transit_mode%3D%27subway%27&%24group=transit_timestamp%2Cstation_complex_id&%24order=transit_timestamp&%24limit=50000"
+    },
+    {
+      "bytes": 86505,
+      "content_type": "application/json;charset=utf-8",
+      "file": "entries_oct2026_130.json",
+      "retrieved_utc": "2026-11-22T02:24:11.389478+00:00",
+      "sha256": "654c77190ba13ccfa3f63e10b0382f2517673f8637c147972fa76260558f72b7",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/5wq4-mkjj.json?%24select=transit_timestamp%2Cstation_complex_id%2Csum%28ridership%29+as+entries%2Csum%28transfers%29+as+fare_transfers&%24where=station_complex_id%3D%27130%27+AND+transit_timestamp+%3E%3D+%272026-10-01T00%3A00%3A00%27+AND+transit_timestamp+%3C+%272026-11-01T00%3A00%3A00%27+AND+transit_mode%3D%27subway%27&%24group=transit_timestamp%2Cstation_complex_id&%24order=transit_timestamp&%24limit=50000"
+    },
+    {
+      "bytes": 86266,
+      "content_type": "application/json;charset=utf-8",
+      "file": "entries_oct2026_131.json",
+      "retrieved_utc": "2026-11-22T02:24:15.019412+00:00",
+      "sha256": "a214ea7902ca5206cd7fc36478e89d277bc0ff0d748a570c3c081d94ab3c607e",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/5wq4-mkjj.json?%24select=transit_timestamp%2Cstation_complex_id%2Csum%28ridership%29+as+entries%2Csum%28transfers%29+as+fare_transfers&%24where=station_complex_id%3D%27131%27+AND+transit_timestamp+%3E%3D+%272026-10-01T00%3A00%3A00%27+AND+transit_timestamp+%3C+%272026-11-01T00%3A00%3A00%27+AND+transit_mode%3D%27subway%27&%24group=transit_timestamp%2Cstation_complex_id&%24order=transit_timestamp&%24limit=50000"
+    },
+    {
+      "bytes": 84093,
+      "content_type": "application/json;charset=utf-8",
+      "file": "entries_oct2026_133.json",
+      "retrieved_utc": "2026-11-22T02:24:16.322349+00:00",
+      "sha256": "1c9e63c4fcdad76f743b4cce77706de2e24c55f6ebe7e8b1c8baf5dd964d02f9",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/5wq4-mkjj.json?%24select=transit_timestamp%2Cstation_complex_id%2Csum%28ridership%29+as+entries%2Csum%28transfers%29+as+fare_transfers&%24where=station_complex_id%3D%27133%27+AND+transit_timestamp+%3E%3D+%272026-10-01T00%3A00%3A00%27+AND+transit_timestamp+%3C+%272026-11-01T00%3A00%3A00%27+AND+transit_mode%3D%27subway%27&%24group=transit_timestamp%2Cstation_complex_id&%24order=transit_timestamp&%24limit=50000"
+    },
+    {
+      "bytes": 84481,
+      "content_type": "application/json;charset=utf-8",
+      "file": "entries_oct2026_134.json",
+      "retrieved_utc": "2026-11-22T02:24:18.721983+00:00",
+      "sha256": "b7a4aefbc284c26ac191679c920d8ce96d4b109d48d495927b35555d163718cb",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/5wq4-mkjj.json?%24select=transit_timestamp%2Cstation_complex_id%2Csum%28ridership%29+as+entries%2Csum%28transfers%29+as+fare_transfers&%24where=station_complex_id%3D%27134%27+AND+transit_timestamp+%3E%3D+%272026-10-01T00%3A00%3A00%27+AND+transit_timestamp+%3C+%272026-11-01T00%3A00%3A00%27+AND+transit_mode%3D%27subway%27&%24group=transit_timestamp%2Cstation_complex_id&%24order=transit_timestamp&%24limit=50000"
+    },
+    {
+      "bytes": 85816,
+      "content_type": "application/json;charset=utf-8",
+      "file": "entries_oct2026_135.json",
+      "retrieved_utc": "2026-11-22T02:24:20.082196+00:00",
+      "sha256": "6ee1b19877df6493f6e1c55d9d7edec7b53e825ab6617a1fab0725627038b06f",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/5wq4-mkjj.json?%24select=transit_timestamp%2Cstation_complex_id%2Csum%28ridership%29+as+entries%2Csum%28transfers%29+as+fare_transfers&%24where=station_complex_id%3D%27135%27+AND+transit_timestamp+%3E%3D+%272026-10-01T00%3A00%3A00%27+AND+transit_timestamp+%3C+%272026-11-01T00%3A00%3A00%27+AND+transit_mode%3D%27subway%27&%24group=transit_timestamp%2Cstation_complex_id&%24order=transit_timestamp&%24limit=50000"
+    },
+    {
+      "bytes": 84684,
+      "content_type": "application/json;charset=utf-8",
+      "file": "entries_oct2026_136.json",
+      "retrieved_utc": "2026-11-22T02:24:22.574665+00:00",
+      "sha256": "9aa0d28acba7443b2f32e3149c24a293a3d5b096fc95cf54600cd280cad10b13",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/5wq4-mkjj.json?%24select=transit_timestamp%2Cstation_complex_id%2Csum%28ridership%29+as+entries%2Csum%28transfers%29+as+fare_transfers&%24where=station_complex_id%3D%27136%27+AND+transit_timestamp+%3E%3D+%272026-10-01T00%3A00%3A00%27+AND+transit_timestamp+%3C+%272026-11-01T00%3A00%3A00%27+AND+transit_mode%3D%27subway%27&%24group=transit_timestamp%2Cstation_complex_id&%24order=transit_timestamp&%24limit=50000"
+    },
+    {
+      "bytes": 84329,
+      "content_type": "application/json;charset=utf-8",
+      "file": "entries_oct2026_137.json",
+      "retrieved_utc": "2026-11-22T02:24:24.062608+00:00",
+      "sha256": "1b5abb30bae0394691bd5cc378c7bd2b6737fc7bbf6355f8cbc4ee7f66b88902",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/5wq4-mkjj.json?%24select=transit_timestamp%2Cstation_complex_id%2Csum%28ridership%29+as+entries%2Csum%28transfers%29+as+fare_transfers&%24where=station_complex_id%3D%27137%27+AND+transit_timestamp+%3E%3D+%272026-10-01T00%3A00%3A00%27+AND+transit_timestamp+%3C+%272026-11-01T00%3A00%3A00%27+AND+transit_mode%3D%27subway%27&%24group=transit_timestamp%2Cstation_complex_id&%24order=transit_timestamp&%24limit=50000"
+    },
+    {
+      "bytes": 87794,
+      "content_type": "application/json;charset=utf-8",
+      "file": "entries_oct2026_138.json",
+      "retrieved_utc": "2026-11-22T02:24:26.076789+00:00",
+      "sha256": "9929a5b2bc5f452c02fb4304141bc2a7cc80a7e2904d4c2d8e0d0a20f04db2b0",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/5wq4-mkjj.json?%24select=transit_timestamp%2Cstation_complex_id%2Csum%28ridership%29+as+entries%2Csum%28transfers%29+as+fare_transfers&%24where=station_complex_id%3D%27138%27+AND+transit_timestamp+%3E%3D+%272026-10-01T00%3A00%3A00%27+AND+transit_timestamp+%3C+%272026-11-01T00%3A00%3A00%27+AND+transit_mode%3D%27subway%27&%24group=transit_timestamp%2Cstation_complex_id&%24order=transit_timestamp&%24limit=50000"
+    },
+    {
+      "bytes": 88125,
+      "content_type": "application/json;charset=utf-8",
+      "file": "entries_oct2026_601.json",
+      "retrieved_utc": "2026-11-22T02:24:28.684817+00:00",
+      "sha256": "21d2bc7935d914c02b3cb08126eb9441746f917b850114ecc31f75a300793ba2",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/5wq4-mkjj.json?%24select=transit_timestamp%2Cstation_complex_id%2Csum%28ridership%29+as+entries%2Csum%28transfers%29+as+fare_transfers&%24where=station_complex_id%3D%27601%27+AND+transit_timestamp+%3E%3D+%272026-10-01T00%3A00%3A00%27+AND+transit_timestamp+%3C+%272026-11-01T00%3A00%3A00%27+AND+transit_mode%3D%27subway%27&%24group=transit_timestamp%2Cstation_complex_id&%24order=transit_timestamp&%24limit=50000"
+    },
+    {
+      "bytes": 88568,
+      "content_type": "application/json;charset=utf-8",
+      "file": "entries_oct2026_602.json",
+      "retrieved_utc": "2026-11-22T02:24:31.483962+00:00",
+      "sha256": "5444896fbffee5aa2b7220b47fb29ab8b236c976a0d6597fd4d94e864bb5c1c1",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/5wq4-mkjj.json?%24select=transit_timestamp%2Cstation_complex_id%2Csum%28ridership%29+as+entries%2Csum%28transfers%29+as+fare_transfers&%24where=station_complex_id%3D%27602%27+AND+transit_timestamp+%3E%3D+%272026-10-01T00%3A00%3A00%27+AND+transit_timestamp+%3C+%272026-11-01T00%3A00%3A00%27+AND+transit_mode%3D%27subway%27&%24group=transit_timestamp%2Cstation_complex_id&%24order=transit_timestamp&%24limit=50000"
+    },
+    {
+      "bytes": 87957,
+      "content_type": "application/json;charset=utf-8",
+      "file": "entries_oct2026_618.json",
+      "retrieved_utc": "2026-11-22T02:24:34.775200+00:00",
+      "sha256": "60b2a79b77142b10a867bb77ac3feb33096cd27ab5790e9da98d33e2750f2e29",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/5wq4-mkjj.json?%24select=transit_timestamp%2Cstation_complex_id%2Csum%28ridership%29+as+entries%2Csum%28transfers%29+as+fare_transfers&%24where=station_complex_id%3D%27618%27+AND+transit_timestamp+%3E%3D+%272026-10-01T00%3A00%3A00%27+AND+transit_timestamp+%3C+%272026-11-01T00%3A00%3A00%27+AND+transit_mode%3D%27subway%27&%24group=transit_timestamp%2Cstation_complex_id&%24order=transit_timestamp&%24limit=50000"
+    },
+    {
+      "bytes": 87470,
+      "content_type": "application/json;charset=utf-8",
+      "file": "entries_oct2026_621.json",
+      "retrieved_utc": "2026-11-22T02:24:37.387814+00:00",
+      "sha256": "1d4a0ff151b3ebe26f3dc6906441dc6eaa1cf299e55c9a7b46df673085f016bb",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/5wq4-mkjj.json?%24select=transit_timestamp%2Cstation_complex_id%2Csum%28ridership%29+as+entries%2Csum%28transfers%29+as+fare_transfers&%24where=station_complex_id%3D%27621%27+AND+transit_timestamp+%3E%3D+%272026-10-01T00%3A00%3A00%27+AND+transit_timestamp+%3C+%272026-11-01T00%3A00%3A00%27+AND+transit_mode%3D%27subway%27&%24group=transit_timestamp%2Cstation_complex_id&%24order=transit_timestamp&%24limit=50000"
+    },
+    {
+      "bytes": 87474,
+      "content_type": "application/json;charset=utf-8",
+      "file": "entries_oct2026_629.json",
+      "retrieved_utc": "2026-11-22T02:24:40.799607+00:00",
+      "sha256": "a6dd3ed62475fb790b451d23fdb0b4f534fa1f5fba468868f2cbc5ba893587f1",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/5wq4-mkjj.json?%24select=transit_timestamp%2Cstation_complex_id%2Csum%28ridership%29+as+entries%2Csum%28transfers%29+as+fare_transfers&%24where=station_complex_id%3D%27629%27+AND+transit_timestamp+%3E%3D+%272026-10-01T00%3A00%3A00%27+AND+transit_timestamp+%3C+%272026-11-01T00%3A00%3A00%27+AND+transit_mode%3D%27subway%27&%24group=transit_timestamp%2Cstation_complex_id&%24order=transit_timestamp&%24limit=50000"
+    },
+    {
+      "bytes": 87858,
+      "content_type": "application/json;charset=utf-8",
+      "file": "entries_oct2026_630.json",
+      "retrieved_utc": "2026-11-22T02:24:41.571898+00:00",
+      "sha256": "166c4a12b0c2e1ee7130e8e93001c2d21a4f0d4a656cf28b5dfb2ae6ea93ed49",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/5wq4-mkjj.json?%24select=transit_timestamp%2Cstation_complex_id%2Csum%28ridership%29+as+entries%2Csum%28transfers%29+as+fare_transfers&%24where=station_complex_id%3D%27630%27+AND+transit_timestamp+%3E%3D+%272026-10-01T00%3A00%3A00%27+AND+transit_timestamp+%3C+%272026-11-01T00%3A00%3A00%27+AND+transit_mode%3D%27subway%27&%24group=transit_timestamp%2Cstation_complex_id&%24order=transit_timestamp&%24limit=50000"
+    },
+    {
+      "bytes": 41852,
+      "content_type": "application/json; charset=utf-8",
+      "file": "g8es-h7gb_metadata.json",
+      "retrieved_utc": "2026-11-22T02:24:15.937672+00:00",
+      "sha256": "725b94158cc96c52b169c95da83ec74f2ff35e78a01881500d7749985715f70b",
+      "status": 200,
+      "url": "https://data.ny.gov/api/views/g8es-h7gb.json"
+    },
+    {
+      "bytes": 208884,
+      "content_type": "application/octet-stream",
+      "file": "journey_metrics_overview.pdf",
+      "retrieved_utc": "2026-11-22T02:24:16.184016+00:00",
+      "sha256": "a8ee2168875ff12af9db6ea3f1d4c02a85a8fda8c2372c78f01f43adc870b087",
+      "status": 200,
+      "url": "https://data.ny.gov/api/views/r7qk-6tcy/files/5cbd3068-979b-461b-a40d-56ad184c4823?download=true&filename=MTA_SubwayCustomerJourneyMetrics20152019_Overview.pdf"
+    },
+    {
+      "bytes": 6768757,
+      "content_type": "application/json;charset=utf-8",
+      "file": "l_operating_2026-08-15.json",
+      "retrieved_utc": "2026-11-22T02:25:08.534279+00:00",
+      "sha256": "ddf0c0e0152f81133226b070d70552c0749239bb7ea2aa08a723423fd519b2c5",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/g8es-h7gb.json?%24where=line%3D%27L%27+AND+service_date%3D%272026-08-15T00%3A00%3A00%27&%24limit=50000&%24order=train_id%2Cstop_order%2Cschedule_file_number%2Csupplement_schedule_number"
+    },
+    {
+      "bytes": 6064594,
+      "content_type": "application/json;charset=utf-8",
+      "file": "l_operating_2026-08-16.json",
+      "retrieved_utc": "2026-11-22T02:25:08.099921+00:00",
+      "sha256": "4e83fd9f3f2a26894fbc7da8b0a9cd1d8bb1b2b14d553b9844298e9f0cffbd80",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/g8es-h7gb.json?%24where=line%3D%27L%27+AND+service_date%3D%272026-08-16T00%3A00%3A00%27&%24limit=50000&%24order=train_id%2Cstop_order%2Cschedule_file_number%2Csupplement_schedule_number"
+    },
+    {
+      "bytes": 7429441,
+      "content_type": "application/json;charset=utf-8",
+      "file": "l_operating_2026-08-17.json",
+      "retrieved_utc": "2026-11-22T02:25:07.134690+00:00",
+      "sha256": "50b2d7b704c5cad1157bbc241e23af574a68b7d111e50cd15df45b58de0d0192",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/g8es-h7gb.json?%24where=line%3D%27L%27+AND+service_date%3D%272026-08-17T00%3A00%3A00%27&%24limit=50000&%24order=train_id%2Cstop_order%2Cschedule_file_number%2Csupplement_schedule_number"
+    },
+    {
+      "bytes": 6487343,
+      "content_type": "application/json;charset=utf-8",
+      "file": "l_operating_2026-08-18.json",
+      "retrieved_utc": "2026-11-22T02:25:06.139102+00:00",
+      "sha256": "56d60d58e0b2c577e126408a6ebe3af9c21f5a928c1d5ca117f8b16955eefbd7",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/g8es-h7gb.json?%24where=line%3D%27L%27+AND+service_date%3D%272026-08-18T00%3A00%3A00%27&%24limit=50000&%24order=train_id%2Cstop_order%2Cschedule_file_number%2Csupplement_schedule_number"
+    },
+    {
+      "bytes": 6487377,
+      "content_type": "application/json;charset=utf-8",
+      "file": "l_operating_2026-08-19.json",
+      "retrieved_utc": "2026-11-22T02:25:04.468020+00:00",
+      "sha256": "ff4e35dfc12ae04d1961ba3abe57f97004a3d2417d34c1039b18def0e2b9fe9e",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/g8es-h7gb.json?%24where=line%3D%27L%27+AND+service_date%3D%272026-08-19T00%3A00%3A00%27&%24limit=50000&%24order=train_id%2Cstop_order%2Cschedule_file_number%2Csupplement_schedule_number"
+    },
+    {
+      "bytes": 6487343,
+      "content_type": "application/json;charset=utf-8",
+      "file": "l_operating_2026-08-20.json",
+      "retrieved_utc": "2026-11-22T02:25:04.467869+00:00",
+      "sha256": "08671a90b27478d6af8271d13f8705f0c05da690625809f3b691f91988b0ea10",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/g8es-h7gb.json?%24where=line%3D%27L%27+AND+service_date%3D%272026-08-20T00%3A00%3A00%27&%24limit=50000&%24order=train_id%2Cstop_order%2Cschedule_file_number%2Csupplement_schedule_number"
+    },
+    {
+      "bytes": 6416494,
+      "content_type": "application/json;charset=utf-8",
+      "file": "l_operating_2026-08-21.json",
+      "retrieved_utc": "2026-11-22T02:25:04.467718+00:00",
+      "sha256": "e9c099c98b2139ac870c66aa629e2f633079ebee2a5ea337b57735999297a9c8",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/g8es-h7gb.json?%24where=line%3D%27L%27+AND+service_date%3D%272026-08-21T00%3A00%3A00%27&%24limit=50000&%24order=train_id%2Cstop_order%2Cschedule_file_number%2Csupplement_schedule_number"
+    },
+    {
+      "bytes": 3490869,
+      "content_type": "application/json;charset=utf-8",
+      "file": "l_operating_2026-08-22.json",
+      "retrieved_utc": "2026-11-22T02:25:04.467080+00:00",
+      "sha256": "a33d94155aedfe74858b764a1c1df5742ed9b3878cc91843e865e7f6e6b29682",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/g8es-h7gb.json?%24where=line%3D%27L%27+AND+service_date%3D%272026-08-22T00%3A00%3A00%27&%24limit=50000&%24order=train_id%2Cstop_order%2Cschedule_file_number%2Csupplement_schedule_number"
+    },
+    {
+      "bytes": 3,
+      "content_type": "application/json;charset=utf-8",
+      "file": "l_running_times.json",
+      "retrieved_utc": "2026-11-22T02:25:09.859168+00:00",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/sp9g-mzjh.json?%24where=line%3D%27L%27&%24limit=50000"
+    },
+    {
+      "bytes": 7680055,
+      "content_type": "application/pdf",
+      "file": "nyct_rules_2016.pdf",
+      "retrieved_utc": "2026-11-22T02:18:52.894542+00:00",
+      "sha256": "b5b5c411f9562c2a7aa5a9d74aad61c2bfb9b07ecdf44a56629006b832a41df9",
+      "status": 200,
+      "url": "https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=.PDF&FileName=2016+NYCT+Rules+and+Regulations-Master.PDF&ID=40460859"
+    },
+    {
+      "error": "HTTP Error 403: Forbidden",
+      "file": "nyct_transfer_model_appendix.pdf",
+      "retrieved_utc": "2026-11-22T02:18:52.890060+00:00",
+      "url": "https://www.mta.info/document/23156"
+    },
+    {
+      "error": "HTTP Error 403: Forbidden",
+      "file": "nyct_transfer_model_appendix_alt.pdf",
+      "retrieved_utc": "2026-11-22T02:19:37.496356+00:00",
+      "url": "https://new.mta.info/document/23156"
+    },
+    {
+      "error": "The read operation timed out",
+      "file": "od_months.json",
+      "retrieved_utc": "2026-11-22T02:19:37.138454+00:00",
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Ccount%28%2A%29+as+rows&%24group=year%2Cmonth&%24order=year+DESC%2Cmonth+DESC&%24limit=24"
+    },
+    {
+      "bytes": 4161890,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_destination_118.json",
+      "retrieved_utc": "2026-11-22T02:23:42.437078+00:00",
+      "sha256": "60268ee5f1da59689ae013cd7adf119cfe37e80e368b05d3e85fa0f2602c7057",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+destination_station_complex_id%3D118+AND+origin_station_complex_id+NOT+IN+%28118%2C119%2C120%2C122%2C123%2C124%2C125%2C126%2C127%2C129%2C130%2C131%2C133%2C134%2C135%2C136%2C137%2C138%2C601%2C602%2C618%2C621%2C629%2C630%29&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 7243356,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_destination_119.json",
+      "retrieved_utc": "2026-11-22T02:23:46.697423+00:00",
+      "sha256": "05fd8e0f6d5d6d06617333edd8f71027b69b1d1903773b46e827f6e99578eb92",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+destination_station_complex_id%3D119+AND+origin_station_complex_id+NOT+IN+%28118%2C119%2C120%2C122%2C123%2C124%2C125%2C126%2C127%2C129%2C130%2C131%2C133%2C134%2C135%2C136%2C137%2C138%2C601%2C602%2C618%2C621%2C629%2C630%29&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 7274119,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_destination_120.json",
+      "retrieved_utc": "2026-11-22T02:23:48.295584+00:00",
+      "sha256": "a1bde8098fcc52b0f99016fb1a20c8d384409f0fe1fc0ee021134d7f443d0e17",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+destination_station_complex_id%3D120+AND+origin_station_complex_id+NOT+IN+%28118%2C119%2C120%2C122%2C123%2C124%2C125%2C126%2C127%2C129%2C130%2C131%2C133%2C134%2C135%2C136%2C137%2C138%2C601%2C602%2C618%2C621%2C629%2C630%29&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 4543550,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_destination_122.json",
+      "retrieved_utc": "2026-11-22T02:23:53.688040+00:00",
+      "sha256": "6dbdfd3f2e0b98843cac1b268f30a63da3a6d36d61434ed2253d9b5a344da9c3",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+destination_station_complex_id%3D122+AND+origin_station_complex_id+NOT+IN+%28118%2C119%2C120%2C122%2C123%2C124%2C125%2C126%2C127%2C129%2C130%2C131%2C133%2C134%2C135%2C136%2C137%2C138%2C601%2C602%2C618%2C621%2C629%2C630%29&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 4461611,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_destination_123.json",
+      "retrieved_utc": "2026-11-22T02:23:55.641553+00:00",
+      "sha256": "4444a6a208d5ad07bbcb1ba0e62ab9c5b6dddceb87a248b0a18ea581cfc70c9e",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+destination_station_complex_id%3D123+AND+origin_station_complex_id+NOT+IN+%28118%2C119%2C120%2C122%2C123%2C124%2C125%2C126%2C127%2C129%2C130%2C131%2C133%2C134%2C135%2C136%2C137%2C138%2C601%2C602%2C618%2C621%2C629%2C630%29&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 4207832,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_destination_124.json",
+      "retrieved_utc": "2026-11-22T02:23:56.286716+00:00",
+      "sha256": "264908f5166c8692c5f9e9219abf8ce618d9ef8d7a69acf866f23ab7d20ecca2",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+destination_station_complex_id%3D124+AND+origin_station_complex_id+NOT+IN+%28118%2C119%2C120%2C122%2C123%2C124%2C125%2C126%2C127%2C129%2C130%2C131%2C133%2C134%2C135%2C136%2C137%2C138%2C601%2C602%2C618%2C621%2C629%2C630%29&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 4667542,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_destination_125.json",
+      "retrieved_utc": "2026-11-22T02:23:58.258449+00:00",
+      "sha256": "5483ac34e367a028a2cd890d5551384d38f7928e539ab0e60271320812546037",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+destination_station_complex_id%3D125+AND+origin_station_complex_id+NOT+IN+%28118%2C119%2C120%2C122%2C123%2C124%2C125%2C126%2C127%2C129%2C130%2C131%2C133%2C134%2C135%2C136%2C137%2C138%2C601%2C602%2C618%2C621%2C629%2C630%29&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 5144722,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_destination_126.json",
+      "retrieved_utc": "2026-11-22T02:24:01.562740+00:00",
+      "sha256": "b73f5c21f8bcfa4d55d9098123bab178c5d1614352335a1c93cc9921532a0e6f",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+destination_station_complex_id%3D126+AND+origin_station_complex_id+NOT+IN+%28118%2C119%2C120%2C122%2C123%2C124%2C125%2C126%2C127%2C129%2C130%2C131%2C133%2C134%2C135%2C136%2C137%2C138%2C601%2C602%2C618%2C621%2C629%2C630%29&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 5151302,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_destination_127.json",
+      "retrieved_utc": "2026-11-22T02:24:05.917142+00:00",
+      "sha256": "6a2971705fe3f0a28e7d466d1a607d54a98e2d3237b140a11140d9cfc395d1db",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+destination_station_complex_id%3D127+AND+origin_station_complex_id+NOT+IN+%28118%2C119%2C120%2C122%2C123%2C124%2C125%2C126%2C127%2C129%2C130%2C131%2C133%2C134%2C135%2C136%2C137%2C138%2C601%2C602%2C618%2C621%2C629%2C630%29&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 4391511,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_destination_129.json",
+      "retrieved_utc": "2026-11-22T02:24:08.301573+00:00",
+      "sha256": "0f9f2ba24159189fc15500cb4ca13b614edf205b2ae3130cf5f527341495f949",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+destination_station_complex_id%3D129+AND+origin_station_complex_id+NOT+IN+%28118%2C119%2C120%2C122%2C123%2C124%2C125%2C126%2C127%2C129%2C130%2C131%2C133%2C134%2C135%2C136%2C137%2C138%2C601%2C602%2C618%2C621%2C629%2C630%29&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 3160632,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_destination_130.json",
+      "retrieved_utc": "2026-11-22T02:24:10.004669+00:00",
+      "sha256": "84b7b0e5ea140c82b379d0004666efaf1e2ff562a94fe158ef7066590f2bcd88",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+destination_station_complex_id%3D130+AND+origin_station_complex_id+NOT+IN+%28118%2C119%2C120%2C122%2C123%2C124%2C125%2C126%2C127%2C129%2C130%2C131%2C133%2C134%2C135%2C136%2C137%2C138%2C601%2C602%2C618%2C621%2C629%2C630%29&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 2155522,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_destination_131.json",
+      "retrieved_utc": "2026-11-22T02:24:13.057657+00:00",
+      "sha256": "331f192aef26bcb301acb3772d4227f3f13b3bb2d2fdc20789c1364dfa23e9bb",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+destination_station_complex_id%3D131+AND+origin_station_complex_id+NOT+IN+%28118%2C119%2C120%2C122%2C123%2C124%2C125%2C126%2C127%2C129%2C130%2C131%2C133%2C134%2C135%2C136%2C137%2C138%2C601%2C602%2C618%2C621%2C629%2C630%29&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 2092432,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_destination_133.json",
+      "retrieved_utc": "2026-11-22T02:24:16.305568+00:00",
+      "sha256": "abd5fbaa52a7f7e705f5510324352d5f38d70dc774100677bd58bea5cc4e94d6",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+destination_station_complex_id%3D133+AND+origin_station_complex_id+NOT+IN+%28118%2C119%2C120%2C122%2C123%2C124%2C125%2C126%2C127%2C129%2C130%2C131%2C133%2C134%2C135%2C136%2C137%2C138%2C601%2C602%2C618%2C621%2C629%2C630%29&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 2466474,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_destination_134.json",
+      "retrieved_utc": "2026-11-22T02:24:18.375870+00:00",
+      "sha256": "66ab4f42eff8a3128235512fa0719782bf539ed299ff3dd2365eb8b0a8438d50",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+destination_station_complex_id%3D134+AND+origin_station_complex_id+NOT+IN+%28118%2C119%2C120%2C122%2C123%2C124%2C125%2C126%2C127%2C129%2C130%2C131%2C133%2C134%2C135%2C136%2C137%2C138%2C601%2C602%2C618%2C621%2C629%2C630%29&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 2440029,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_destination_135.json",
+      "retrieved_utc": "2026-11-22T02:24:19.495815+00:00",
+      "sha256": "13c4550c14761874e5c90c328f57876ab61c08ab4ead564ca9da1ac6dceb0d02",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+destination_station_complex_id%3D135+AND+origin_station_complex_id+NOT+IN+%28118%2C119%2C120%2C122%2C123%2C124%2C125%2C126%2C127%2C129%2C130%2C131%2C133%2C134%2C135%2C136%2C137%2C138%2C601%2C602%2C618%2C621%2C629%2C630%29&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 2811856,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_destination_136.json",
+      "retrieved_utc": "2026-11-22T02:24:21.980089+00:00",
+      "sha256": "1b407e16182aca3b393e22a6247843389c92ad903e7862589200687e0de3f126",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+destination_station_complex_id%3D136+AND+origin_station_complex_id+NOT+IN+%28118%2C119%2C120%2C122%2C123%2C124%2C125%2C126%2C127%2C129%2C130%2C131%2C133%2C134%2C135%2C136%2C137%2C138%2C601%2C602%2C618%2C621%2C629%2C630%29&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 2409041,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_destination_137.json",
+      "retrieved_utc": "2026-11-22T02:24:23.415746+00:00",
+      "sha256": "b47dbab920e49b0c67f4363e004387c5362632c8bb823d880c8f8e0eb996bb88",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+destination_station_complex_id%3D137+AND+origin_station_complex_id+NOT+IN+%28118%2C119%2C120%2C122%2C123%2C124%2C125%2C126%2C127%2C129%2C130%2C131%2C133%2C134%2C135%2C136%2C137%2C138%2C601%2C602%2C618%2C621%2C629%2C630%29&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 5230728,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_destination_138.json",
+      "retrieved_utc": "2026-11-22T02:24:25.847671+00:00",
+      "sha256": "3b191b7d7078d95d0dbc933e7f476b9f30166589ac252470e05e52c13d38fd56",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+destination_station_complex_id%3D138+AND+origin_station_complex_id+NOT+IN+%28118%2C119%2C120%2C122%2C123%2C124%2C125%2C126%2C127%2C129%2C130%2C131%2C133%2C134%2C135%2C136%2C137%2C138%2C601%2C602%2C618%2C621%2C629%2C630%29&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 8728593,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_destination_601.json",
+      "retrieved_utc": "2026-11-22T02:24:26.715212+00:00",
+      "sha256": "56884eb07e55f9c14d51c7cc2daae097fe566e68a0300bdee06c3d481bf9feec",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+destination_station_complex_id%3D601+AND+origin_station_complex_id+NOT+IN+%28118%2C119%2C120%2C122%2C123%2C124%2C125%2C126%2C127%2C129%2C130%2C131%2C133%2C134%2C135%2C136%2C137%2C138%2C601%2C602%2C618%2C621%2C629%2C630%29&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 9844801,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_destination_602.json",
+      "retrieved_utc": "2026-11-22T02:27:53.885614+00:00",
+      "sha256": "408e184407016974b4327cfd4fd7b4c799531679d5934b19351fa99b14cbe91f",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+destination_station_complex_id%3D602+AND+origin_station_complex_id+NOT+IN+%28118%2C119%2C120%2C122%2C123%2C124%2C125%2C126%2C127%2C129%2C130%2C131%2C133%2C134%2C135%2C136%2C137%2C138%2C601%2C602%2C618%2C621%2C629%2C630%29&%24limit=100000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 8495050,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_destination_618.json",
+      "retrieved_utc": "2026-11-22T02:24:33.251199+00:00",
+      "sha256": "8be00079474f719b911f2d1dd8f93762eb3aa5e242be186c70da5f2965cd836f",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+destination_station_complex_id%3D618+AND+origin_station_complex_id+NOT+IN+%28118%2C119%2C120%2C122%2C123%2C124%2C125%2C126%2C127%2C129%2C130%2C131%2C133%2C134%2C135%2C136%2C137%2C138%2C601%2C602%2C618%2C621%2C629%2C630%29&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 5170669,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_destination_621.json",
+      "retrieved_utc": "2026-11-22T02:24:35.464990+00:00",
+      "sha256": "ff0cc294503e8b6e867b620bfd8c7757dc81a4063d3fbee03c049aa649b69d71",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+destination_station_complex_id%3D621+AND+origin_station_complex_id+NOT+IN+%28118%2C119%2C120%2C122%2C123%2C124%2C125%2C126%2C127%2C129%2C130%2C131%2C133%2C134%2C135%2C136%2C137%2C138%2C601%2C602%2C618%2C621%2C629%2C630%29&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 6184729,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_destination_629.json",
+      "retrieved_utc": "2026-11-22T02:24:38.929675+00:00",
+      "sha256": "53f16be05bde00732988d9ae8effd83edd44b0f12719045d2b62f3ca5eb14c9e",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+destination_station_complex_id%3D629+AND+origin_station_complex_id+NOT+IN+%28118%2C119%2C120%2C122%2C123%2C124%2C125%2C126%2C127%2C129%2C130%2C131%2C133%2C134%2C135%2C136%2C137%2C138%2C601%2C602%2C618%2C621%2C629%2C630%29&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 6478652,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_destination_630.json",
+      "retrieved_utc": "2026-11-22T02:24:41.460565+00:00",
+      "sha256": "01c32bb51c035620bb14eaa65878d62db6e86c56fe221be99b5f6b34a0215319",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+destination_station_complex_id%3D630+AND+origin_station_complex_id+NOT+IN+%28118%2C119%2C120%2C122%2C123%2C124%2C125%2C126%2C127%2C129%2C130%2C131%2C133%2C134%2C135%2C136%2C137%2C138%2C601%2C602%2C618%2C621%2C629%2C630%29&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 4480867,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_origin_118.json",
+      "retrieved_utc": "2026-11-22T02:23:42.436067+00:00",
+      "sha256": "ca5c1249edf837d7725e3ef144b4b1450b0a6a8b61f6a772ea6c19dde61975d4",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+origin_station_complex_id%3D118&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 8194351,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_origin_119.json",
+      "retrieved_utc": "2026-11-22T02:23:42.439093+00:00",
+      "sha256": "ba2e0fd64a9503dde05805d956be6bae51f016c7400c27009a36c4386e5de7e6",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+origin_station_complex_id%3D119&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 8267316,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_origin_120.json",
+      "retrieved_utc": "2026-11-22T02:23:47.971093+00:00",
+      "sha256": "fdbd93e27906adf31b0fee15d82065057ccb87f667a75e08828df6d172dcb6af",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+origin_station_complex_id%3D120&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 5331138,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_origin_122.json",
+      "retrieved_utc": "2026-11-22T02:23:50.612855+00:00",
+      "sha256": "51e56345643d2ea41e1e3a489b54448e2ad4209c61967d75b0a4c69c1124fb64",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+origin_station_complex_id%3D122&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 5359388,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_origin_123.json",
+      "retrieved_utc": "2026-11-22T02:23:55.414847+00:00",
+      "sha256": "a034a42f1cf47ecd8d54dd8f6f87221c202bf2df3fa0d309306f049ca9ec7256",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+origin_station_complex_id%3D123&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 4963511,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_origin_124.json",
+      "retrieved_utc": "2026-11-22T02:23:55.720550+00:00",
+      "sha256": "77fac540be62bbe07c42e3ccab69b36c9cf12170f93bfb941b2e85688d682698",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+origin_station_complex_id%3D124&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 5564224,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_origin_125.json",
+      "retrieved_utc": "2026-11-22T02:23:57.870201+00:00",
+      "sha256": "c4be995fff742a6a6ca2a31871d74d03a5d947656d579701170478b78cc961d1",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+origin_station_complex_id%3D125&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 6527133,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_origin_126.json",
+      "retrieved_utc": "2026-11-22T02:24:00.504560+00:00",
+      "sha256": "f86b37f245e67c50c78d123e6ba8ec5afc7381d940b327a67d3a8b7a0f0a95de",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+origin_station_complex_id%3D126&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 6103179,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_origin_127.json",
+      "retrieved_utc": "2026-11-22T02:24:05.612064+00:00",
+      "sha256": "b8b27ec4febb583d4732d3246f3b74018a26507c582de00d0da1e14fab11ac4b",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+origin_station_complex_id%3D127&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 5429987,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_origin_129.json",
+      "retrieved_utc": "2026-11-22T02:24:07.699446+00:00",
+      "sha256": "a1d1d798ecfb1610615e3abd2c60d64c1323eb46bca2631453de038910f13945",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+origin_station_complex_id%3D129&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 3884856,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_origin_130.json",
+      "retrieved_utc": "2026-11-22T02:24:09.893370+00:00",
+      "sha256": "5c0db629b1adfda4314d6244909252c71cc7e1de901e9a18738d6575b77fda69",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+origin_station_complex_id%3D130&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 2509295,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_origin_131.json",
+      "retrieved_utc": "2026-11-22T02:24:11.466765+00:00",
+      "sha256": "201112bcb1d5784704b39919d788a3857bd553bc88665c31a5f5249212c82ab1",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+origin_station_complex_id%3D131&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 2391197,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_origin_133.json",
+      "retrieved_utc": "2026-11-22T02:24:15.563600+00:00",
+      "sha256": "ee48436db41e68e09a6b2aca4248f4c5a6e0589934f3bdffabe0b0a95f093fe2",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+origin_station_complex_id%3D133&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 2863905,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_origin_134.json",
+      "retrieved_utc": "2026-11-22T02:24:17.167344+00:00",
+      "sha256": "b5cd5392ea68bb1c14b6aa4e2bce79008e02ef9a6d8f957d6d56a92460b22820",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+origin_station_complex_id%3D134&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 2914609,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_origin_135.json",
+      "retrieved_utc": "2026-11-22T02:24:19.316637+00:00",
+      "sha256": "03ff6e809f1363538f8c6a77c5ed570591a58780d923687f4536c4d52572d0c8",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+origin_station_complex_id%3D135&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 3174995,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_origin_136.json",
+      "retrieved_utc": "2026-11-22T02:24:21.707409+00:00",
+      "sha256": "51c404801ff472f8c8b793fa652cbe328cfba8b6b6e8f2529076255a117e1d7e",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+origin_station_complex_id%3D136&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 2799012,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_origin_137.json",
+      "retrieved_utc": "2026-11-22T02:24:23.173911+00:00",
+      "sha256": "eb3529ab30f02d3a779288838070e1ad2ca4a451dd9348ad19acc79f9f06fb51",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+origin_station_complex_id%3D137&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 5735062,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_origin_138.json",
+      "retrieved_utc": "2026-11-22T02:24:25.031466+00:00",
+      "sha256": "27a71553821b1926608430eaafdf4a6c4fd1c179cb395a250b5012362570cfae",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+origin_station_complex_id%3D138&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 9692363,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_origin_601.json",
+      "retrieved_utc": "2026-11-22T02:27:53.687737+00:00",
+      "sha256": "e2d8b391865971c61466c9c88015d41d9f3cd507c2b9969dc81e76431d67d57f",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+origin_station_complex_id%3D601&%24limit=100000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 10959676,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_origin_602.json",
+      "retrieved_utc": "2026-11-22T02:27:53.885790+00:00",
+      "sha256": "14b3db67e8985435a692f98c985814ad0e7bb19bf93ebbefda27075c44a52b95",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+origin_station_complex_id%3D602&%24limit=100000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 9416701,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_origin_618.json",
+      "retrieved_utc": "2026-11-22T02:27:53.880005+00:00",
+      "sha256": "b6aa80a8e452ddb362879dd5df91e754667c2638cf7d68d8adba587632584276",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+origin_station_complex_id%3D618&%24limit=100000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 5887867,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_origin_621.json",
+      "retrieved_utc": "2026-11-22T02:24:35.258677+00:00",
+      "sha256": "d9715737b72847c43c8e6493a7041076e6dd76ce4f49fa4aab8ed40f5aead56d",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+origin_station_complex_id%3D621&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 7492735,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_origin_629.json",
+      "retrieved_utc": "2026-11-22T02:24:37.802089+00:00",
+      "sha256": "69a8afd27b877147d7b516c5b618e88dc017df878b3c2bd7d8ec3c937e8233fb",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+origin_station_complex_id%3D629&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 7558230,
+      "content_type": "application/json;charset=utf-8",
+      "file": "od_oct2026_origin_630.json",
+      "retrieved_utc": "2026-11-22T02:24:41.331444+00:00",
+      "sha256": "8dee1e81bcaabf29a2fcc7a81d7a9258b768d678cff9727003a534376faf5eed",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/28vm-gjqr.json?%24select=year%2Cmonth%2Cday_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id%2Cestimated_average_ridership&%24where=year%3D2026+AND+month%3D10+AND+origin_station_complex_id%3D630&%24limit=50000&%24order=day_of_week%2Chour_of_day%2Corigin_station_complex_id%2Cdestination_station_complex_id"
+    },
+    {
+      "bytes": 28,
+      "content_type": "application/json;charset=utf-8",
+      "file": "running_times_line_coverage.json",
+      "retrieved_utc": "2026-11-22T02:25:42.745169+00:00",
+      "sha256": "15cc65189de904348bc999eb980bb4f2d20524e83dff3a603fdf49aa73166aaa",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/sp9g-mzjh.json?%24select=line%2Ccount%28%2A%29+as+rows&%24group=line&%24limit=100"
+    },
+    {
+      "bytes": 544,
+      "content_type": "application/json;charset=utf-8",
+      "file": "schedule_latest_l.json",
+      "retrieved_utc": "2026-11-22T02:24:38.128597+00:00",
+      "sha256": "37f3155e0289fd5b4f26d3fc9a9479483f3a31da6ab48a0821f6e707b6f33109",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/g8es-h7gb.json?%24where=line%3D%27L%27&%24order=service_date+DESC&%24limit=1"
+    },
+    {
+      "bytes": 20511,
+      "content_type": "application/json; charset=utf-8",
+      "file": "sp9g-mzjh_metadata.json",
+      "retrieved_utc": "2026-11-22T02:24:38.502633+00:00",
+      "sha256": "4e155d6e5c9f39299e4fb5542e01f616338675801a5984680a040ba0786c4197",
+      "status": 200,
+      "url": "https://data.ny.gov/api/views/sp9g-mzjh.json"
+    },
+    {
+      "bytes": 5447427,
+      "content_type": "application/vnd.geo+json; charset=UTF-8",
+      "file": "station_envelopes.geojson",
+      "retrieved_utc": "2026-11-22T02:19:37.138279+00:00",
+      "sha256": "65d5afd61518c1590d42f87ca80be305708ff6dd5fe2c0a6e39b94e7036e76ca",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/vkng-7ivg.geojson?%24limit=2000"
+    },
+    {
+      "bytes": 231755,
+      "content_type": "application/json;charset=utf-8",
+      "file": "stations.json",
+      "retrieved_utc": "2026-11-22T02:19:37.137691+00:00",
+      "sha256": "bfbe91c6df66e10c7f7887ec80afc81e305f8ba470f6a34a183fafb96cda42cf",
+      "status": 200,
+      "url": "https://data.ny.gov/resource/39hk-dx4f.json?%24limit=1000&%24order=station_id"
+    },
+    {
+      "bytes": 772771,
+      "content_type": "application/javascript; charset=utf-8",
+      "file": "subways_data.js",
+      "retrieved_utc": "2026-11-22T02:19:37.138576+00:00",
+      "sha256": "726c2af14f1c61ff08dd470f524e64515cb8eff3de9998e87a0aea9ec3a5a666",
+      "status": 200,
+      "url": "https://map.subs.nyc/data.js"
+    },
+    {
+      "bytes": 43419,
+      "content_type": "application/javascript; charset=utf-8",
+      "file": "subways_geo.js",
+      "retrieved_utc": "2026-11-22T02:24:16.617994+00:00",
+      "sha256": "639635b5e95897409ad8dcf9890ba203c47eba64b76cf0e393d03e400ec5916b",
+      "status": 200,
+      "url": "https://map.subs.nyc/geo.js"
+    },
+    {
+      "bytes": 176795,
+      "content_type": "text/html; charset=utf-8",
+      "file": "subways_page.html",
+      "retrieved_utc": "2026-11-22T02:18:52.876911+00:00",
+      "sha256": "394b0befb5e091208ed8c38c08b840b70263d80d8a35408a60903aa5086b0940",
+      "status": 200,
+      "url": "https://map.subs.nyc/"
+    },
+    {
+      "bytes": 11516,
+      "content_type": "application/json; charset=utf-8",
+      "file": "vkng-7ivg_metadata.json",
+      "retrieved_utc": "2026-11-22T02:18:52.607108+00:00",
+      "sha256": "4692756a42f4433bd248b0fe7e7a52fbee7a785795fcac46bb19ec1b166ac176",
+      "status": 200,
+      "url": "https://data.ny.gov/api/views/vkng-7ivg.json"
+    }
+  ]
+}

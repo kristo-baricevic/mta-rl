@@ -1,0 +1,6 @@
+{
+  "trips": 554,
+  "mean_absolute_arrival_difference_s": 0.050354261260600726,
+  "max_absolute_arrival_difference_s": 3.214395761489868,
+  "p95_absolute_arrival_difference_s": 0.29305243492126465
+}

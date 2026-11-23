@@ -1,0 +1,39 @@
+{
+  "base_10mph": {
+    "comparison_scope": "Only crossover speed changes; geometry, train length, fleet, storage speed and preparation are held fixed.",
+    "crossover_speed_m_s": 4.4704,
+    "crossover_speed_mph": 10,
+    "movements": "l_research_movements.parquet",
+    "status": "User-approved provisional assumption informed by the 2016 general switch rule; current local exceptions unverified.",
+    "storage_speed_m_s": 5.0,
+    "terminal_preparation_s": 120,
+    "verified_local_speed": false
+  },
+  "comparison_15mph": {
+    "comparison_scope": "Only crossover speed changes; geometry, train length, fleet, storage speed and preparation are held fixed.",
+    "crossover_speed_m_s": 6.7056,
+    "crossover_speed_mph": 15,
+    "movements": "l_research_movements_15mph.parquet",
+    "status": "User-approved hypothetical comparison; not a verified permitted speed.",
+    "storage_speed_m_s": 5.0,
+    "terminal_preparation_s": 120,
+    "verified_local_speed": false
+  },
+  "calibrated_service": {
+    "movements": "l_research_movements.parquet",
+    "status": "Timetable-calibrated L-only nominal baseline; inferred research settings, not verified NYCT limits.",
+    "verified_local_speed": false,
+    "calibration": {
+      "crossover_speed_mph": 20,
+      "train_length_m": 150,
+      "terminal_preparation_s": 60,
+      "scope": "20 mph at 8 Av Q11/Q13 and Canarsie Q841/Q843; 150 m full-train speed clearance; other crossovers 10 mph; yard 5 m/s. Junction contacts have 10 m extra clearance plus full train and protection margin. Imminent yard-return platform priority looks ahead 120 s. Terminal preparation 60 s; yard reversal 60 s and Myrtle reversal 120 s unchanged.",
+      "evidence_status": "timetable_calibrated_research_assumption",
+      "flexible_empty_canarsie_arrival": true,
+      "clear_terminal_promptly": true,
+      "local_terminal_conflicts": true,
+      "protect_service": true
+    },
+    "terminal_preparation_s": 60
+  }
+}

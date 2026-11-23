@@ -1,0 +1,20 @@
+{
+  "configs/l_fleet_plan.json": "9f49f12e7d9bec0a9a67b5a3eef516c811ec91c58dc753ba25070385868f9bb6",
+  "configs/l_operating_assumptions.json": "d5db48c9d45a10baccf90cd1dec4893ad75fb55a8181c5375e44851b35f1c4dc",
+  "configs/l_speed_profiles.json": "15e925a1844298afe8237695bff21f3a737d49a15408808888a4a0c9a69bc46b",
+  "data/l_initial_positioning.parquet": "b86b445d2e5b0300bad72ea67f8810887126e1fe7a2012517e08641d7fe469be",
+  "data/l_initial_vehicle_positions.parquet": "e965a5095cee94316c4560ee3558e4589de183325a25f5144a21b80a81afc492",
+  "data/l_movement_rules.json": "f7990752f4f6dd51f70a592615c958e27f63f0d2102e519d862b47476711496c",
+  "data/l_november_duties.parquet": "d31ef21ac42e3220e7aed737a96ee6b78836ea5905ca09c1d136001a6ebf4968",
+  "data/l_research_movements.parquet": "30456d416dd3a7b27c3f211f7dd3d51bf9c968ea6c96d74b512cef124cb00d97",
+  "data/l_research_movements_15mph.parquet": "c61fd9acf76516b4be37f424743d576f809f7155188b5883c6bf42546e0fac32",
+  "data/l_research_service_paths.parquet": "63c1b8378650e86eee95a86c51fcd9a61c78da3f5329bc895e7f884d9ab3cf0d",
+  "data/l_research_yard_berths.parquet": "5fa0219a4ff946a113872931790a987445b3066af9a1285d37b980336844d1a5",
+  "data/l_review_platforms.parquet": "715280647ff3339a28ea05e44a14b71b52d0c6439f250c2c77f8da5ed5184715",
+  "data/l_track_parts.parquet": "1239b65c4e05e87211a1ae345a6c5bc0c5508c42bc20a12e4cf3c0b0a4d49d57",
+  "data/stop_times.parquet": "565c50a146be3ef51eda2ca7ebdb5c48dc61cbb14d6b72d0b8fa15cb09d22204",
+  "scripts/physical_core.py": "3eafda4080f12d134bf52423bf4fa15f8008732da7ecfdab2abfe8d39fa3e9c2",
+  "scripts/rolling_motion.py": "01322724cdf3a6152641d50a36e9a243ed36aa805e0146cc7c7d0be14fc16c1d",
+  "scripts/run_physical_baseline.py": "af520c13a791ef20f39a2807a28f2867410b7845ce53094af59afd42df1b88d1",
+  "scripts/terminal_coordination.py": "2e7df94a47d93caba1967c3ec19339e2233c16f1d2edfbaa024087188a094c06"
+}

@@ -1,0 +1,98 @@
+{
+  "before": {
+    "fleet_size": 25,
+    "duties": 15194,
+    "first_duties": {
+      "L001": "2026-11-15|BFA26GEN-L028-Sunday-00_000650_L..N21R",
+      "L002": "2026-11-15|BFA26GEN-L028-Sunday-00_001850_L..N21R",
+      "L003": "2026-11-15|BFA26GEN-L028-Sunday-00_003050_L..N21R",
+      "L004": "2026-11-15|BFA26GEN-L028-Sunday-00_004300_L..N21R",
+      "L005": "2026-11-15|BFA26GEN-L028-Sunday-00_006300_L..N21R",
+      "L006": "2026-11-15|BFA26GEN-L028-Sunday-00_008300_L..N21R",
+      "L007": "2026-11-15|BFA26GEN-L028-Sunday-00_043300_L..N21R",
+      "L008": "2026-11-15|BFA26GEN-L028-Sunday-00_045300_L..N21R",
+      "L009": "2026-11-15|BFA26GEN-L028-Sunday-00_046900_L..N21R",
+      "L010": "2026-11-15|BFA26GEN-L028-Sunday-00_048500_L..N21R",
+      "L011": "2026-11-15|BFA26GEN-L028-Sunday-00_050900_L..N21R",
+      "L012": "2026-11-15|BFA26GEN-L028-Sunday-00_052700_L..N21R",
+      "L013": "2026-11-15|BFA26GEN-L028-Sunday-00_053900_L..N21R",
+      "L014": "2026-11-15|BFA26GEN-L028-Sunday-00_056300_L..N21R",
+      "L015": "2026-11-15|BFA26GEN-L028-Sunday-00_061000_L..N21R",
+      "L016": "2026-11-15|BFA26GEN-L028-Sunday-00_064000_L..N21R",
+      "L017": "2026-11-15|BFA26GEN-L028-Sunday-00_066500_L..N21R",
+      "L018": "2026-11-15|BFA26GEN-L028-Sunday-00_067700_L..N21R",
+      "L019": "2026-11-15|BFA26GEN-L028-Sunday-00_069300_L..N21R",
+      "L020": "2026-11-15|BFA26GEN-L028-Sunday-00_071300_L..N21R",
+      "L021": "2026-11-15|BFA26GEN-L028-Sunday-00_072900_L..N21R",
+      "L022": "2026-11-16|BFA26GEN-L054-Weekday-00_047150_L..N21R",
+      "L023": "2026-11-16|BFA26GEN-L054-Weekday-00_048550_L..N21R",
+      "L024": "2026-11-16|BFA26GEN-L054-Weekday-00_050400_L..N22R",
+      "L025": "2026-11-16|BFA26GEN-L054-Weekday-00_052350_L..N22R"
+    },
+    "same_terminal_gaps": {
+      "L01": {
+        "count": 7597,
+        "maximum_seconds": 38160,
+        "over_30_minutes": 96
+      },
+      "L29": {
+        "count": 6858,
+        "maximum_seconds": 220260,
+        "over_30_minutes": 371
+      },
+      "L17": {
+        "count": 171,
+        "maximum_seconds": 720,
+        "over_30_minutes": 0
+      }
+    }
+  },
+  "revised": {
+    "fleet_size": 25,
+    "duties": 15194,
+    "first_duties": {
+      "L001": "2026-11-15|BFA26GEN-L028-Sunday-00_000650_L..N21R",
+      "L002": "2026-11-15|BFA26GEN-L028-Sunday-00_001850_L..N21R",
+      "L003": "2026-11-15|BFA26GEN-L028-Sunday-00_003050_L..N21R",
+      "L004": "2026-11-15|BFA26GEN-L028-Sunday-00_004300_L..N21R",
+      "L005": "2026-11-15|BFA26GEN-L028-Sunday-00_006300_L..N21R",
+      "L006": "2026-11-15|BFA26GEN-L028-Sunday-00_008300_L..N21R",
+      "L007": "2026-11-15|BFA26GEN-L028-Sunday-00_043300_L..N21R",
+      "L008": "2026-11-15|BFA26GEN-L028-Sunday-00_045300_L..N21R",
+      "L009": "2026-11-15|BFA26GEN-L028-Sunday-00_046900_L..N21R",
+      "L010": "2026-11-15|BFA26GEN-L028-Sunday-00_048500_L..N21R",
+      "L011": "2026-11-15|BFA26GEN-L028-Sunday-00_050900_L..N21R",
+      "L012": "2026-11-15|BFA26GEN-L028-Sunday-00_052700_L..N21R",
+      "L013": "2026-11-15|BFA26GEN-L028-Sunday-00_053900_L..N21R",
+      "L014": "2026-11-15|BFA26GEN-L028-Sunday-00_056300_L..N21R",
+      "L015": "2026-11-15|BFA26GEN-L028-Sunday-00_061000_L..N21R",
+      "L016": "2026-11-15|BFA26GEN-L028-Sunday-00_064000_L..N21R",
+      "L017": "2026-11-15|BFA26GEN-L028-Sunday-00_066500_L..N21R",
+      "L018": "2026-11-15|BFA26GEN-L028-Sunday-00_067700_L..N21R",
+      "L019": "2026-11-15|BFA26GEN-L028-Sunday-00_069300_L..N21R",
+      "L020": "2026-11-15|BFA26GEN-L028-Sunday-00_071300_L..N21R",
+      "L021": "2026-11-15|BFA26GEN-L028-Sunday-00_072900_L..N21R",
+      "L022": "2026-11-16|BFA26GEN-L054-Weekday-00_047150_L..N21R",
+      "L023": "2026-11-16|BFA26GEN-L054-Weekday-00_048550_L..N21R",
+      "L024": "2026-11-16|BFA26GEN-L054-Weekday-00_050400_L..N22R",
+      "L025": "2026-11-16|BFA26GEN-L054-Weekday-00_052350_L..N22R"
+    },
+    "same_terminal_gaps": {
+      "L01": {
+        "count": 7597,
+        "maximum_seconds": 1080,
+        "over_30_minutes": 0
+      },
+      "L29": {
+        "count": 6858,
+        "maximum_seconds": 220260,
+        "over_30_minutes": 371
+      },
+      "L17": {
+        "count": 171,
+        "maximum_seconds": 720,
+        "over_30_minutes": 0
+      }
+    }
+  }
+}

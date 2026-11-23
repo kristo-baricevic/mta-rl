@@ -1,0 +1,27 @@
+station_id,station_name,shape_id,envelope_name,distance_m,contains_station_centre,status
+L01,8 Av,170,8 Av,0.0,True,station_outline_candidate_not_platform_geometry
+L01,8 Av,343,14 St (Eighth Ave Line),0.0,True,station_outline_candidate_not_platform_geometry
+L02,6 Av,344,14 St (Sixth Ave Line),0.0,True,station_outline_candidate_not_platform_geometry
+L02,6 Av,300,6 Av/14th St,0.0,True,station_outline_candidate_not_platform_geometry
+L03,14 St-Union Sq,7,14 St - Union Square,0.0,True,station_outline_candidate_not_platform_geometry
+L05,3 Av,147,3 Av,0.0,True,station_outline_candidate_not_platform_geometry
+L06,1 Av,89,1 Av,0.0,True,station_outline_candidate_not_platform_geometry
+L08,Bedford Av,391,Bedford Av,0.0,True,station_outline_candidate_not_platform_geometry
+L10,Lorimer St,226,Lorimer St (Canarsie Line),0.0,True,station_outline_candidate_not_platform_geometry
+L11,Graham Av,217,Graham Av,0.0,True,station_outline_candidate_not_platform_geometry
+L12,Grand St,53,Grand St,0.0,True,station_outline_candidate_not_platform_geometry
+L13,Montrose Av,228,Montrose Av,0.0,True,station_outline_candidate_not_platform_geometry
+L14,Morgan Av,229,Morgan Av,0.0,True,station_outline_candidate_not_platform_geometry
+L15,Jefferson St,237,Jefferson St,0.0,True,station_outline_candidate_not_platform_geometry
+L16,DeKalb Av,51,DeKalb Av (Canarsie Line),0.0,True,station_outline_candidate_not_platform_geometry
+L17,Myrtle-Wyckoff Avs,430,Myrtle - Wyckoff Avs,0.0,True,station_outline_candidate_not_platform_geometry
+L19,Halsey St,216,Halsey St (Canarsie Line),0.0,True,station_outline_candidate_not_platform_geometry
+L20,Wilson Av,450,Wilson Av,0.0,True,station_outline_candidate_not_platform_geometry
+L21,Bushwick Av-Aberdeen St,195,Bushwick Av - Aberdeen St,0.0,True,station_outline_candidate_not_platform_geometry
+L22,Broadway Junction,38,Broadway Junction,0.0,True,station_outline_candidate_not_platform_geometry
+L24,Atlantic Av,517,Atlantic Av,0.0,True,station_outline_candidate_not_platform_geometry
+L25,Sutter Av,440,Sutter Av,0.0,True,station_outline_candidate_not_platform_geometry
+L26,Livonia Av,423,Livonia Av,0.0,True,station_outline_candidate_not_platform_geometry
+L27,New Lots Av,431,New Lots Av,0.0,True,station_outline_candidate_not_platform_geometry
+L28,East 105 St,405,East 105 St,0.0,True,station_outline_candidate_not_platform_geometry
+L29,Canarsie-Rockaway Pkwy,262,Rockaway Pkwy - Canarsie,0.0,True,station_outline_candidate_not_platform_geometry

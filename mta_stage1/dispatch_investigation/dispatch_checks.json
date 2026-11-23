@@ -1,0 +1,71 @@
+{
+  "L023_first_trip": {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_048550_L..N21R",
+    "vehicle_id": "L023",
+    "requested_departure_s": 1794834330,
+    "requested_arrival_s": 1794836640,
+    "departure_s": 1794834586.290673,
+    "arrival_s": 1794836668.53025,
+    "origin": "L29",
+    "destination": "L01",
+    "arrival_berth": 1,
+    "completed": true,
+    "arrival_delay_s": 28.530250072479248
+  },
+  "myrtle_turnbacks": [
+    {
+      "vehicle": "L018",
+      "platform_arrival_s": 1794834140.0,
+      "departure_s": 1794834150.0,
+      "platform_wait_s": 10.0
+    },
+    {
+      "vehicle": "L002",
+      "platform_arrival_s": 1794834844.5679681,
+      "departure_s": 1794834855.5679681,
+      "platform_wait_s": 11.0
+    },
+    {
+      "vehicle": "L017",
+      "platform_arrival_s": 1794835520.0,
+      "departure_s": 1794835530.0,
+      "platform_wait_s": 10.0
+    },
+    {
+      "vehicle": "L011",
+      "platform_arrival_s": 1794836030.0,
+      "departure_s": 1794836040.0,
+      "platform_wait_s": 10.0
+    },
+    {
+      "vehicle": "L010",
+      "platform_arrival_s": 1794836480.0,
+      "departure_s": 1794836490.0,
+      "platform_wait_s": 10.0
+    },
+    {
+      "vehicle": "L006",
+      "platform_arrival_s": 1794837080.0,
+      "departure_s": 1794837090.0,
+      "platform_wait_s": 10.0
+    },
+    {
+      "vehicle": "L013",
+      "platform_arrival_s": 1794837710.0,
+      "departure_s": 1794837720.0,
+      "platform_wait_s": 10.0
+    },
+    {
+      "vehicle": "L002",
+      "platform_arrival_s": 1794838340.0,
+      "departure_s": 1794838350.0,
+      "platform_wait_s": 10.0
+    },
+    {
+      "vehicle": "L007",
+      "platform_arrival_s": 1794839120.0,
+      "departure_s": 1794839130.0,
+      "platform_wait_s": 10.0
+    }
+  ]
+}

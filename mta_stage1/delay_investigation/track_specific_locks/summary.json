@@ -1,0 +1,30 @@
+{
+  "all_requested_trips_completed": true,
+  "all_requested_trips_retained": true,
+  "arrivals_within_five_minutes": 275,
+  "audit": {
+    "body_samples": 396263,
+    "finished_programs": 25,
+    "motion_bounds_errors": [],
+    "occupancy_errors": [],
+    "reservation_intervals": 677041,
+    "sample_step_s": 5,
+    "unprotected_body_samples": [],
+    "vehicles": 25
+  },
+  "completed_trips": 554,
+  "final_storage_complete": true,
+  "fleet_size": 25,
+  "hours": 24,
+  "limitations": "Synthetic operating permissions and speeds; no actual CBTC, passengers, gradients or disruptions. Long empty movements stop at intermediate station positions. No claim of real MTA capacity.",
+  "max_completed_arrival_delay_s": 3980.13574719429,
+  "mean_completed_arrival_delay_s": 575.0837668288056,
+  "moves_started": 22993,
+  "pending_at_cutoff": 0,
+  "physical_model": "150 m trains; mainline 25 m cells and 25 m total same-track margin; yard 5 m cells and 10 m total margin, explicit conflicting switch groups, endpoint-derived yard ladder conflicts; analytical acceleration/braking; conservative full-next-stop reservation with progressive rear clearance.",
+  "profile": "base_10mph",
+  "protection_wait_s": 593713.9104614258,
+  "requested_trips": 554,
+  "unfinished_trips": 0,
+  "unstarted_trips": 0
+}

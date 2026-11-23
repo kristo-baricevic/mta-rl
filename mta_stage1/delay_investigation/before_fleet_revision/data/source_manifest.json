@@ -1,0 +1,643 @@
+{
+  "archive_root": "/Users/kristo/Repos/MTA_RL",
+  "files": [
+    {
+      "bytes": 5606305,
+      "path": "research_evidence/regular_gtfs.zip",
+      "sha256": "acb122715bd90aeacf61f4559722ccf0b7de9c63317200a6dd7480246488f1e6"
+    },
+    {
+      "bytes": 19506515,
+      "path": "research_evidence/supplemented_gtfs.zip",
+      "sha256": "29933178846e60cf8fe909631647626650308d12594dfc4bf2b499854cc55cd5"
+    },
+    {
+      "bytes": 21360,
+      "path": "research_evidence/regular_gtfs_manifest.json",
+      "sha256": "4f69948c221e27fdf846ebfedb65ae08e33fa16b64df677d09b29696c892c1e2"
+    },
+    {
+      "bytes": 23910,
+      "path": "research_evidence/supplemented_gtfs_manifest.json",
+      "sha256": "d2f752ac9e85080157e7a98dfa305d7407b44cc8775c8f21b6cbd1ec7a783c8c"
+    },
+    {
+      "bytes": 2147484,
+      "path": "research_modern_l/mta_lrs.zip",
+      "sha256": "f92c4fdca9e7da03289a3a52562271b25e8ed498b0e5b75a895a0eec26836365"
+    },
+    {
+      "bytes": 5369,
+      "path": "research_modern_l/mta_lrs_metadata.json",
+      "sha256": "9211fda7c48b096abfd2d940a789ea88fb89a510aa62dbb0b0be850ec292584c"
+    },
+    {
+      "bytes": 458,
+      "path": "research_modern_l/downloads.json",
+      "sha256": "c8a18106110981634774e419132df9eed14b8b60f3de5b9c4f05adfb686f3bef"
+    },
+    {
+      "bytes": 80660,
+      "path": "research_modern_l/mta_canarsie_tracks.geojson",
+      "sha256": "d76dd491436403d85401bc4efd396e9aeb893d0f887a04acc74ebdeb84d9c7a3"
+    },
+    {
+      "bytes": 4118,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000001.TablesByName.atx",
+      "sha256": "409f230240409e410363f4ef9c6f57e92640d9a493f343a3d248c6547850d84b"
+    },
+    {
+      "bytes": 12632,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000001.freelist",
+      "sha256": "6701281b6b1054ff81f308de483f894ff83910bf8bbf84ec956e20bd683b57a9"
+    },
+    {
+      "bytes": 110,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000001.gdbindexes",
+      "sha256": "80ba95b873e151074244f7655f9e29ce8967aab1bd57ff4c06a329b723a3d46c"
+    },
+    {
+      "bytes": 618,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000001.gdbtable",
+      "sha256": "a1a6948f3d8e1cf41e39fe832ab57d8ddb86e8089bb1ad5ee37b43a9faa6d874"
+    },
+    {
+      "bytes": 5152,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000001.gdbtablx",
+      "sha256": "c6a34862bd125a6d6afb3a8a1fa70b5f6ea8ac925b099c09addd30dbb50e9122"
+    },
+    {
+      "bytes": 2055,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000002.gdbtable",
+      "sha256": "9efa50dc62a40e109a546054943ae5ad4b3d41aa81ece0dfa026b7b23cb09da8"
+    },
+    {
+      "bytes": 5152,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000002.gdbtablx",
+      "sha256": "f3ac9865dec6ab40e73d91dd1f5c2eef0248e66e359d4abb1d97edba92b5df88"
+    },
+    {
+      "bytes": 42,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000003.gdbindexes",
+      "sha256": "de0911d18e2f304380c04ae123ea18057d262d788301f7cc3148298231c7c618"
+    },
+    {
+      "bytes": 2475,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000003.gdbtable",
+      "sha256": "bc05b8cd9fdd24261b9124dccdacc01b2112db186e00530fd23e28c42a75aac7"
+    },
+    {
+      "bytes": 5152,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000003.gdbtablx",
+      "sha256": "78fe1ef0220525384bc9315f658492d95d35e6fbd82c6d6fdcff85d02c0b13dd"
+    },
+    {
+      "bytes": 4118,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000004.CatItemsByPhysicalName.atx",
+      "sha256": "6994399a3a7478e2fbac2f52361a54cec8b5a8025a201ba2cc341cf6dfe3b670"
+    },
+    {
+      "bytes": 4118,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000004.CatItemsByType.atx",
+      "sha256": "5f9009525a7cc588628714ee65d1536d93ebfe26f77faefbec8fd0a1af2e04a9"
+    },
+    {
+      "bytes": 4118,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000004.FDO_UUID.atx",
+      "sha256": "6c1bf4f80913db75de82a354c5115f650605ccfa7edaf235eec8762aacedea03"
+    },
+    {
+      "bytes": 57688,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000004.freelist",
+      "sha256": "2793643723ecee443661c2151e4550dcb3d4a113d89dae8df957376051ea42e3"
+    },
+    {
+      "bytes": 310,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000004.gdbindexes",
+      "sha256": "f29887c93b126a3feb0e20958cd73cc774f76ab79284b9c7286dc12eb05db858"
+    },
+    {
+      "bytes": 1735541,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000004.gdbtable",
+      "sha256": "756b42afb68045812ef2b2926658ddaef99f9992163792b2548b3936c747d1b2"
+    },
+    {
+      "bytes": 5152,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000004.gdbtablx",
+      "sha256": "51b22198551282e7e1f71ae2ed7265e51f1b2d842020a6e2736354e087ee5427"
+    },
+    {
+      "bytes": 32,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000004.horizon",
+      "sha256": "9fab34115b351a30fb6adb5818d8f08e4dd3a024b7247dbbc61c56929ab6e223"
+    },
+    {
+      "bytes": 16406,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000004.spx",
+      "sha256": "c264b8b0716fd3c0315f85d53b182ffa009338c9583db700bcbd67edb7fd7a22"
+    },
+    {
+      "bytes": 12310,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000005.CatItemTypesByName.atx",
+      "sha256": "bd4d87826f4ceb333eea541b47bcc6f3ab7482ebd1f9d9e22eaa24440dac9a9d"
+    },
+    {
+      "bytes": 4118,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000005.CatItemTypesByParentTypeID.atx",
+      "sha256": "3b0cba13354ba2dabfcdef76d3dc9635b2156f9d6532782389bc8163aaa6d735"
+    },
+    {
+      "bytes": 4118,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000005.CatItemTypesByUUID.atx",
+      "sha256": "ed60ce77b7e4bbb21f4ff2502baa785ca9069335d8c622b765ef69d88408e0ee"
+    },
+    {
+      "bytes": 296,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000005.gdbindexes",
+      "sha256": "c21e650994b48cc72d174b3caf2ac1bd19e2d7305c8087aaae97e24caecf98a5"
+    },
+    {
+      "bytes": 2071,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000005.gdbtable",
+      "sha256": "9de6643cc403905cc0a3be8ebbfb7e73e4c29838330ad9d661c258138b625af0"
+    },
+    {
+      "bytes": 5152,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000005.gdbtablx",
+      "sha256": "814c7f1509fab80670cc35035b1beb9c387d4cfe9e9bf6aa72206ab129dfaaa7"
+    },
+    {
+      "bytes": 4118,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000006.CatRelsByDestinationID.atx",
+      "sha256": "5f3557c927918b51effdbcfe5986c7b7f44d6a39adf96f653e01d2d414d01adb"
+    },
+    {
+      "bytes": 4118,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000006.CatRelsByOriginID.atx",
+      "sha256": "2bbcef136ed7ad32986682f3efc78308f7f301833f2cf37d55906b8486ce1dbe"
+    },
+    {
+      "bytes": 4118,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000006.CatRelsByType.atx",
+      "sha256": "e75596bfc5ed8db5424327fe7e0e84a393ca3108ff6bf3d2405fa5f3567788b2"
+    },
+    {
+      "bytes": 4118,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000006.FDO_UUID.atx",
+      "sha256": "d511dabb4bf0555119faa5183e2b59eeb7a48927b7e6fb86c23575151166f5fa"
+    },
+    {
+      "bytes": 4440,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000006.freelist",
+      "sha256": "4d6d6812452995ce1e1454117069a8231886138dfdcbb95911710ee6c0409741"
+    },
+    {
+      "bytes": 318,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000006.gdbindexes",
+      "sha256": "1919a00326f198a90dc97545ec448c10b2b90d367020222212f7b00433fe09b5"
+    },
+    {
+      "bytes": 1431,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000006.gdbtable",
+      "sha256": "8ae89559f07010b7a86b48c4c701f128ec7bdf41fda180120a23b69c3f276d2f"
+    },
+    {
+      "bytes": 5152,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000006.gdbtablx",
+      "sha256": "d8c9e3900c4bcca0baac6deb9f83745a162887bc40cc6438598b25c17ce163a7"
+    },
+    {
+      "bytes": 12310,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000007.CatRelTypesByBackwardLabel.atx",
+      "sha256": "cdad55c536bd5a3fccf13384276d3ad71b336838af83c4c6ebec9d00d0bb343c"
+    },
+    {
+      "bytes": 4118,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000007.CatRelTypesByDestItemTypeID.atx",
+      "sha256": "1b6dd887f93d242568fd44bf207ec4927a716d7a547ee92e3f9132cf65ab7f57"
+    },
+    {
+      "bytes": 12310,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000007.CatRelTypesByForwardLabel.atx",
+      "sha256": "6d3996ee670b41fab277407b03343bfefb36d1003549933df8fbc1c2e70b6540"
+    },
+    {
+      "bytes": 12310,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000007.CatRelTypesByName.atx",
+      "sha256": "1956fbb73bed5c8db3bda819f235f0fda3e68f2a1a4a02bb78900db08cfb2792"
+    },
+    {
+      "bytes": 4118,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000007.CatRelTypesByOriginItemTypeID.atx",
+      "sha256": "515bb2b01d6a70366a77912208b27bd9653e6d64b7afce753bf91f232f4d5cad"
+    },
+    {
+      "bytes": 4118,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000007.CatRelTypesByUUID.atx",
+      "sha256": "7d09c1df65343217794377d55ba1e9f1e7bdfbf991dcf71f7423b3b5275f9a26"
+    },
+    {
+      "bytes": 602,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000007.gdbindexes",
+      "sha256": "dc98e24d04eddd7f38905d176c1ea43c547a3a2daa0c80091a20d3443c726621"
+    },
+    {
+      "bytes": 3626,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000007.gdbtable",
+      "sha256": "6df6541c4921721ffad9a68412d1ef813e79b4d7ff9363815b8aaa8ac51a9ba1"
+    },
+    {
+      "bytes": 5152,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000007.gdbtablx",
+      "sha256": "dca874a84875d0a7a7489681fe02db46f8df847b490871fea0762c62818e5bdc"
+    },
+    {
+      "bytes": 4118,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000009.EditingTemplatesByDatasetGUID.atx",
+      "sha256": "e896573b876ae008ad28ce94c677335b6da02a3ec99f86fe7f1602d4f79dee77"
+    },
+    {
+      "bytes": 4118,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000009.EditingTemplatesByName.atx",
+      "sha256": "6052dffe7de6bb2e1701b454b7c318b3874dcd8e49b129039ff583bce5369d08"
+    },
+    {
+      "bytes": 4118,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000009.EditingTemplatesByType.atx",
+      "sha256": "f4088d2ff452cf2365f07b589faeda6a57b9a2ede4ce041f0c9a7a877bd7e4bc"
+    },
+    {
+      "bytes": 4118,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000009.FDO_GlobalID.atx",
+      "sha256": "e896573b876ae008ad28ce94c677335b6da02a3ec99f86fe7f1602d4f79dee77"
+    },
+    {
+      "bytes": 378,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000009.gdbindexes",
+      "sha256": "aa8afd7a18a975f96815b60fcb33a4f29327568ae2f8098d20717352d698c762"
+    },
+    {
+      "bytes": 385,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000009.gdbtable",
+      "sha256": "d74b9b7303fae4b4ae9c1058925e83e22867cfeb3c9e544ae2a4db2fc12f7a5d"
+    },
+    {
+      "bytes": 32,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000009.gdbtablx",
+      "sha256": "4e0a9f371d483e96ff8d083ada7aa0d5a23c1da5472b6509a44b9514ba1ed2ca"
+    },
+    {
+      "bytes": 4118,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000a.EditingTemplateRelsByDestinationID.atx",
+      "sha256": "e896573b876ae008ad28ce94c677335b6da02a3ec99f86fe7f1602d4f79dee77"
+    },
+    {
+      "bytes": 4118,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000a.EditingTemplateRelsByOriginID.atx",
+      "sha256": "e896573b876ae008ad28ce94c677335b6da02a3ec99f86fe7f1602d4f79dee77"
+    },
+    {
+      "bytes": 4118,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000a.EditingTemplateRelsByType.atx",
+      "sha256": "f4088d2ff452cf2365f07b589faeda6a57b9a2ede4ce041f0c9a7a877bd7e4bc"
+    },
+    {
+      "bytes": 344,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000a.gdbindexes",
+      "sha256": "7bcb1d3151048bb8e54f8e5165cb430a344008829248c679267b690672f8b369"
+    },
+    {
+      "bytes": 127,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000a.gdbtable",
+      "sha256": "062d5c99361883f7ef9d3deeb0e59f2e190d627acc34f54f71594d1e9e6bf4ac"
+    },
+    {
+      "bytes": 32,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000a.gdbtablx",
+      "sha256": "4e0a9f371d483e96ff8d083ada7aa0d5a23c1da5472b6509a44b9514ba1ed2ca"
+    },
+    {
+      "bytes": 86038,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000b.FDO_GlobalID.atx",
+      "sha256": "8c685b5e89027459a5d77e6307f256b6fe2687521bf271f51e4778b902534fe8"
+    },
+    {
+      "bytes": 86038,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000b.I7CenterlineId.atx",
+      "sha256": "ed0e044e4d72f4cdb3cdacfce7af703ba0c23016bbb004f533a54c7d4f2bb222"
+    },
+    {
+      "bytes": 28694,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000b.I7FromDate.atx",
+      "sha256": "7b241e142fd47c3141cc61a3863eeb38485106db26718995760750cfa9801167"
+    },
+    {
+      "bytes": 86038,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000b.I7GlobalID0.GlobalID.atx",
+      "sha256": "8c685b5e89027459a5d77e6307f256b6fe2687521bf271f51e4778b902534fe8"
+    },
+    {
+      "bytes": 16406,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000b.I7NetworkId.atx",
+      "sha256": "d0cb3388bb982cd5a9498579dfc38af2347a7b9a9dcda88d95733e26a9ac2254"
+    },
+    {
+      "bytes": 352278,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000b.I7RouteId.atx",
+      "sha256": "41425b0af36e4f2a90811af39cb5fcf5af329a458affed5f4ae162e7a9a64d92"
+    },
+    {
+      "bytes": 4118,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000b.I7ToDate.atx",
+      "sha256": "b3bb13332854222d3121c93f6f326d8fb74b629fcf893ce4d076448dcc7ee225"
+    },
+    {
+      "bytes": 486,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000b.gdbindexes",
+      "sha256": "e5ced84ab1b02f1bb5197d44b02f0db186d95fe1b977f8ea759e51f6faef82c9"
+    },
+    {
+      "bytes": 119450,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000b.gdbtable",
+      "sha256": "a5e408bb037156d06c36c165aab3216ba535b14cad1abf0490ccc64f6e8d83cc"
+    },
+    {
+      "bytes": 15392,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000b.gdbtablx",
+      "sha256": "83fb1ea65a25f63902d5c4c39643aafbc2fd97b769425457ea18a67d68f8d0f1"
+    },
+    {
+      "bytes": 24598,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000c.FDO_GLOBALID.atx",
+      "sha256": "e4b30cc07e47c9aeefd55845bbb5838ed4b318d270b1e373879ac0f399341dcc"
+    },
+    {
+      "bytes": 128,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000c.gdbindexes",
+      "sha256": "e2d304469f940ada4b0b6addd37968ce260f01edb012a693a1f8a951aa238443"
+    },
+    {
+      "bytes": 464790,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000c.gdbtable",
+      "sha256": "bebfa1cd0f6640961a44f4a09a8f7098282634a1f9be9e604bfdb2fcccfeec82"
+    },
+    {
+      "bytes": 10272,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000c.gdbtablx",
+      "sha256": "bb36f4362cfb267a3145e9095a794ccb5fffd276d9055f85ccb6172c4e253535"
+    },
+    {
+      "bytes": 4118,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000d.FDO_GLOBALID.atx",
+      "sha256": "e896573b876ae008ad28ce94c677335b6da02a3ec99f86fe7f1602d4f79dee77"
+    },
+    {
+      "bytes": 4118,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000d.I9EVENTFEATURECL.atx",
+      "sha256": "6052dffe7de6bb2e1701b454b7c318b3874dcd8e49b129039ff583bce5369d08"
+    },
+    {
+      "bytes": 4118,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000d.I9LOCKUSER.atx",
+      "sha256": "6052dffe7de6bb2e1701b454b7c318b3874dcd8e49b129039ff583bce5369d08"
+    },
+    {
+      "bytes": 4118,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000d.I9LOCKVERSION.atx",
+      "sha256": "6052dffe7de6bb2e1701b454b7c318b3874dcd8e49b129039ff583bce5369d08"
+    },
+    {
+      "bytes": 4118,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000d.I9NETWORKID.atx",
+      "sha256": "f4088d2ff452cf2365f07b589faeda6a57b9a2ede4ce041f0c9a7a877bd7e4bc"
+    },
+    {
+      "bytes": 4118,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000d.I9ROUTEID.atx",
+      "sha256": "6052dffe7de6bb2e1701b454b7c318b3874dcd8e49b129039ff583bce5369d08"
+    },
+    {
+      "bytes": 460,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000d.gdbindexes",
+      "sha256": "8490fee38ddcfabdf3e5e6859fb60578ac6385602a6bf8f1a50badafb0ed639d"
+    },
+    {
+      "bytes": 414,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000d.gdbtable",
+      "sha256": "cd06f152942eb66f3094d6556d8eba0429004ece709f2e2c8573965a487ec0a0"
+    },
+    {
+      "bytes": 32,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000d.gdbtablx",
+      "sha256": "4e0a9f371d483e96ff8d083ada7aa0d5a23c1da5472b6509a44b9514ba1ed2ca"
+    },
+    {
+      "bytes": 331798,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000f.FDO_GlobalID.atx",
+      "sha256": "040505b5f1b05f0803d906840c37a30498ad60256d6b70b9eed6af01b3e44a57"
+    },
+    {
+      "bytes": 98326,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000f.I12FromDate.atx",
+      "sha256": "569d41da6b34cc7eeb929377d2019bb21681b68c6a1c9ac09eda41ccc06bc402"
+    },
+    {
+      "bytes": 331798,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000f.I12GlobalID0.GlobalID.atx",
+      "sha256": "040505b5f1b05f0803d906840c37a30498ad60256d6b70b9eed6af01b3e44a57"
+    },
+    {
+      "bytes": 53270,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000f.I12NetworkId.atx",
+      "sha256": "aee2fa10d12c5c9ea82388cc9f6f6bdfd344060018cb8dda32bf495ca77687d8"
+    },
+    {
+      "bytes": 1372182,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000f.I12RouteId.atx",
+      "sha256": "67be96a29e7befff9c8ce4f30ffd25870f15d6fe76097ef9922939826a511dbc"
+    },
+    {
+      "bytes": 4118,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000f.I12ToDate.atx",
+      "sha256": "b3bb13332854222d3121c93f6f326d8fb74b629fcf893ce4d076448dcc7ee225"
+    },
+    {
+      "bytes": 472,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000f.gdbindexes",
+      "sha256": "5c01e2dfa53df7499adcc30f4997e91ef7056c83dddee2d8c5112ae92528ecad"
+    },
+    {
+      "bytes": 551249,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000f.gdbtable",
+      "sha256": "b51f3c98293aec59da9e7c744c794366e3c176979a9f62552fa39aacce855ae7"
+    },
+    {
+      "bytes": 66592,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000f.gdbtablx",
+      "sha256": "b3e4dd65f6cdb7a195e497496cee229b03c4e82285257ab4f11702e2c7d54fd9"
+    },
+    {
+      "bytes": 32,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000f.horizon",
+      "sha256": "cb1b010ed8ab94f8dc9cd120a202c41696f8a12559194e56632e8c5e2313a647"
+    },
+    {
+      "bytes": 98326,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a0000000f.spx",
+      "sha256": "01c081e9e425e07b26b112a5d91ec96546c1b55779c871aef826fadf74390141"
+    },
+    {
+      "bytes": 4118,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000010.FDO_GlobalID.atx",
+      "sha256": "e896573b876ae008ad28ce94c677335b6da02a3ec99f86fe7f1602d4f79dee77"
+    },
+    {
+      "bytes": 4118,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000010.I13GlobalID0.GlobalID.atx",
+      "sha256": "e896573b876ae008ad28ce94c677335b6da02a3ec99f86fe7f1602d4f79dee77"
+    },
+    {
+      "bytes": 4118,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000010.I13RouteId.atx",
+      "sha256": "6052dffe7de6bb2e1701b454b7c318b3874dcd8e49b129039ff583bce5369d08"
+    },
+    {
+      "bytes": 296,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000010.gdbindexes",
+      "sha256": "62ab57c026eeaf2afb3bddf1427a9f91281a01165392379f47e205809b0a5a86"
+    },
+    {
+      "bytes": 1739,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000010.gdbtable",
+      "sha256": "905b415c2e2ff0059658257af70d5f652f9f2b2834884924e6c67802937e39da"
+    },
+    {
+      "bytes": 32,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000010.gdbtablx",
+      "sha256": "4e0a9f371d483e96ff8d083ada7aa0d5a23c1da5472b6509a44b9514ba1ed2ca"
+    },
+    {
+      "bytes": 32,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000010.horizon",
+      "sha256": "cb1b010ed8ab94f8dc9cd120a202c41696f8a12559194e56632e8c5e2313a647"
+    },
+    {
+      "bytes": 4118,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000010.spx",
+      "sha256": "027866f78134de031571290fab2599ab7879bd7df84030ee324b233b891058aa"
+    },
+    {
+      "bytes": 86038,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000011.FDO_GlobalID.atx",
+      "sha256": "7cb1ee8713d47c93e960460a77618984fc7226ca3b36e6975093deeae4cf8b84"
+    },
+    {
+      "bytes": 86038,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000011.I14CenterlineId.atx",
+      "sha256": "a2525955b88d95bd129ebe94730fa98508e7fef0d42d29998213ed7fe0916a37"
+    },
+    {
+      "bytes": 86038,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000011.I14GlobalID0.GlobalID.atx",
+      "sha256": "7cb1ee8713d47c93e960460a77618984fc7226ca3b36e6975093deeae4cf8b84"
+    },
+    {
+      "bytes": 316,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000011.gdbindexes",
+      "sha256": "d034e8619e1968b3cc58fa65b14aeb897a4a60cb6d81533c19fd54d2ab66d091"
+    },
+    {
+      "bytes": 321816,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000011.gdbtable",
+      "sha256": "1af280147ed4571ef0371f0ff2e44f3cc3876e3af8ddb5faa53538de2c315d59"
+    },
+    {
+      "bytes": 15392,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000011.gdbtablx",
+      "sha256": "d17c7c9e7d4516969c5540a82cdf5bc8aed5eef979ed7dbec6a1d26bde5138b9"
+    },
+    {
+      "bytes": 32,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000011.horizon",
+      "sha256": "cb1b010ed8ab94f8dc9cd120a202c41696f8a12559194e56632e8c5e2313a647"
+    },
+    {
+      "bytes": 28694,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000011.spx",
+      "sha256": "0ad0742b7a94426262fedd660f63369d7332b2d33566842b7579f32ac1906537"
+    },
+    {
+      "bytes": 86038,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000012.FDO_GlobalID.atx",
+      "sha256": "609092b4e4edfa7d7712a359c5ae2d1a6b288135312de2984add817a2c922262"
+    },
+    {
+      "bytes": 28694,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000012.I15FromDate.atx",
+      "sha256": "0654ad6566128c684b1fda29b6ccc9e5afc4c7436d7beff8fff48348f38ca127"
+    },
+    {
+      "bytes": 86038,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000012.I15GlobalID0.GlobalID.atx",
+      "sha256": "609092b4e4edfa7d7712a359c5ae2d1a6b288135312de2984add817a2c922262"
+    },
+    {
+      "bytes": 339990,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000012.I15RouteId.atx",
+      "sha256": "89420c5aff534a15479b9d33298bcebcb58b262d2be1463ded86970b151d207f"
+    },
+    {
+      "bytes": 339990,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000012.I15RouteName.atx",
+      "sha256": "89420c5aff534a15479b9d33298bcebcb58b262d2be1463ded86970b151d207f"
+    },
+    {
+      "bytes": 4118,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000012.I15ToDate.atx",
+      "sha256": "b3bb13332854222d3121c93f6f326d8fb74b629fcf893ce4d076448dcc7ee225"
+    },
+    {
+      "bytes": 472,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000012.gdbindexes",
+      "sha256": "ee06d363ab75a26312a8491122c45b907b5bc6551656fc12b3e7af8a21f711ab"
+    },
+    {
+      "bytes": 468292,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000012.gdbtable",
+      "sha256": "363a48b79edabe7607ce54a0a6641d1afe4fd396287302346c361846b8f3542d"
+    },
+    {
+      "bytes": 10272,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000012.gdbtablx",
+      "sha256": "2a1c0e16eac2b5ac24df91c54f875b6f136749d640bfe74c081af9058a08657a"
+    },
+    {
+      "bytes": 32,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000012.horizon",
+      "sha256": "cb1b010ed8ab94f8dc9cd120a202c41696f8a12559194e56632e8c5e2313a647"
+    },
+    {
+      "bytes": 28694,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/a00000012.spx",
+      "sha256": "5ce403424eeeccca24bead3967c8e439e0683a7330ba02a7d214a84e4209ec7f"
+    },
+    {
+      "bytes": 4,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/gdb",
+      "sha256": "2594b6a92ebfb1c3312deb7d01c015fb95e9fbe9bd7bc6b527af07813ec7b910"
+    },
+    {
+      "bytes": 400,
+      "path": "research_modern_l/Subways_Track_LRS.gdb/timestamps",
+      "sha256": "f67003ed6381a2041483ef66427467cd1ce81952238366049cb46318ad127d24"
+    }
+  ],
+  "gtfs_reference": "https://gtfs.org/documentation/schedule/reference/",
+  "retrieval_records": "Original *_manifest.json and downloads.json retained in archive; this build makes no new feed download.",
+  "schedule_source": "regular_gtfs.zip; already includes long-term supplements; no General Orders applied a second time",
+  "source_urls": {
+    "regular": "https://rrgtfsfeeds.s3.amazonaws.com/gtfs_subway.zip",
+    "tracks": "https://data.ny.gov/d/dyuj-5if7"
+  },
+  "track_source": "dyuj-5if7, May 2026 asset; not a claim of November as-built accuracy"
+}

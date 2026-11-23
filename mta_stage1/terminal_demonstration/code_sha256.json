@@ -1,0 +1,8 @@
+{
+  "scripts/terminal_demonstration.py": "dde52d85b8021f39a9da7d86a6d30991b311e035158de1149f11d59b42e8b7cb",
+  "scripts/physical_core.py": "4ceaef65267f76354927b388f67cd4ddb66598174d0d97d423751b40275d323d",
+  "scripts/rolling_motion.py": "01322724cdf3a6152641d50a36e9a243ed36aa805e0146cc7c7d0be14fc16c1d",
+  "scripts/run_physical_baseline.py": "769874188ef9ea4e2741ff77ee044179f61d4eddc5a27ce05575b5dc7d124828",
+  "scripts/terminal_coordination.py": "50c5753d01eccc07046278746918b8433692a57b20953418f42e3f778c313319",
+  "scripts/platform_plan.py": "def38f4e1527980c9fec7853bb27649accac1458fb2a207e0eefae08ed88d5cc"
+}

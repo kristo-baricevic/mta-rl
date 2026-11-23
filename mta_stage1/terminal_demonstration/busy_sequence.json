@@ -1,0 +1,1895 @@
+{
+  "profile": "base_10mph",
+  "scheduled_hour_local": "08:00\u201309:00",
+  "start_s": 1794834000,
+  "end_s": 1794837600,
+  "scoring_date": "2026-11-16",
+  "fleet_size": 25,
+  "warmup": "Full existing setup and Sunday service, then Monday up to the selected hour; full-day duties retained past this demonstration.",
+  "observed_trace_matches_existing_baseline": true,
+  "compared_movements": 13122,
+  "boundary_time_s": 1794833100,
+  "boundary_state": [
+    {
+      "vehicle_id": "L001",
+      "position": [
+        "BMT-Q-1::part0",
+        16380.237541771658
+      ],
+      "moving_labels": [],
+      "next_movement": {
+        "vehicle_id": "L001",
+        "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_046800_L..N21R:0",
+        "start_s": 1794833333.3572054,
+        "motion_start_s": 1794833333.3572054,
+        "end_s": 1794833418.7579484,
+        "choice": 0
+      }
+    },
+    {
+      "vehicle_id": "L002",
+      "position": [
+        "BMT-Q-2::part0",
+        14130.78189878147
+      ],
+      "moving_labels": [
+        "service:2026-11-16|BFA26GEN-L054-Weekday-00_046000_L..N21R:3"
+      ],
+      "next_movement": {
+        "vehicle_id": "L002",
+        "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_046000_L..N21R:4",
+        "start_s": 1794833160,
+        "motion_start_s": 1794833160,
+        "end_s": 1794833237.822553,
+        "choice": 0
+      }
+    },
+    {
+      "vehicle_id": "L003",
+      "position": [
+        "BMT-Q-1::part0",
+        12685.83588604602
+      ],
+      "moving_labels": [
+        "service:2026-11-16|BFA26GEN-L054-Weekday-00_043800_L..S21R:17"
+      ],
+      "next_movement": {
+        "vehicle_id": "L003",
+        "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_043800_L..S21R:17",
+        "start_s": 1794833100,
+        "motion_start_s": 1794833100,
+        "end_s": 1794833149.132872,
+        "choice": 0
+      }
+    },
+    {
+      "vehicle_id": "L004",
+      "position": [
+        "BMT-Q-1::part0",
+        3341.744204609884
+      ],
+      "moving_labels": [
+        "service:2026-11-16|BFA26GEN-L054-Weekday-00_045800_L..S21R:4"
+      ],
+      "next_movement": {
+        "vehicle_id": "L004",
+        "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_045800_L..S21R:5",
+        "start_s": 1794833220,
+        "motion_start_s": 1794833220,
+        "end_s": 1794833298.0073965,
+        "choice": 0
+      }
+    },
+    {
+      "vehicle_id": "L005",
+      "position": [
+        "BMT-Q-1::part0",
+        5717.26992348954
+      ],
+      "moving_labels": [
+        "service:2026-11-16|BFA26GEN-L054-Weekday-00_045400_L..S21R:6"
+      ],
+      "next_movement": {
+        "vehicle_id": "L005",
+        "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_045400_L..S21R:7",
+        "start_s": 1794833130,
+        "motion_start_s": 1794833130,
+        "end_s": 1794833188.060332,
+        "choice": 0
+      }
+    },
+    {
+      "vehicle_id": "L006",
+      "position": [
+        "BMT-Q-2::part0",
+        12962.969708305825
+      ],
+      "moving_labels": [
+        "service:2026-11-16|BFA26GEN-L054-Weekday-00_045850_L..N22R:4"
+      ],
+      "next_movement": {
+        "vehicle_id": "L006",
+        "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_045850_L..N22R:5",
+        "start_s": 1794833220,
+        "motion_start_s": 1794833220,
+        "end_s": 1794833266.3407326,
+        "choice": 0
+      }
+    },
+    {
+      "vehicle_id": "L007",
+      "position": [
+        "BMT-Q-2::part0",
+        10664.550892717647
+      ],
+      "moving_labels": [
+        "service:2026-11-16|BFA26GEN-L054-Weekday-00_045250_L..N22R:7"
+      ],
+      "next_movement": {
+        "vehicle_id": "L007",
+        "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_045250_L..N22R:8",
+        "start_s": 1794833130,
+        "motion_start_s": 1794833130,
+        "end_s": 1794833218.3446877,
+        "choice": 0
+      }
+    },
+    {
+      "vehicle_id": "L008",
+      "position": [
+        "BMT-Q-2::part0",
+        83.05799999999999
+      ],
+      "moving_labels": [],
+      "next_movement": {
+        "vehicle_id": "L008",
+        "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_046700_L..S21R:0",
+        "start_s": 1794833220,
+        "motion_start_s": 1794833220,
+        "end_s": 1794833308.412477,
+        "choice": 0
+      }
+    },
+    {
+      "vehicle_id": "L009",
+      "position": [
+        "BMT-Q-2::part0",
+        5906.970316707342
+      ],
+      "moving_labels": [],
+      "next_movement": {
+        "vehicle_id": "L009",
+        "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_044150_L..N22R:15",
+        "start_s": 1794833130,
+        "motion_start_s": 1794833130,
+        "end_s": 1794833193.0554762,
+        "choice": 0
+      }
+    },
+    {
+      "vehicle_id": "L010",
+      "position": [
+        "BMT-Q-1::part0",
+        11092.362616129458
+      ],
+      "moving_labels": [
+        "service:2026-11-16|BFA26GEN-L054-Weekday-00_044200_L..S21R:14"
+      ],
+      "next_movement": {
+        "vehicle_id": "L010",
+        "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_044200_L..S21R:15",
+        "start_s": 1794833160,
+        "motion_start_s": 1794833160,
+        "end_s": 1794833240.4148936,
+        "choice": 0
+      }
+    },
+    {
+      "vehicle_id": "L011",
+      "position": [
+        "BMT-Q-2::part0",
+        15586.902387372404
+      ],
+      "moving_labels": [
+        "service:2026-11-16|BFA26GEN-L054-Weekday-00_046450_L..N22R:0"
+      ],
+      "next_movement": {
+        "vehicle_id": "L011",
+        "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_046450_L..N22R:1",
+        "start_s": 1794833160,
+        "motion_start_s": 1794833160,
+        "end_s": 1794833230.2302122,
+        "choice": 0
+      }
+    },
+    {
+      "vehicle_id": "L012",
+      "position": [
+        "BMT-Q-1::part0",
+        1225.2109060528196
+      ],
+      "moving_labels": [
+        "service:2026-11-16|BFA26GEN-L054-Weekday-00_046200_L..S25R:2"
+      ],
+      "next_movement": {
+        "vehicle_id": "L012",
+        "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_046200_L..S25R:2",
+        "start_s": 1794833100,
+        "motion_start_s": 1794833100,
+        "end_s": 1794833144.132872,
+        "choice": 0
+      }
+    },
+    {
+      "vehicle_id": "L013",
+      "position": [
+        "BMT-Q-2::part0",
+        4697.194430003012
+      ],
+      "moving_labels": [
+        "service:2026-11-16|BFA26GEN-L054-Weekday-00_043700_L..N21R:18"
+      ],
+      "next_movement": {
+        "vehicle_id": "L013",
+        "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_043700_L..N21R:18",
+        "start_s": 1794833100,
+        "motion_start_s": 1794833100,
+        "end_s": 1794833287.515371,
+        "choice": 0
+      }
+    },
+    {
+      "vehicle_id": "L014",
+      "position": [
+        "BMT-Q-2::part0",
+        7621.8862751431125
+      ],
+      "moving_labels": [
+        "service:2026-11-16|BFA26GEN-L054-Weekday-00_044300_L..N21R:13"
+      ],
+      "next_movement": {
+        "vehicle_id": "L014",
+        "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_044300_L..N21R:13",
+        "start_s": 1794833100,
+        "motion_start_s": 1794833100,
+        "end_s": 1794833165.132872,
+        "choice": 0
+      }
+    },
+    {
+      "vehicle_id": "L015",
+      "position": [
+        "BMT-Q-1::part0",
+        8535.137195942065
+      ],
+      "moving_labels": [
+        "service:2026-11-16|BFA26GEN-L054-Weekday-00_044750_L..S21R:11"
+      ],
+      "next_movement": {
+        "vehicle_id": "L015",
+        "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_044750_L..S21R:11",
+        "start_s": 1794833100,
+        "motion_start_s": 1794833100,
+        "end_s": 1794833159.132872,
+        "choice": 0
+      }
+    },
+    {
+      "vehicle_id": "L016",
+      "position": [
+        "BMT-Q-2::part0",
+        1420.1670940759548
+      ],
+      "moving_labels": [
+        "service:2026-11-16|BFA26GEN-L054-Weekday-00_043100_L..N21R:20"
+      ],
+      "next_movement": {
+        "vehicle_id": "L016",
+        "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_043100_L..N21R:21",
+        "start_s": 1794833190,
+        "motion_start_s": 1794833190,
+        "end_s": 1794833258.1919158,
+        "choice": 0
+      }
+    },
+    {
+      "vehicle_id": "L017",
+      "position": [
+        "BMT-Q-1::part0",
+        14360.951820249813
+      ],
+      "moving_labels": [
+        "service:2026-11-16|BFA26GEN-L054-Weekday-00_043400_L..S21R:20"
+      ],
+      "next_movement": {
+        "vehicle_id": "L017",
+        "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_043400_L..S21R:20",
+        "start_s": 1794833100,
+        "motion_start_s": 1794833100,
+        "end_s": 1794833170.132872,
+        "choice": 0
+      }
+    },
+    {
+      "vehicle_id": "L018",
+      "position": [
+        "BMT-Q-2::part0",
+        640.7404016011558
+      ],
+      "moving_labels": [
+        "service:2026-11-16|BFA26GEN-L054-Weekday-00_042950_L..N22R:21"
+      ],
+      "next_movement": {
+        "vehicle_id": "L018",
+        "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_042950_L..N22R:21",
+        "start_s": 1794833100,
+        "motion_start_s": 1794833100,
+        "end_s": 1794833188.53025,
+        "choice": 0
+      }
+    },
+    {
+      "vehicle_id": "L019",
+      "position": [
+        "BMT-Q-2::part0",
+        12215.538904003142
+      ],
+      "moving_labels": [
+        "service:2026-11-16|BFA26GEN-L054-Weekday-00_045400_L..N21R:7"
+      ],
+      "next_movement": {
+        "vehicle_id": "L019",
+        "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_045400_L..N21R:7",
+        "start_s": 1794833100,
+        "motion_start_s": 1794833100,
+        "end_s": 1794833180.1294785,
+        "choice": 0
+      }
+    },
+    {
+      "vehicle_id": "L020",
+      "position": [
+        "BMT-Q-2::part0",
+        9417.61098864336
+      ],
+      "moving_labels": [
+        "service:2026-11-16|BFA26GEN-L054-Weekday-00_044800_L..N21R:10"
+      ],
+      "next_movement": {
+        "vehicle_id": "L020",
+        "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_044800_L..N21R:11",
+        "start_s": 1794833160,
+        "motion_start_s": 1794833160,
+        "end_s": 1794833207.5560431,
+        "choice": 0
+      }
+    },
+    {
+      "vehicle_id": "L021",
+      "position": [
+        "BMT-Q-1::part0",
+        6862.796438453724
+      ],
+      "moving_labels": [
+        "service:2026-11-16|BFA26GEN-L054-Weekday-00_045100_L..S25R:9"
+      ],
+      "next_movement": {
+        "vehicle_id": "L021",
+        "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_045100_L..S25R:9",
+        "start_s": 1794833100,
+        "motion_start_s": 1794833100,
+        "end_s": 1794833186.1617372,
+        "choice": 0
+      }
+    },
+    {
+      "vehicle_id": "L022",
+      "position": [
+        "BMT-AY-9::part0",
+        172.31003494346388
+      ],
+      "moving_labels": [],
+      "next_movement": {
+        "vehicle_id": "L022",
+        "label": "putin_9_canarsie:stage",
+        "start_s": 1794833120.170865,
+        "motion_start_s": 1794833120.170865,
+        "end_s": 1794833206.5560431,
+        "choice": 0
+      }
+    },
+    {
+      "vehicle_id": "L023",
+      "position": [
+        "BMT-AY-12::part0",
+        101.64635679781946
+      ],
+      "moving_labels": [],
+      "next_movement": {
+        "vehicle_id": "L023",
+        "label": "putin_12_canarsie:stage",
+        "start_s": 1794833959.938675,
+        "motion_start_s": 1794833959.938675,
+        "end_s": 1794834046.5560431,
+        "choice": 0
+      }
+    },
+    {
+      "vehicle_id": "L024",
+      "position": [
+        "BMT-AY-10::part0",
+        187.85270558300178
+      ],
+      "moving_labels": [],
+      "next_movement": {
+        "vehicle_id": "L024",
+        "label": "putin_10_east105",
+        "start_s": 1794835314.7347746,
+        "motion_start_s": 1794835314.7347746,
+        "end_s": 1794835413.2125022,
+        "choice": 0
+      }
+    },
+    {
+      "vehicle_id": "L025",
+      "position": [
+        "BMT-AY-11::part0",
+        169.63346127169405
+      ],
+      "moving_labels": [],
+      "next_movement": {
+        "vehicle_id": "L025",
+        "label": "putin_11_east105",
+        "start_s": 1794836470.6152382,
+        "motion_start_s": 1794836470.6152382,
+        "end_s": 1794836570.0,
+        "choice": 0
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "arrival",
+      "vehicle_id": "L014",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_044300_L..N21R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_044300_L..N21R:22",
+      "platform": 1,
+      "path": "8av_arrive_berth1",
+      "scheduled_start_s": 1794834060,
+      "actual_start_s": 1794834060,
+      "scheduled_end_s": 1794834120,
+      "actual_end_s": 1794834148.53025,
+      "start_late_s": 0,
+      "end_late_s": 28.530250072479248,
+      "preparation_complete_s": null,
+      "eligible_s": 1794834060,
+      "blocked_s": 0,
+      "minimum_motion_s": 88.53025015366468,
+      "actual_motion_s": 88.53025007247925,
+      "route_shortfall_s": 28.53025015366468,
+      "planned_platform": 1,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": 28.530250072479248
+    },
+    {
+      "kind": "departure",
+      "vehicle_id": "L009",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_048250_L..S25R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_048250_L..S25R:0",
+      "platform": 2,
+      "path": "8av_depart_berth2",
+      "scheduled_start_s": 1794834150,
+      "actual_start_s": 1794834150,
+      "scheduled_end_s": 1794834240,
+      "actual_end_s": 1794834238.412477,
+      "start_late_s": 0,
+      "end_late_s": 0,
+      "preparation_complete_s": 1794833991.4970086,
+      "eligible_s": 1794834150,
+      "blocked_s": 0,
+      "minimum_motion_s": 88.41247700615202,
+      "actual_motion_s": 88.41247701644897,
+      "route_shortfall_s": 0,
+      "planned_platform": null,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": -1.5875229835510254
+    },
+    {
+      "kind": "arrival",
+      "vehicle_id": "L020",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_044800_L..N21R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_044800_L..N21R:22",
+      "platform": 2,
+      "path": "8av_arrive_berth2",
+      "scheduled_start_s": 1794834300,
+      "actual_start_s": 1794834300,
+      "scheduled_end_s": 1794834360,
+      "actual_end_s": 1794834351.4970086,
+      "start_late_s": 0,
+      "end_late_s": 0,
+      "preparation_complete_s": null,
+      "eligible_s": 1794834300,
+      "blocked_s": 0,
+      "minimum_motion_s": 46.97502917096688,
+      "actual_motion_s": 51.49700856208801,
+      "route_shortfall_s": 0,
+      "planned_platform": 2,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": -8.502991437911987
+    },
+    {
+      "kind": "departure",
+      "vehicle_id": "L014",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_048650_L..S21R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_048650_L..S21R:0",
+      "platform": 1,
+      "path": "8av_depart_berth1",
+      "scheduled_start_s": 1794834390,
+      "actual_start_s": 1794834390,
+      "scheduled_end_s": 1794834480,
+      "actual_end_s": 1794834455.3126035,
+      "start_late_s": 0,
+      "end_late_s": 0,
+      "preparation_complete_s": 1794834268.53025,
+      "eligible_s": 1794834390,
+      "blocked_s": 0,
+      "minimum_motion_s": 46.97448357829942,
+      "actual_motion_s": 65.31260347366333,
+      "route_shortfall_s": 0,
+      "planned_platform": null,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": -24.68739652633667
+    },
+    {
+      "kind": "arrival",
+      "vehicle_id": "L007",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_045250_L..N22R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_045250_L..N22R:21",
+      "platform": 1,
+      "path": "8av_arrive_berth1",
+      "scheduled_start_s": 1794834480,
+      "actual_start_s": 1794834480,
+      "scheduled_end_s": 1794834540,
+      "actual_end_s": 1794834568.53025,
+      "start_late_s": 0,
+      "end_late_s": 28.530250072479248,
+      "preparation_complete_s": null,
+      "eligible_s": 1794834480,
+      "blocked_s": 0,
+      "minimum_motion_s": 88.53025015366468,
+      "actual_motion_s": 88.53025007247925,
+      "route_shortfall_s": 28.53025015366468,
+      "planned_platform": 1,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": 28.530250072479248
+    },
+    {
+      "kind": "departure",
+      "vehicle_id": "L020",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_049000_L..S25R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_049000_L..S25R:0",
+      "platform": 2,
+      "path": "8av_depart_berth2",
+      "scheduled_start_s": 1794834600,
+      "actual_start_s": 1794834600,
+      "scheduled_end_s": 1794834690,
+      "actual_end_s": 1794834688.412477,
+      "start_late_s": 0,
+      "end_late_s": 0,
+      "preparation_complete_s": 1794834471.4970086,
+      "eligible_s": 1794834600,
+      "blocked_s": 0,
+      "minimum_motion_s": 88.41247700615202,
+      "actual_motion_s": 88.41247701644897,
+      "route_shortfall_s": 0,
+      "planned_platform": null,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": -1.5875229835510254
+    },
+    {
+      "kind": "arrival",
+      "vehicle_id": "L019",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_045400_L..N21R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_045400_L..N21R:22",
+      "platform": 2,
+      "path": "8av_arrive_berth2",
+      "scheduled_start_s": 1794834660,
+      "actual_start_s": 1794834660,
+      "scheduled_end_s": 1794834720,
+      "actual_end_s": 1794834711.4970086,
+      "start_late_s": 0,
+      "end_late_s": 0,
+      "preparation_complete_s": null,
+      "eligible_s": 1794834660,
+      "blocked_s": 0,
+      "minimum_motion_s": 46.97502917096688,
+      "actual_motion_s": 51.49700856208801,
+      "route_shortfall_s": 0,
+      "planned_platform": 2,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": -8.502991437911987
+    },
+    {
+      "kind": "departure",
+      "vehicle_id": "L007",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_049300_L..S21R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_049300_L..S21R:0",
+      "platform": 1,
+      "path": "8av_depart_berth1",
+      "scheduled_start_s": 1794834780,
+      "actual_start_s": 1794834780,
+      "scheduled_end_s": 1794834870,
+      "actual_end_s": 1794834845.3126035,
+      "start_late_s": 0,
+      "end_late_s": 0,
+      "preparation_complete_s": 1794834688.53025,
+      "eligible_s": 1794834780,
+      "blocked_s": 0,
+      "minimum_motion_s": 46.97448357829942,
+      "actual_motion_s": 65.31260347366333,
+      "route_shortfall_s": 0,
+      "planned_platform": null,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": -24.68739652633667
+    },
+    {
+      "kind": "arrival",
+      "vehicle_id": "L006",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_045850_L..N22R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_045850_L..N22R:21",
+      "platform": 1,
+      "path": "8av_arrive_berth1",
+      "scheduled_start_s": 1794834840,
+      "actual_start_s": 1794834840,
+      "scheduled_end_s": 1794834900,
+      "actual_end_s": 1794834928.53025,
+      "start_late_s": 0,
+      "end_late_s": 28.530250072479248,
+      "preparation_complete_s": null,
+      "eligible_s": 1794834840,
+      "blocked_s": 0,
+      "minimum_motion_s": 88.53025015366468,
+      "actual_motion_s": 88.53025007247925,
+      "route_shortfall_s": 28.53025015366468,
+      "planned_platform": 1,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": 28.530250072479248
+    },
+    {
+      "kind": "departure",
+      "vehicle_id": "L019",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_049600_L..S21R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_049600_L..S21R:0",
+      "platform": 2,
+      "path": "8av_depart_berth2",
+      "scheduled_start_s": 1794834960,
+      "actual_start_s": 1794834960,
+      "scheduled_end_s": 1794835050,
+      "actual_end_s": 1794835048.412477,
+      "start_late_s": 0,
+      "end_late_s": 0,
+      "preparation_complete_s": 1794834831.4970086,
+      "eligible_s": 1794834960,
+      "blocked_s": 0,
+      "minimum_motion_s": 88.41247700615202,
+      "actual_motion_s": 88.41247701644897,
+      "route_shortfall_s": 0,
+      "planned_platform": null,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": -1.5875229835510254
+    },
+    {
+      "kind": "arrival",
+      "vehicle_id": "L002",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_046000_L..N21R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_046000_L..N21R:22",
+      "platform": 2,
+      "path": "8av_arrive_berth2",
+      "scheduled_start_s": 1794835020,
+      "actual_start_s": 1794835020,
+      "scheduled_end_s": 1794835080,
+      "actual_end_s": 1794835071.4970086,
+      "start_late_s": 0,
+      "end_late_s": 0,
+      "preparation_complete_s": null,
+      "eligible_s": 1794835020,
+      "blocked_s": 0,
+      "minimum_motion_s": 46.97502917096688,
+      "actual_motion_s": 51.49700856208801,
+      "route_shortfall_s": 0,
+      "planned_platform": 2,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": -8.502991437911987
+    },
+    {
+      "kind": "departure",
+      "vehicle_id": "L006",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_049900_L..S25R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_049900_L..S25R:0",
+      "platform": 1,
+      "path": "8av_depart_berth1",
+      "scheduled_start_s": 1794835140,
+      "actual_start_s": 1794835140,
+      "scheduled_end_s": 1794835230,
+      "actual_end_s": 1794835205.3126035,
+      "start_late_s": 0,
+      "end_late_s": 0,
+      "preparation_complete_s": 1794835048.53025,
+      "eligible_s": 1794835140,
+      "blocked_s": 0,
+      "minimum_motion_s": 46.97448357829942,
+      "actual_motion_s": 65.31260347366333,
+      "route_shortfall_s": 0,
+      "planned_platform": null,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": -24.68739652633667
+    },
+    {
+      "kind": "arrival",
+      "vehicle_id": "L011",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_046450_L..N22R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_046450_L..N22R:21",
+      "platform": 1,
+      "path": "8av_arrive_berth1",
+      "scheduled_start_s": 1794835200,
+      "actual_start_s": 1794835200,
+      "scheduled_end_s": 1794835260,
+      "actual_end_s": 1794835288.53025,
+      "start_late_s": 0,
+      "end_late_s": 28.530250072479248,
+      "preparation_complete_s": null,
+      "eligible_s": 1794835200,
+      "blocked_s": 0,
+      "minimum_motion_s": 88.53025015366468,
+      "actual_motion_s": 88.53025007247925,
+      "route_shortfall_s": 28.53025015366468,
+      "planned_platform": 1,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": 28.530250072479248
+    },
+    {
+      "kind": "departure",
+      "vehicle_id": "L002",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_050200_L..S21R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_050200_L..S21R:0",
+      "platform": 2,
+      "path": "8av_depart_berth2",
+      "scheduled_start_s": 1794835320,
+      "actual_start_s": 1794835320,
+      "scheduled_end_s": 1794835410,
+      "actual_end_s": 1794835408.412477,
+      "start_late_s": 0,
+      "end_late_s": 0,
+      "preparation_complete_s": 1794835191.4970086,
+      "eligible_s": 1794835320,
+      "blocked_s": 0,
+      "minimum_motion_s": 88.41247700615202,
+      "actual_motion_s": 88.41247701644897,
+      "route_shortfall_s": 0,
+      "planned_platform": null,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": -1.5875229835510254
+    },
+    {
+      "kind": "arrival",
+      "vehicle_id": "L021",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_048250_L..N25R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_048250_L..N25R:12",
+      "platform": 2,
+      "path": "8av_arrive_berth2",
+      "scheduled_start_s": 1794835380,
+      "actual_start_s": 1794835380,
+      "scheduled_end_s": 1794835440,
+      "actual_end_s": 1794835431.4970086,
+      "start_late_s": 0,
+      "end_late_s": 0,
+      "preparation_complete_s": null,
+      "eligible_s": 1794835380,
+      "blocked_s": 0,
+      "minimum_motion_s": 46.97502917096688,
+      "actual_motion_s": 51.49700856208801,
+      "route_shortfall_s": 0,
+      "planned_platform": 2,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": -8.502991437911987
+    },
+    {
+      "kind": "departure",
+      "vehicle_id": "L011",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_050500_L..S21R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_050500_L..S21R:0",
+      "platform": 1,
+      "path": "8av_depart_berth1",
+      "scheduled_start_s": 1794835500,
+      "actual_start_s": 1794835500,
+      "scheduled_end_s": 1794835590,
+      "actual_end_s": 1794835565.3126035,
+      "start_late_s": 0,
+      "end_late_s": 0,
+      "preparation_complete_s": 1794835408.53025,
+      "eligible_s": 1794835500,
+      "blocked_s": 0,
+      "minimum_motion_s": 46.97448357829942,
+      "actual_motion_s": 65.31260347366333,
+      "route_shortfall_s": 0,
+      "planned_platform": null,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": -24.68739652633667
+    },
+    {
+      "kind": "arrival",
+      "vehicle_id": "L001",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_046800_L..N21R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_046800_L..N21R:22",
+      "platform": 1,
+      "path": "8av_arrive_berth1",
+      "scheduled_start_s": 1794835560,
+      "actual_start_s": 1794835560,
+      "scheduled_end_s": 1794835620,
+      "actual_end_s": 1794835648.53025,
+      "start_late_s": 0,
+      "end_late_s": 28.530250072479248,
+      "preparation_complete_s": null,
+      "eligible_s": 1794835560,
+      "blocked_s": 0,
+      "minimum_motion_s": 88.53025015366468,
+      "actual_motion_s": 88.53025007247925,
+      "route_shortfall_s": 28.53025015366468,
+      "planned_platform": 1,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": 28.530250072479248
+    },
+    {
+      "kind": "departure",
+      "vehicle_id": "L021",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_050800_L..S21R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_050800_L..S21R:0",
+      "platform": 2,
+      "path": "8av_depart_berth2",
+      "scheduled_start_s": 1794835680,
+      "actual_start_s": 1794835680,
+      "scheduled_end_s": 1794835770,
+      "actual_end_s": 1794835768.412477,
+      "start_late_s": 0,
+      "end_late_s": 0,
+      "preparation_complete_s": 1794835551.4970086,
+      "eligible_s": 1794835680,
+      "blocked_s": 0,
+      "minimum_motion_s": 88.41247700615202,
+      "actual_motion_s": 88.41247701644897,
+      "route_shortfall_s": 0,
+      "planned_platform": null,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": -1.5875229835510254
+    },
+    {
+      "kind": "arrival",
+      "vehicle_id": "L022",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_047150_L..N21R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_047150_L..N21R:22",
+      "platform": 2,
+      "path": "8av_arrive_berth2",
+      "scheduled_start_s": 1794835740,
+      "actual_start_s": 1794835740,
+      "scheduled_end_s": 1794835800,
+      "actual_end_s": 1794835791.4970086,
+      "start_late_s": 0,
+      "end_late_s": 0,
+      "preparation_complete_s": null,
+      "eligible_s": 1794835740,
+      "blocked_s": 0,
+      "minimum_motion_s": 46.97502917096688,
+      "actual_motion_s": 51.49700856208801,
+      "route_shortfall_s": 0,
+      "planned_platform": 2,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": -8.502991437911987
+    },
+    {
+      "kind": "departure",
+      "vehicle_id": "L001",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_051100_L..S25R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_051100_L..S25R:0",
+      "platform": 1,
+      "path": "8av_depart_berth1",
+      "scheduled_start_s": 1794835860,
+      "actual_start_s": 1794835860,
+      "scheduled_end_s": 1794835950,
+      "actual_end_s": 1794835925.3126035,
+      "start_late_s": 0,
+      "end_late_s": 0,
+      "preparation_complete_s": 1794835768.53025,
+      "eligible_s": 1794835860,
+      "blocked_s": 0,
+      "minimum_motion_s": 46.97448357829942,
+      "actual_motion_s": 65.31260347366333,
+      "route_shortfall_s": 0,
+      "planned_platform": null,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": -24.68739652633667
+    },
+    {
+      "kind": "arrival",
+      "vehicle_id": "L017",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_047450_L..N21R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_047450_L..N21R:22",
+      "platform": 1,
+      "path": "8av_arrive_berth1",
+      "scheduled_start_s": 1794835920,
+      "actual_start_s": 1794835920,
+      "scheduled_end_s": 1794835980,
+      "actual_end_s": 1794836008.53025,
+      "start_late_s": 0,
+      "end_late_s": 28.530250072479248,
+      "preparation_complete_s": null,
+      "eligible_s": 1794835920,
+      "blocked_s": 0,
+      "minimum_motion_s": 88.53025015366468,
+      "actual_motion_s": 88.53025007247925,
+      "route_shortfall_s": 28.53025015366468,
+      "planned_platform": 1,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": 28.530250072479248
+    },
+    {
+      "kind": "departure",
+      "vehicle_id": "L022",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_051400_L..S21R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_051400_L..S21R:0",
+      "platform": 2,
+      "path": "8av_depart_berth2",
+      "scheduled_start_s": 1794836040,
+      "actual_start_s": 1794836040,
+      "scheduled_end_s": 1794836130,
+      "actual_end_s": 1794836128.412477,
+      "start_late_s": 0,
+      "end_late_s": 0,
+      "preparation_complete_s": 1794835911.4970086,
+      "eligible_s": 1794836040,
+      "blocked_s": 0,
+      "minimum_motion_s": 88.41247700615202,
+      "actual_motion_s": 88.41247701644897,
+      "route_shortfall_s": 0,
+      "planned_platform": null,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": -1.5875229835510254
+    },
+    {
+      "kind": "arrival",
+      "vehicle_id": "L012",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_049350_L..N25R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_049350_L..N25R:12",
+      "platform": 2,
+      "path": "8av_arrive_berth2",
+      "scheduled_start_s": 1794836100,
+      "actual_start_s": 1794836100,
+      "scheduled_end_s": 1794836160,
+      "actual_end_s": 1794836151.4970086,
+      "start_late_s": 0,
+      "end_late_s": 0,
+      "preparation_complete_s": null,
+      "eligible_s": 1794836100,
+      "blocked_s": 0,
+      "minimum_motion_s": 46.97502917096688,
+      "actual_motion_s": 51.49700856208801,
+      "route_shortfall_s": 0,
+      "planned_platform": 2,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": -8.502991437911987
+    },
+    {
+      "kind": "departure",
+      "vehicle_id": "L017",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_051700_L..S21R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_051700_L..S21R:0",
+      "platform": 1,
+      "path": "8av_depart_berth1",
+      "scheduled_start_s": 1794836220,
+      "actual_start_s": 1794836220,
+      "scheduled_end_s": 1794836310,
+      "actual_end_s": 1794836285.3126035,
+      "start_late_s": 0,
+      "end_late_s": 0,
+      "preparation_complete_s": 1794836128.53025,
+      "eligible_s": 1794836220,
+      "blocked_s": 0,
+      "minimum_motion_s": 46.97448357829942,
+      "actual_motion_s": 65.31260347366333,
+      "route_shortfall_s": 0,
+      "planned_platform": null,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": -24.68739652633667
+    },
+    {
+      "kind": "arrival",
+      "vehicle_id": "L003",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_047950_L..N21R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_047950_L..N21R:22",
+      "platform": 1,
+      "path": "8av_arrive_berth1",
+      "scheduled_start_s": 1794836280,
+      "actual_start_s": 1794836280,
+      "scheduled_end_s": 1794836340,
+      "actual_end_s": 1794836368.53025,
+      "start_late_s": 0,
+      "end_late_s": 28.530250072479248,
+      "preparation_complete_s": null,
+      "eligible_s": 1794836280,
+      "blocked_s": 0,
+      "minimum_motion_s": 88.53025015366468,
+      "actual_motion_s": 88.53025007247925,
+      "route_shortfall_s": 28.53025015366468,
+      "planned_platform": 2,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": 28.530250072479248
+    },
+    {
+      "kind": "departure",
+      "vehicle_id": "L012",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_051900_L..S25R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_051900_L..S25R:0",
+      "platform": 2,
+      "path": "8av_depart_berth2",
+      "scheduled_start_s": 1794836340,
+      "actual_start_s": 1794836363.8705585,
+      "scheduled_end_s": 1794836430,
+      "actual_end_s": 1794836452.2830355,
+      "start_late_s": 23.870558500289917,
+      "end_late_s": 22.28303551673889,
+      "preparation_complete_s": 1794836271.4970086,
+      "eligible_s": 1794836340,
+      "blocked_s": 23.870558500289917,
+      "minimum_motion_s": 88.41247700615202,
+      "actual_motion_s": 88.41247701644897,
+      "route_shortfall_s": 0,
+      "planned_platform": null,
+      "blocking_vehicles": [
+        "L003"
+      ],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": -1.5875229835510254
+    },
+    {
+      "kind": "arrival",
+      "vehicle_id": "L010",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_048400_L..N22R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_048400_L..N22R:21",
+      "platform": 2,
+      "path": "8av_arrive_berth2",
+      "scheduled_start_s": 1794836400,
+      "actual_start_s": 1794836421.4913807,
+      "scheduled_end_s": 1794836460,
+      "actual_end_s": 1794836468.46641,
+      "start_late_s": 21.49138069152832,
+      "end_late_s": 8.466409921646118,
+      "preparation_complete_s": null,
+      "eligible_s": 1794836400,
+      "blocked_s": 21.49138069152832,
+      "minimum_motion_s": 46.97502917096688,
+      "actual_motion_s": 46.9750292301178,
+      "route_shortfall_s": 0,
+      "planned_platform": 1,
+      "blocking_vehicles": [
+        "L003",
+        "L012"
+      ],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": -13.024970769882202
+    },
+    {
+      "kind": "departure",
+      "vehicle_id": "L003",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_052200_L..S21R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_052200_L..S21R:0",
+      "platform": 1,
+      "path": "8av_depart_berth1",
+      "scheduled_start_s": 1794836520,
+      "actual_start_s": 1794836520,
+      "scheduled_end_s": 1794836610,
+      "actual_end_s": 1794836585.3126035,
+      "start_late_s": 0,
+      "end_late_s": 0,
+      "preparation_complete_s": 1794836488.53025,
+      "eligible_s": 1794836520,
+      "blocked_s": 0,
+      "minimum_motion_s": 46.97448357829942,
+      "actual_motion_s": 65.31260347366333,
+      "route_shortfall_s": 0,
+      "planned_platform": null,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": -24.68739652633667
+    },
+    {
+      "kind": "arrival",
+      "vehicle_id": "L023",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_048550_L..N21R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_048550_L..N21R:22",
+      "platform": 1,
+      "path": "8av_arrive_berth1",
+      "scheduled_start_s": 1794836580,
+      "actual_start_s": 1794836580,
+      "scheduled_end_s": 1794836640,
+      "actual_end_s": 1794836668.53025,
+      "start_late_s": 0,
+      "end_late_s": 28.530250072479248,
+      "preparation_complete_s": null,
+      "eligible_s": 1794836580,
+      "blocked_s": 0,
+      "minimum_motion_s": 88.53025015366468,
+      "actual_motion_s": 88.53025007247925,
+      "route_shortfall_s": 28.53025015366468,
+      "planned_platform": 2,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": 28.530250072479248
+    },
+    {
+      "kind": "departure",
+      "vehicle_id": "L010",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_052500_L..S21R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_052500_L..S21R:0",
+      "platform": 2,
+      "path": "8av_depart_berth2",
+      "scheduled_start_s": 1794836700,
+      "actual_start_s": 1794836700,
+      "scheduled_end_s": 1794836790,
+      "actual_end_s": 1794836788.412477,
+      "start_late_s": 0,
+      "end_late_s": 0,
+      "preparation_complete_s": 1794836588.46641,
+      "eligible_s": 1794836700,
+      "blocked_s": 0,
+      "minimum_motion_s": 88.41247700615202,
+      "actual_motion_s": 88.41247701644897,
+      "route_shortfall_s": 0,
+      "planned_platform": null,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": -1.5875229835510254
+    },
+    {
+      "kind": "arrival",
+      "vehicle_id": "L016",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_050550_L..N25R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_050550_L..N25R:12",
+      "platform": 2,
+      "path": "8av_arrive_berth2",
+      "scheduled_start_s": 1794836760,
+      "actual_start_s": 1794836760,
+      "scheduled_end_s": 1794836820,
+      "actual_end_s": 1794836811.4970086,
+      "start_late_s": 0,
+      "end_late_s": 0,
+      "preparation_complete_s": null,
+      "eligible_s": 1794836760,
+      "blocked_s": 0,
+      "minimum_motion_s": 46.97502917096688,
+      "actual_motion_s": 51.49700856208801,
+      "route_shortfall_s": 0,
+      "planned_platform": 1,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": -8.502991437911987
+    },
+    {
+      "kind": "departure",
+      "vehicle_id": "L023",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_052800_L..S21R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_052800_L..S21R:0",
+      "platform": 1,
+      "path": "8av_depart_berth1",
+      "scheduled_start_s": 1794836880,
+      "actual_start_s": 1794836880,
+      "scheduled_end_s": 1794836970,
+      "actual_end_s": 1794836945.3126035,
+      "start_late_s": 0,
+      "end_late_s": 0,
+      "preparation_complete_s": 1794836788.53025,
+      "eligible_s": 1794836880,
+      "blocked_s": 0,
+      "minimum_motion_s": 46.97448357829942,
+      "actual_motion_s": 65.31260347366333,
+      "route_shortfall_s": 0,
+      "planned_platform": null,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": -24.68739652633667
+    },
+    {
+      "kind": "arrival",
+      "vehicle_id": "L015",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_049200_L..N21R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_049200_L..N21R:22",
+      "platform": 1,
+      "path": "8av_arrive_berth1",
+      "scheduled_start_s": 1794836940,
+      "actual_start_s": 1794836940,
+      "scheduled_end_s": 1794837000,
+      "actual_end_s": 1794837028.53025,
+      "start_late_s": 0,
+      "end_late_s": 28.530250072479248,
+      "preparation_complete_s": null,
+      "eligible_s": 1794836940,
+      "blocked_s": 0,
+      "minimum_motion_s": 88.53025015366468,
+      "actual_motion_s": 88.53025007247925,
+      "route_shortfall_s": 28.53025015366468,
+      "planned_platform": 2,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": 28.530250072479248
+    },
+    {
+      "kind": "departure",
+      "vehicle_id": "L016",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_053100_L..S21R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_053100_L..S21R:0",
+      "platform": 2,
+      "path": "8av_depart_berth2",
+      "scheduled_start_s": 1794837060,
+      "actual_start_s": 1794837060,
+      "scheduled_end_s": 1794837150,
+      "actual_end_s": 1794837148.412477,
+      "start_late_s": 0,
+      "end_late_s": 0,
+      "preparation_complete_s": 1794836931.4970086,
+      "eligible_s": 1794837060,
+      "blocked_s": 0,
+      "minimum_motion_s": 88.41247700615202,
+      "actual_motion_s": 88.41247701644897,
+      "route_shortfall_s": 0,
+      "planned_platform": null,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": -1.5875229835510254
+    },
+    {
+      "kind": "arrival",
+      "vehicle_id": "L005",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_049500_L..N21R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_049500_L..N21R:22",
+      "platform": 2,
+      "path": "8av_arrive_berth2",
+      "scheduled_start_s": 1794837120,
+      "actual_start_s": 1794837120,
+      "scheduled_end_s": 1794837180,
+      "actual_end_s": 1794837171.4970086,
+      "start_late_s": 0,
+      "end_late_s": 0,
+      "preparation_complete_s": null,
+      "eligible_s": 1794837120,
+      "blocked_s": 0,
+      "minimum_motion_s": 46.97502917096688,
+      "actual_motion_s": 51.49700856208801,
+      "route_shortfall_s": 0,
+      "planned_platform": 1,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": -8.502991437911987
+    },
+    {
+      "kind": "departure",
+      "vehicle_id": "L015",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_053400_L..S25R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_053400_L..S25R:0",
+      "platform": 1,
+      "path": "8av_depart_berth1",
+      "scheduled_start_s": 1794837240,
+      "actual_start_s": 1794837240,
+      "scheduled_end_s": 1794837330,
+      "actual_end_s": 1794837305.3126035,
+      "start_late_s": 0,
+      "end_late_s": 0,
+      "preparation_complete_s": 1794837148.53025,
+      "eligible_s": 1794837240,
+      "blocked_s": 0,
+      "minimum_motion_s": 46.97448357829942,
+      "actual_motion_s": 65.31260347366333,
+      "route_shortfall_s": 0,
+      "planned_platform": null,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": -24.68739652633667
+    },
+    {
+      "kind": "arrival",
+      "vehicle_id": "L009",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_051400_L..N25R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_051400_L..N25R:12",
+      "platform": 1,
+      "path": "8av_arrive_berth1",
+      "scheduled_start_s": 1794837300,
+      "actual_start_s": 1794837300,
+      "scheduled_end_s": 1794837360,
+      "actual_end_s": 1794837388.53025,
+      "start_late_s": 0,
+      "end_late_s": 28.530250072479248,
+      "preparation_complete_s": null,
+      "eligible_s": 1794837300,
+      "blocked_s": 0,
+      "minimum_motion_s": 88.53025015366468,
+      "actual_motion_s": 88.53025007247925,
+      "route_shortfall_s": 28.53025015366468,
+      "planned_platform": 2,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": 28.530250072479248
+    },
+    {
+      "kind": "departure",
+      "vehicle_id": "L005",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_053700_L..S21R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_053700_L..S21R:0",
+      "platform": 2,
+      "path": "8av_depart_berth2",
+      "scheduled_start_s": 1794837420,
+      "actual_start_s": 1794837420,
+      "scheduled_end_s": 1794837510,
+      "actual_end_s": 1794837508.412477,
+      "start_late_s": 0,
+      "end_late_s": 0,
+      "preparation_complete_s": 1794837291.4970086,
+      "eligible_s": 1794837420,
+      "blocked_s": 0,
+      "minimum_motion_s": 88.41247700615202,
+      "actual_motion_s": 88.41247701644897,
+      "route_shortfall_s": 0,
+      "planned_platform": null,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": -1.5875229835510254
+    },
+    {
+      "kind": "arrival",
+      "vehicle_id": "L004",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_050000_L..N21R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_050000_L..N21R:22",
+      "platform": 2,
+      "path": "8av_arrive_berth2",
+      "scheduled_start_s": 1794837480,
+      "actual_start_s": 1794837480,
+      "scheduled_end_s": 1794837540,
+      "actual_end_s": 1794837531.4970086,
+      "start_late_s": 0,
+      "end_late_s": 0,
+      "preparation_complete_s": null,
+      "eligible_s": 1794837480,
+      "blocked_s": 0,
+      "minimum_motion_s": 46.97502917096688,
+      "actual_motion_s": 51.49700856208801,
+      "route_shortfall_s": 0,
+      "planned_platform": 1,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": -8.502991437911987
+    },
+    {
+      "kind": "departure",
+      "vehicle_id": "L009",
+      "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_053950_L..S21R",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_053950_L..S21R:0",
+      "platform": 1,
+      "path": "8av_depart_berth1",
+      "scheduled_start_s": 1794837570,
+      "actual_start_s": 1794837570,
+      "scheduled_end_s": 1794837660,
+      "actual_end_s": 1794837635.3126035,
+      "start_late_s": 0,
+      "end_late_s": 0,
+      "preparation_complete_s": 1794837508.53025,
+      "eligible_s": 1794837570,
+      "blocked_s": 0,
+      "minimum_motion_s": 46.97448357829942,
+      "actual_motion_s": 65.31260347366333,
+      "route_shortfall_s": 0,
+      "planned_platform": null,
+      "blocking_vehicles": [],
+      "before_dispatch_late_s": 0,
+      "motion_minus_schedule_s": -24.68739652633667
+    }
+  ],
+  "blocked_states": [
+    {
+      "time_s": 1794833670,
+      "vehicle_id": "L016",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_047450_L..S25R:0",
+      "state": {
+        "earliest_s": 1794833670,
+        "preferred_choice": null,
+        "choices": [
+          {
+            "choice": 0,
+            "blocked_by": {
+              "L013": [
+                [
+                  "switch",
+                  "8av_throat",
+                  "BMT-Q-1::part0"
+                ],
+                [
+                  "switch",
+                  "8av_throat",
+                  "BMT-Q-2::part0"
+                ]
+              ]
+            },
+            "held_for_preference": false
+          }
+        ]
+      }
+    },
+    {
+      "time_s": 1794833690.5836244,
+      "vehicle_id": "L016",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_047450_L..S25R:0",
+      "state": {
+        "earliest_s": 1794833670,
+        "preferred_choice": null,
+        "choices": [
+          {
+            "choice": 0,
+            "blocked_by": {
+              "L013": [
+                [
+                  "switch",
+                  "8av_throat",
+                  "BMT-Q-1::part0"
+                ]
+              ]
+            },
+            "held_for_preference": false
+          }
+        ]
+      }
+    },
+    {
+      "time_s": 1794833693.8705585,
+      "vehicle_id": "L016",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_047450_L..S25R:0",
+      "state": null
+    },
+    {
+      "time_s": 1794836340,
+      "vehicle_id": "L012",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_051900_L..S25R:0",
+      "state": {
+        "earliest_s": 1794836340,
+        "preferred_choice": null,
+        "choices": [
+          {
+            "choice": 0,
+            "blocked_by": {
+              "L003": [
+                [
+                  "switch",
+                  "8av_throat",
+                  "BMT-Q-1::part0"
+                ],
+                [
+                  "switch",
+                  "8av_throat",
+                  "BMT-Q-2::part0"
+                ]
+              ]
+            },
+            "held_for_preference": false
+          }
+        ]
+      }
+    },
+    {
+      "time_s": 1794836360.5836244,
+      "vehicle_id": "L012",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_051900_L..S25R:0",
+      "state": {
+        "earliest_s": 1794836340,
+        "preferred_choice": null,
+        "choices": [
+          {
+            "choice": 0,
+            "blocked_by": {
+              "L003": [
+                [
+                  "switch",
+                  "8av_throat",
+                  "BMT-Q-1::part0"
+                ]
+              ]
+            },
+            "held_for_preference": false
+          }
+        ]
+      }
+    },
+    {
+      "time_s": 1794836363.8705585,
+      "vehicle_id": "L012",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_051900_L..S25R:0",
+      "state": null
+    },
+    {
+      "time_s": 1794836400,
+      "vehicle_id": "L010",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_048400_L..N22R:21",
+      "state": {
+        "earliest_s": 1794836400,
+        "preferred_choice": 0,
+        "choices": [
+          {
+            "choice": 0,
+            "blocked_by": {
+              "L003": [
+                [
+                  "cell",
+                  "BMT-Q-1::part0",
+                  0
+                ],
+                [
+                  "cell",
+                  "BMT-Q-1::part0",
+                  1
+                ],
+                [
+                  "cell",
+                  "BMT-Q-1::part0",
+                  2
+                ],
+                [
+                  "cell",
+                  "BMT-Q-1::part0",
+                  3
+                ],
+                [
+                  "cell",
+                  "BMT-Q-1::part0",
+                  4
+                ],
+                [
+                  "cell",
+                  "BMT-Q-1::part0",
+                  5
+                ],
+                [
+                  "cell",
+                  "BMT-Q-1::part0",
+                  6
+                ]
+              ],
+              "L012": [
+                [
+                  "switch",
+                  "8av_throat",
+                  "BMT-Q-1::part0"
+                ],
+                [
+                  "switch",
+                  "8av_throat",
+                  "BMT-Q-2::part0"
+                ]
+              ]
+            },
+            "held_for_preference": false
+          },
+          {
+            "choice": 1,
+            "blocked_by": {
+              "L012": [
+                [
+                  "cell",
+                  "BMT-Q-2::part0",
+                  5
+                ],
+                [
+                  "cell",
+                  "BMT-Q-2::part0",
+                  6
+                ],
+                [
+                  "cell",
+                  "BMT-Q-2::part0",
+                  7
+                ],
+                [
+                  "switch",
+                  "8av_throat",
+                  "BMT-Q-2::part0"
+                ]
+              ]
+            },
+            "held_for_preference": false
+          }
+        ]
+      }
+    },
+    {
+      "time_s": 1794836400.0624743,
+      "vehicle_id": "L010",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_048400_L..N22R:21",
+      "state": {
+        "earliest_s": 1794836400,
+        "preferred_choice": 0,
+        "choices": [
+          {
+            "choice": 0,
+            "blocked_by": {
+              "L003": [
+                [
+                  "cell",
+                  "BMT-Q-1::part0",
+                  0
+                ],
+                [
+                  "cell",
+                  "BMT-Q-1::part0",
+                  1
+                ],
+                [
+                  "cell",
+                  "BMT-Q-1::part0",
+                  2
+                ],
+                [
+                  "cell",
+                  "BMT-Q-1::part0",
+                  3
+                ],
+                [
+                  "cell",
+                  "BMT-Q-1::part0",
+                  4
+                ],
+                [
+                  "cell",
+                  "BMT-Q-1::part0",
+                  5
+                ],
+                [
+                  "cell",
+                  "BMT-Q-1::part0",
+                  6
+                ]
+              ],
+              "L012": [
+                [
+                  "switch",
+                  "8av_throat",
+                  "BMT-Q-1::part0"
+                ],
+                [
+                  "switch",
+                  "8av_throat",
+                  "BMT-Q-2::part0"
+                ]
+              ]
+            },
+            "held_for_preference": false
+          },
+          {
+            "choice": 1,
+            "blocked_by": {
+              "L012": [
+                [
+                  "cell",
+                  "BMT-Q-2::part0",
+                  6
+                ],
+                [
+                  "cell",
+                  "BMT-Q-2::part0",
+                  7
+                ],
+                [
+                  "switch",
+                  "8av_throat",
+                  "BMT-Q-2::part0"
+                ]
+              ]
+            },
+            "held_for_preference": false
+          }
+        ]
+      }
+    },
+    {
+      "time_s": 1794836405.654815,
+      "vehicle_id": "L010",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_048400_L..N22R:21",
+      "state": {
+        "earliest_s": 1794836400,
+        "preferred_choice": 0,
+        "choices": [
+          {
+            "choice": 0,
+            "blocked_by": {
+              "L003": [
+                [
+                  "cell",
+                  "BMT-Q-1::part0",
+                  0
+                ],
+                [
+                  "cell",
+                  "BMT-Q-1::part0",
+                  1
+                ],
+                [
+                  "cell",
+                  "BMT-Q-1::part0",
+                  2
+                ],
+                [
+                  "cell",
+                  "BMT-Q-1::part0",
+                  3
+                ],
+                [
+                  "cell",
+                  "BMT-Q-1::part0",
+                  4
+                ],
+                [
+                  "cell",
+                  "BMT-Q-1::part0",
+                  5
+                ],
+                [
+                  "cell",
+                  "BMT-Q-1::part0",
+                  6
+                ]
+              ],
+              "L012": [
+                [
+                  "switch",
+                  "8av_throat",
+                  "BMT-Q-1::part0"
+                ],
+                [
+                  "switch",
+                  "8av_throat",
+                  "BMT-Q-2::part0"
+                ]
+              ]
+            },
+            "held_for_preference": false
+          },
+          {
+            "choice": 1,
+            "blocked_by": {
+              "L012": [
+                [
+                  "cell",
+                  "BMT-Q-2::part0",
+                  7
+                ],
+                [
+                  "switch",
+                  "8av_throat",
+                  "BMT-Q-2::part0"
+                ]
+              ]
+            },
+            "held_for_preference": false
+          }
+        ]
+      }
+    },
+    {
+      "time_s": 1794836411.2471557,
+      "vehicle_id": "L010",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_048400_L..N22R:21",
+      "state": {
+        "earliest_s": 1794836400,
+        "preferred_choice": 0,
+        "choices": [
+          {
+            "choice": 0,
+            "blocked_by": {
+              "L003": [
+                [
+                  "cell",
+                  "BMT-Q-1::part0",
+                  0
+                ],
+                [
+                  "cell",
+                  "BMT-Q-1::part0",
+                  1
+                ],
+                [
+                  "cell",
+                  "BMT-Q-1::part0",
+                  2
+                ],
+                [
+                  "cell",
+                  "BMT-Q-1::part0",
+                  3
+                ],
+                [
+                  "cell",
+                  "BMT-Q-1::part0",
+                  4
+                ],
+                [
+                  "cell",
+                  "BMT-Q-1::part0",
+                  5
+                ],
+                [
+                  "cell",
+                  "BMT-Q-1::part0",
+                  6
+                ]
+              ],
+              "L012": [
+                [
+                  "switch",
+                  "8av_throat",
+                  "BMT-Q-1::part0"
+                ],
+                [
+                  "switch",
+                  "8av_throat",
+                  "BMT-Q-2::part0"
+                ]
+              ]
+            },
+            "held_for_preference": false
+          },
+          {
+            "choice": 1,
+            "blocked_by": {
+              "L012": [
+                [
+                  "switch",
+                  "8av_throat",
+                  "BMT-Q-2::part0"
+                ]
+              ]
+            },
+            "held_for_preference": false
+          }
+        ]
+      }
+    },
+    {
+      "time_s": 1794836421.4913807,
+      "vehicle_id": "L010",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_048400_L..N22R:21",
+      "state": null
+    }
+  ],
+  "audit": {
+    "occupancy_errors": [],
+    "reservation_intervals": 385994,
+    "vehicles": 25,
+    "finished_programs": 0
+  }
+}

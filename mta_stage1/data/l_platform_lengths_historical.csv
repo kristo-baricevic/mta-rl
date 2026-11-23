@@ -1,0 +1,41 @@
+station_id,station_name,platform_type,platform_label,length_ft,length_m,source_year,source,evidence_status,approved_for_simulation
+L01,8 Av,island,island,545,166.116,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L02,6 Av,island,island,610,185.928,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L03,14 St-Union Sq,island,island,519,158.1912,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L05,3 Av,side,Manhattan-bound side,529,161.2392,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L05,3 Av,side,Canarsie-bound side,529,161.2392,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L06,1 Av,side,Manhattan-bound side,534,162.7632,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L06,1 Av,side,Canarsie-bound side,534,162.7632,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L08,Bedford Av,island,island,530,161.544,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L10,Lorimer St,side,Manhattan-bound side,530,161.544,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L10,Lorimer St,side,Canarsie-bound side,530,161.544,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L11,Graham Av,side,Manhattan-bound side,530,161.544,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L11,Graham Av,side,Canarsie-bound side,530,161.544,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L12,Grand St,side,Manhattan-bound side,519,158.1912,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L12,Grand St,side,Canarsie-bound side,519,158.1912,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L13,Montrose Av,side,Manhattan-bound side,530,161.544,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L13,Montrose Av,side,Canarsie-bound side,530,161.544,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L14,Morgan Av,side,Manhattan-bound side,540,164.592,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L14,Morgan Av,side,Canarsie-bound side,540,164.592,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L15,Jefferson St,side,Manhattan-bound side,530,161.544,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L15,Jefferson St,side,Canarsie-bound side,538,163.9824,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L16,DeKalb Av,side,Manhattan-bound side,540,164.592,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L16,DeKalb Av,side,Canarsie-bound side,540,164.592,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L17,Myrtle-Wyckoff Avs,island,island,540,164.592,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L19,Halsey St,side,Manhattan-bound side,540,164.592,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L19,Halsey St,side,Canarsie-bound side,540,164.592,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L20,Wilson Av,side,Manhattan-bound side,540,164.592,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L20,Wilson Av,side,Canarsie-bound side,540,164.592,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L21,Bushwick Av-Aberdeen St,side,Manhattan-bound side,540,164.592,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L21,Bushwick Av-Aberdeen St,side,Canarsie-bound side,540,164.592,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L22,Broadway Junction,island_and_side,island,546,166.4208,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L22,Broadway Junction,island_and_side,Canarsie-bound side,540,164.592,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L24,Atlantic Av,island,island,550,167.64000000000001,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L25,Sutter Av,side,Manhattan-bound side,518,157.8864,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L25,Sutter Av,side,Canarsie-bound side,518,157.8864,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L26,Livonia Av,side,Manhattan-bound side,523,159.4104,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L26,Livonia Av,side,Canarsie-bound side,523,159.4104,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L27,New Lots Av,side,Manhattan-bound side,531,161.8488,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L27,New Lots Av,side,Canarsie-bound side,534,162.7632,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L28,East 105 St,island,island,575,175.26000000000002,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False
+L29,Canarsie-Rockaway Pkwy,island,island,561,170.99280000000002,2008,"NYC DCP Broadway Junction study, Table 3-G, printed page 58; source credited to NYCT",historical_official_not_currently_confirmed,False

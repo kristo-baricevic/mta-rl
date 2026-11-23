@@ -1,0 +1,212 @@
+[
+  {
+    "vehicle_id": "L003",
+    "movement": "putin_10_canarsie",
+    "intermediate_wait_s": 60.0,
+    "terminal_preparation_and_wait_s": 150.0
+  },
+  {
+    "vehicle_id": "L004",
+    "movement": "putin_11_canarsie",
+    "intermediate_wait_s": 60.0,
+    "terminal_preparation_and_wait_s": 150.0
+  },
+  {
+    "vehicle_id": "L005",
+    "movement": "putin_12_canarsie",
+    "intermediate_wait_s": 60.0,
+    "terminal_preparation_and_wait_s": 150.0
+  },
+  {
+    "vehicle_id": "L006",
+    "movement": "putin_13_canarsie",
+    "intermediate_wait_s": 60.0,
+    "terminal_preparation_and_wait_s": 150.0
+  },
+  {
+    "vehicle_id": "L002",
+    "movement": "putin_13_canarsie",
+    "intermediate_wait_s": 60.0,
+    "terminal_preparation_and_wait_s": 150.0
+  },
+  {
+    "vehicle_id": "L007",
+    "movement": "putin_14_canarsie",
+    "intermediate_wait_s": 60.0,
+    "terminal_preparation_and_wait_s": 149.99999976158142
+  },
+  {
+    "vehicle_id": "L008",
+    "movement": "putin_15_canarsie",
+    "intermediate_wait_s": 60.0,
+    "terminal_preparation_and_wait_s": 150.0
+  },
+  {
+    "vehicle_id": "L009",
+    "movement": "putin_16_canarsie",
+    "intermediate_wait_s": 60.0,
+    "terminal_preparation_and_wait_s": 150.0
+  },
+  {
+    "vehicle_id": "L010",
+    "movement": "putin_17_canarsie",
+    "intermediate_wait_s": 60.0,
+    "terminal_preparation_and_wait_s": 150.0
+  },
+  {
+    "vehicle_id": "L011",
+    "movement": "putin_18_canarsie",
+    "intermediate_wait_s": 60.0,
+    "terminal_preparation_and_wait_s": 150.0
+  },
+  {
+    "vehicle_id": "L012",
+    "movement": "putin_19_canarsie",
+    "intermediate_wait_s": 60.0,
+    "terminal_preparation_and_wait_s": 150.0
+  },
+  {
+    "vehicle_id": "L013",
+    "movement": "putin_20_canarsie",
+    "intermediate_wait_s": 60.0,
+    "terminal_preparation_and_wait_s": 150.0
+  },
+  {
+    "vehicle_id": "L014",
+    "movement": "putin_21_canarsie",
+    "intermediate_wait_s": 60.0,
+    "terminal_preparation_and_wait_s": 149.99999976158142
+  },
+  {
+    "vehicle_id": "L015",
+    "movement": "putin_22_canarsie",
+    "intermediate_wait_s": 71.64454054832458,
+    "terminal_preparation_and_wait_s": 138.35545945167542
+  },
+  {
+    "vehicle_id": "L016",
+    "movement": "putin_3_canarsie",
+    "intermediate_wait_s": 71.64454054832458,
+    "terminal_preparation_and_wait_s": 138.35545945167542
+  },
+  {
+    "vehicle_id": "L017",
+    "movement": "putin_4_canarsie",
+    "intermediate_wait_s": 71.64454054832458,
+    "terminal_preparation_and_wait_s": 138.35545945167542
+  },
+  {
+    "vehicle_id": "L018",
+    "movement": "putin_5_canarsie",
+    "intermediate_wait_s": 131.64454054832458,
+    "terminal_preparation_and_wait_s": 120.0
+  },
+  {
+    "vehicle_id": "L019",
+    "movement": "putin_6_canarsie",
+    "intermediate_wait_s": 131.644540309906,
+    "terminal_preparation_and_wait_s": 120.0
+  },
+  {
+    "vehicle_id": "L020",
+    "movement": "putin_7_canarsie",
+    "intermediate_wait_s": 131.64454054832458,
+    "terminal_preparation_and_wait_s": 120.0
+  },
+  {
+    "vehicle_id": "L021",
+    "movement": "putin_8_canarsie",
+    "intermediate_wait_s": 131.64454054832458,
+    "terminal_preparation_and_wait_s": 120.0
+  },
+  {
+    "vehicle_id": "L016",
+    "movement": "putin_8_canarsie",
+    "intermediate_wait_s": 60.0,
+    "terminal_preparation_and_wait_s": 150.0
+  },
+  {
+    "vehicle_id": "L003",
+    "movement": "putin_5_canarsie",
+    "intermediate_wait_s": 60.0,
+    "terminal_preparation_and_wait_s": 120.0
+  },
+  {
+    "vehicle_id": "L015",
+    "movement": "putin_4_canarsie",
+    "intermediate_wait_s": 60.0,
+    "terminal_preparation_and_wait_s": 150.0
+  },
+  {
+    "vehicle_id": "L010",
+    "movement": "putin_15_canarsie",
+    "intermediate_wait_s": 71.64454054832458,
+    "terminal_preparation_and_wait_s": 138.35545945167542
+  },
+  {
+    "vehicle_id": "L020",
+    "movement": "putin_14_canarsie",
+    "intermediate_wait_s": 171.38878345489502,
+    "terminal_preparation_and_wait_s": 120.0
+  },
+  {
+    "vehicle_id": "L019",
+    "movement": "putin_13_canarsie",
+    "intermediate_wait_s": 76.12335562705994,
+    "terminal_preparation_and_wait_s": 133.87664437294006
+  },
+  {
+    "vehicle_id": "L022",
+    "movement": "putin_9_canarsie",
+    "intermediate_wait_s": 60.0,
+    "terminal_preparation_and_wait_s": 149.99999976158142
+  },
+  {
+    "vehicle_id": "L023",
+    "movement": "putin_12_canarsie",
+    "intermediate_wait_s": 60.0,
+    "terminal_preparation_and_wait_s": 150.0
+  },
+  {
+    "vehicle_id": "L020",
+    "movement": "putin_11_canarsie",
+    "intermediate_wait_s": 131.64454054832458,
+    "terminal_preparation_and_wait_s": 129.26259589195251
+  },
+  {
+    "vehicle_id": "L024",
+    "movement": "putin_17_canarsie",
+    "intermediate_wait_s": 131.64454054832458,
+    "terminal_preparation_and_wait_s": 120.0
+  },
+  {
+    "vehicle_id": "L023",
+    "movement": "putin_16_canarsie",
+    "intermediate_wait_s": 131.64454054832458,
+    "terminal_preparation_and_wait_s": 120.0
+  },
+  {
+    "vehicle_id": "L020",
+    "movement": "putin_15_canarsie",
+    "intermediate_wait_s": 60.0,
+    "terminal_preparation_and_wait_s": 120.0
+  },
+  {
+    "vehicle_id": "L014",
+    "movement": "putin_10_canarsie",
+    "intermediate_wait_s": 60.0,
+    "terminal_preparation_and_wait_s": 150.0
+  },
+  {
+    "vehicle_id": "L004",
+    "movement": "putin_13_canarsie",
+    "intermediate_wait_s": 161.64454054832458,
+    "terminal_preparation_and_wait_s": 120.0
+  },
+  {
+    "vehicle_id": "L017",
+    "movement": "putin_12_canarsie",
+    "intermediate_wait_s": 141.88274550437927,
+    "terminal_preparation_and_wait_s": 120.0
+  }
+]

@@ -1,0 +1,992 @@
+[
+  {
+    "movement": "putin_10_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794720540.0,
+    "platform_move_start_s": 1794720466.9699337,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794720321.2540257,
+    "vehicle_id": "L003"
+  },
+  {
+    "movement": "putin_11_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794721290.0,
+    "platform_move_start_s": 1794721216.9699337,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794721070.3469915,
+    "vehicle_id": "L004"
+  },
+  {
+    "movement": "putin_12_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794722490.0,
+    "platform_move_start_s": 1794722416.9699337,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794722270.3525655,
+    "vehicle_id": "L005"
+  },
+  {
+    "movement": "putin_13_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794723690.0,
+    "platform_move_start_s": 1794723616.9699337,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794723472.090113,
+    "vehicle_id": "L006"
+  },
+  {
+    "movement": "putin_13_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794726090.0,
+    "platform_move_start_s": 1794726016.9699337,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794725872.090113,
+    "vehicle_id": "L002"
+  },
+  {
+    "movement": "putin_13_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794728490.0,
+    "platform_move_start_s": 1794728416.9699337,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794728272.090113,
+    "vehicle_id": "L004"
+  },
+  {
+    "movement": "putin_13_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794730890.0,
+    "platform_move_start_s": 1794730816.9699337,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794730672.090113,
+    "vehicle_id": "L006"
+  },
+  {
+    "movement": "putin_13_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794733290.0,
+    "platform_move_start_s": 1794733216.9699337,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794733072.090113,
+    "vehicle_id": "L002"
+  },
+  {
+    "movement": "putin_13_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794735690.0,
+    "platform_move_start_s": 1794735616.9699337,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794735472.090113,
+    "vehicle_id": "L004"
+  },
+  {
+    "movement": "putin_13_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794738090.0,
+    "platform_move_start_s": 1794738016.9699337,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794737872.090113,
+    "vehicle_id": "L006"
+  },
+  {
+    "movement": "putin_13_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794740490.0,
+    "platform_move_start_s": 1794740416.9699337,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794740272.090113,
+    "vehicle_id": "L002"
+  },
+  {
+    "movement": "putin_13_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794742590.0,
+    "platform_move_start_s": 1794742516.9699337,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794742372.090113,
+    "vehicle_id": "L004"
+  },
+  {
+    "movement": "putin_14_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794744690.0000002,
+    "platform_move_start_s": 1794744616.969934,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794744475.806339,
+    "vehicle_id": "L007"
+  },
+  {
+    "movement": "putin_15_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794745890.0,
+    "platform_move_start_s": 1794745816.9699337,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794745678.379605,
+    "vehicle_id": "L008"
+  },
+  {
+    "movement": "putin_16_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794746850.0,
+    "platform_move_start_s": 1794746776.9699337,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794746639.3530025,
+    "vehicle_id": "L009"
+  },
+  {
+    "movement": "putin_17_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794747810.0,
+    "platform_move_start_s": 1794747736.9699337,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794747600.742904,
+    "vehicle_id": "L010"
+  },
+  {
+    "movement": "putin_18_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794749250.0,
+    "platform_move_start_s": 1794749176.9699337,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794749042.8328533,
+    "vehicle_id": "L011"
+  },
+  {
+    "movement": "putin_19_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794750330.0,
+    "platform_move_start_s": 1794750256.9699337,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794750126.0772252,
+    "vehicle_id": "L012"
+  },
+  {
+    "movement": "putin_20_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794751050.0,
+    "platform_move_start_s": 1794750976.9699337,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794750846.4978392,
+    "vehicle_id": "L013"
+  },
+  {
+    "movement": "putin_21_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794752490.0000002,
+    "platform_move_start_s": 1794752416.969934,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794752286.7005289,
+    "vehicle_id": "L014"
+  },
+  {
+    "movement": "putin_22_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794755310.0,
+    "platform_move_start_s": 1794755236.9699337,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794755106.5650065,
+    "vehicle_id": "L015"
+  },
+  {
+    "movement": "putin_3_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794757110.0,
+    "platform_move_start_s": 1794757036.9699337,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794756891.564939,
+    "vehicle_id": "L016"
+  },
+  {
+    "movement": "putin_4_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794758610.0,
+    "platform_move_start_s": 1794758536.9699337,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794758391.2945127,
+    "vehicle_id": "L017"
+  },
+  {
+    "movement": "putin_5_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794759349.2594142,
+    "platform_move_start_s": 1794759276.229348,
+    "platform_owners_at_stage_start": [
+      "L005"
+    ],
+    "stage_start_s": 1794759111.4083843,
+    "vehicle_id": "L018"
+  },
+  {
+    "movement": "putin_6_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794760309.2594142,
+    "platform_move_start_s": 1794760236.229348,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794760071.2615492,
+    "vehicle_id": "L019"
+  },
+  {
+    "movement": "putin_7_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794761509.2594142,
+    "platform_move_start_s": 1794761436.229348,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794761270.862014,
+    "vehicle_id": "L020"
+  },
+  {
+    "movement": "putin_8_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794762469.2594142,
+    "platform_move_start_s": 1794762396.229348,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794762230.7315896,
+    "vehicle_id": "L021"
+  },
+  {
+    "movement": "putin_13_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794802140.974593,
+    "platform_move_start_s": 1794802067.9445267,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794801923.0647058,
+    "vehicle_id": "L019"
+  },
+  {
+    "movement": "putin_16_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794802540.6922784,
+    "platform_move_start_s": 1794802467.6622121,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794802330.045281,
+    "vehicle_id": "L015"
+  },
+  {
+    "movement": "putin_14_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794802934.9243689,
+    "platform_move_start_s": 1794802861.8943026,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794802720.7307076,
+    "vehicle_id": "L012"
+  },
+  {
+    "movement": "putin_17_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794803333.252153,
+    "platform_move_start_s": 1794803260.2220867,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794803123.9950569,
+    "vehicle_id": "L013"
+  },
+  {
+    "movement": "putin_15_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794803724.9109771,
+    "platform_move_start_s": 1794803651.8809109,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794803513.2905822,
+    "vehicle_id": "L001"
+  },
+  {
+    "movement": "putin_18_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794804121.1488118,
+    "platform_move_start_s": 1794804048.1187456,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794803913.9816651,
+    "vehicle_id": "L008"
+  },
+  {
+    "movement": "putin_3_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794804519.622302,
+    "platform_move_start_s": 1794804446.5922358,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794804301.187241,
+    "vehicle_id": "L020"
+  },
+  {
+    "movement": "putin_4_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794804780.0,
+    "platform_move_start_s": 1794804706.9699337,
+    "platform_owners_at_stage_start": [
+      "L020"
+    ],
+    "stage_start_s": 1794804561.2945127,
+    "vehicle_id": "L002"
+  },
+  {
+    "movement": "putin_19_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794805612.674525,
+    "platform_move_start_s": 1794805539.6444588,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794805408.7517502,
+    "vehicle_id": "L016"
+  },
+  {
+    "movement": "putin_5_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794806220.0,
+    "platform_move_start_s": 1794806146.9699337,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794806001.4083843,
+    "vehicle_id": "L021"
+  },
+  {
+    "movement": "putin_20_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794806940.0,
+    "platform_move_start_s": 1794806866.9699337,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794806736.4978392,
+    "vehicle_id": "L009"
+  },
+  {
+    "movement": "putin_6_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794807690.0000002,
+    "platform_move_start_s": 1794807616.969934,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794807471.2615492,
+    "vehicle_id": "L014"
+  },
+  {
+    "movement": "putin_21_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794808890.0000002,
+    "platform_move_start_s": 1794808816.969934,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794808686.7005289,
+    "vehicle_id": "L003"
+  },
+  {
+    "movement": "putin_13_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794810090.0,
+    "platform_move_start_s": 1794810016.9699337,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794809872.090113,
+    "vehicle_id": "L010"
+  },
+  {
+    "movement": "putin_16_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794811319.3987477,
+    "platform_move_start_s": 1794811246.3686814,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794811108.7517502,
+    "vehicle_id": "L017"
+  },
+  {
+    "movement": "putin_14_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794812490.0000002,
+    "platform_move_start_s": 1794812416.969934,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794812275.806339,
+    "vehicle_id": "L004"
+  },
+  {
+    "movement": "putin_17_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794813690.0,
+    "platform_move_start_s": 1794813616.9699337,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794813480.742904,
+    "vehicle_id": "L005"
+  },
+  {
+    "movement": "putin_15_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794814890.0,
+    "platform_move_start_s": 1794814816.9699337,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794814678.379605,
+    "vehicle_id": "L018"
+  },
+  {
+    "movement": "putin_18_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794816090.0,
+    "platform_move_start_s": 1794816016.9699337,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794815882.8328533,
+    "vehicle_id": "L011"
+  },
+  {
+    "movement": "putin_22_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794817290.0,
+    "platform_move_start_s": 1794817216.9699337,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794817086.5650065,
+    "vehicle_id": "L006"
+  },
+  {
+    "movement": "putin_3_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794818490.0,
+    "platform_move_start_s": 1794818416.9699337,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794818271.564939,
+    "vehicle_id": "L007"
+  },
+  {
+    "movement": "putin_19_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794819690.0,
+    "platform_move_start_s": 1794819616.9699337,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794819486.0772252,
+    "vehicle_id": "L019"
+  },
+  {
+    "movement": "putin_4_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794820890.0,
+    "platform_move_start_s": 1794820816.9699337,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794820671.2945127,
+    "vehicle_id": "L015"
+  },
+  {
+    "movement": "putin_20_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794822090.0,
+    "platform_move_start_s": 1794822016.9699337,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794821886.4978392,
+    "vehicle_id": "L012"
+  },
+  {
+    "movement": "putin_5_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794823266.375522,
+    "platform_move_start_s": 1794823193.3454556,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794823047.7839062,
+    "vehicle_id": "L001"
+  },
+  {
+    "movement": "putin_6_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794823620.0000002,
+    "platform_move_start_s": 1794823546.969934,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794823401.2615492,
+    "vehicle_id": "L013"
+  },
+  {
+    "movement": "putin_21_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794824524.1029415,
+    "platform_move_start_s": 1794824451.0728753,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794824320.8034701,
+    "vehicle_id": "L020"
+  },
+  {
+    "movement": "putin_7_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794825210.0,
+    "platform_move_start_s": 1794825136.9699337,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794824990.862014,
+    "vehicle_id": "L008"
+  },
+  {
+    "movement": "putin_13_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794825930.0,
+    "platform_move_start_s": 1794825856.9699337,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794825712.090113,
+    "vehicle_id": "L002"
+  },
+  {
+    "movement": "putin_8_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794826650.0,
+    "platform_move_start_s": 1794826576.9699337,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794826430.7315896,
+    "vehicle_id": "L016"
+  },
+  {
+    "movement": "putin_16_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794827370.0,
+    "platform_move_start_s": 1794827296.9699337,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794827159.3530025,
+    "vehicle_id": "L021"
+  },
+  {
+    "movement": "putin_14_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794828810.0000002,
+    "platform_move_start_s": 1794828736.969934,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794828595.806339,
+    "vehicle_id": "L014"
+  },
+  {
+    "movement": "putin_17_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794829208.3277843,
+    "platform_move_start_s": 1794829135.297718,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794828999.0706882,
+    "vehicle_id": "L003"
+  },
+  {
+    "movement": "putin_15_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794829624.0188673,
+    "platform_move_start_s": 1794829550.988801,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794829412.3984723,
+    "vehicle_id": "L010"
+  },
+  {
+    "movement": "putin_18_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794829969.2594142,
+    "platform_move_start_s": 1794829896.229348,
+    "platform_owners_at_stage_start": [
+      "L010"
+    ],
+    "stage_start_s": 1794829682.8328533,
+    "vehicle_id": "L017"
+  },
+  {
+    "movement": "putin_22_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794830329.2594142,
+    "platform_move_start_s": 1794830256.229348,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794830048.5865815,
+    "vehicle_id": "L004"
+  },
+  {
+    "movement": "putin_3_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794830738.7651632,
+    "platform_move_start_s": 1794830665.735097,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794830520.3301022,
+    "vehicle_id": "L005"
+  },
+  {
+    "movement": "putin_19_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794831049.2594142,
+    "platform_move_start_s": 1794830976.229348,
+    "platform_owners_at_stage_start": [
+      "L005"
+    ],
+    "stage_start_s": 1794830766.0772252,
+    "vehicle_id": "L018"
+  },
+  {
+    "movement": "putin_13_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794831447.2077305,
+    "platform_move_start_s": 1794831374.1776643,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794831229.2978435,
+    "vehicle_id": "L013"
+  },
+  {
+    "movement": "putin_14_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794831769.2594142,
+    "platform_move_start_s": 1794831696.229348,
+    "platform_owners_at_stage_start": [
+      "L013"
+    ],
+    "stage_start_s": 1794831475.806339,
+    "vehicle_id": "L006"
+  },
+  {
+    "movement": "putin_15_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794832184.9504972,
+    "platform_move_start_s": 1794832111.920431,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794831973.3301022,
+    "vehicle_id": "L008"
+  },
+  {
+    "movement": "putin_16_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794832473.628854,
+    "platform_move_start_s": 1794832400.5987878,
+    "platform_owners_at_stage_start": [
+      "L008"
+    ],
+    "stage_start_s": 1794832184.9504972,
+    "vehicle_id": "L002"
+  },
+  {
+    "movement": "putin_13_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794832789.2594142,
+    "platform_move_start_s": 1794832716.229348,
+    "platform_owners_at_stage_start": [
+      "L002"
+    ],
+    "stage_start_s": 1794832492.090113,
+    "vehicle_id": "L016"
+  },
+  {
+    "movement": "putin_9_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794833449.2594142,
+    "platform_move_start_s": 1794833376.229348,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794833180.5847557,
+    "vehicle_id": "L022"
+  },
+  {
+    "movement": "putin_12_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794834319.2594142,
+    "platform_move_start_s": 1794834246.229348,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794834020.3525655,
+    "vehicle_id": "L023"
+  },
+  {
+    "movement": "putin_10_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794867529.2594142,
+    "platform_move_start_s": 1794867456.229348,
+    "platform_owners_at_stage_start": [
+      "L010"
+    ],
+    "stage_start_s": 1794867261.2540257,
+    "vehicle_id": "L020"
+  },
+  {
+    "movement": "putin_11_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794869366.6336782,
+    "platform_move_start_s": 1794869293.603612,
+    "platform_owners_at_stage_start": [
+      "L008"
+    ],
+    "stage_start_s": 1794869090.3469915,
+    "vehicle_id": "L018"
+  },
+  {
+    "movement": "putin_16_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794890043.1889071,
+    "platform_move_start_s": 1794889970.158841,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794889832.5419097,
+    "vehicle_id": "L011"
+  },
+  {
+    "movement": "putin_10_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794890441.9733107,
+    "platform_move_start_s": 1794890368.9432445,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794890223.2273364,
+    "vehicle_id": "L008"
+  },
+  {
+    "movement": "putin_17_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794890840.3010948,
+    "platform_move_start_s": 1794890767.2710285,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794890631.0439987,
+    "vehicle_id": "L007"
+  },
+  {
+    "movement": "putin_11_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794891239.9925325,
+    "platform_move_start_s": 1794891166.9624662,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794891020.339524,
+    "vehicle_id": "L018"
+  },
+  {
+    "movement": "putin_18_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794891636.2303672,
+    "platform_move_start_s": 1794891563.200301,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794891429.0632205,
+    "vehicle_id": "L019"
+  },
+  {
+    "movement": "putin_13_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794892034.1786835,
+    "platform_move_start_s": 1794891961.1486173,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794891816.2687964,
+    "vehicle_id": "L024"
+  },
+  {
+    "movement": "putin_14_canarsie",
+    "platform": [
+      "BMT-Q-2::part0",
+      16399.269695560935
+    ],
+    "platform_arrival_s": 1794892645.1565154,
+    "platform_move_start_s": 1794892572.126449,
+    "platform_owners_at_stage_start": [],
+    "stage_start_s": 1794892430.9628541,
+    "vehicle_id": "L005"
+  }
+]

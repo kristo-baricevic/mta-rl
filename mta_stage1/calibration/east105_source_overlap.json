@@ -1,0 +1,20 @@
+{
+  "source": "/Users/kristo/Repos/MTA_RL/research_evidence/regular_gtfs.zip",
+  "rows": [
+    {
+      "trip_id": "BFA26GEN-L054-Weekday-00_057450_L..S21R",
+      "stop_id": "L28S",
+      "arrival_time": "10:09:30",
+      "departure_time": "10:13:00",
+      "stop_sequence": "23"
+    },
+    {
+      "trip_id": "BFA26GEN-L054-Weekday-00_057700_L..S21R",
+      "stop_id": "L28S",
+      "arrival_time": "10:12:00",
+      "departure_time": "10:15:00",
+      "stop_sequence": "23"
+    }
+  ],
+  "note": "Unmodified source GTFS: the first trip departs East 105 St at 10:13 while the following trip is scheduled to arrive at 10:12. The simulator keeps both requested times and train separation; the later arrival may be late."
+}

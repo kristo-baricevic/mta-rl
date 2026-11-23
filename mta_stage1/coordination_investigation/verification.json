@@ -1,0 +1,13 @@
+{
+  "tests_passed": 101,
+  "repeated_three_run_summaries_identical": true,
+  "current_run_inputs_and_runtime_hashes_match": true,
+  "disabled_coordination_reproduces_previous_base_metrics_and_trip_table": true,
+  "half_second_comparison": {
+    "trips": 554,
+    "mean_absolute_arrival_difference_s": 0.002651296367714121,
+    "max_absolute_arrival_difference_s": 0.5,
+    "all_trips_completed": true
+  },
+  "scope": "Two 24-hour speed profiles plus half-second base; not seven-day, 28-day, disruption or actual NYCT validation."
+}

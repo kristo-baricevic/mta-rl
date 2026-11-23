@@ -1,0 +1,4 @@
+location,peak_same_station_layovers,declared_platform_plus_storage_capacity,peak_within_aggregate_capacity,individual_movement_schedule_verified,coverage
+L01,2,2,True,False,"Same-station paired layovers only; excludes initial/final parking, positioning and shunt timing. Not a complete storage feasibility test."
+L29,21,22,True,False,"Same-station paired layovers only; excludes initial/final parking, positioning and shunt timing. Not a complete storage feasibility test."
+L17,2,2,True,False,"Same-station paired layovers only; excludes initial/final parking, positioning and shunt timing. Not a complete storage feasibility test."

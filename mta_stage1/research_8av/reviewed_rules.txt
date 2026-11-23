@@ -1,0 +1,220 @@
+PDF page 54
+Rules & Regulations 2016
+39
+OVERRUNNING OR STOPPING SHORT OF PLATFORM
+2.39(d) If a train is stopped with the front or rear part of the train outside the station platform, the Train
+Operator must signal the Conductor with the proper buzzer signal (one long_________ ) NOT to open
+the doors and communicate to the Conductor the reason for the buzzer.  If the train is stopped with
+one or more doors past the station platform, the Train Crew must notify the Rail Control Center.  The
+Train Operator must assist the Conductor in order to permit customers to exit the train safely, and
+wait for the proper signal before moving.  If the Train Operator stops the train with the rear part of the
+train outside the station platform, he/she may pull up for a normal stop after receiving the proper
+signal from the Conductor.
+A TRAIN OPERATOR MUST NEVER BACK UP A TRAIN THAT OVERRUNS A STATION PLATFORM
+NOTE: One long buzzer signal from the Train Operator to the Conductor means DO NOT OPEN THE DOORS if they
+are closed or DO NOT CLOSE THE DOORS if they are open.
+EXPRESS TRAINS ON LOCAL TRACK
+2.39(e) Express trains running on local tracks will make only express stops unless crews are told otherwise.
+However, when it is necessary to re-route express trains to local tracks due to Winter Operations
+Plans, express trains will make all local stops.
+KNOWLEDGE OF RUNNING TIME AND SCHEDULE
+2.39(f) Employees whose duties are affected in any way by the Timetable/Schedule must know the running
+time and schedule of their run.  In addition, when issued, Train Operators and Conductors must have
+a preprinted schedule card in their possession at all times.
+OBEY TIMETABLE
+2.39(g) Train Crews are responsible for operating their trains according to the timetable, except where
+conditions on the track interfere, or unless otherwise ordered by printed instructions or by a supervisor.
+SPEED OVER SWITCHES
+2.39(h) A train must not go faster than ten (10) miles per hour when moving to the left or right over a switch
+unless a “Diverging Route” Sign shows some other speed.  This speed limitation is in effect even if the
+home signal indicates a normal route when in fact the train is physically diverging from a straight line.
+SPEED ENTERING TERMINALS
+2.39(i) A train must not go faster than ten (10) miles per hour entering a terminal track ending in a bumping
+block unless otherwise indicated by grade time and/or station time signals governing the allowable
+speed into the track.
+R&R Chap 2 Redux_RulesBook TextTest Chap1  4/4/16  12:16 PM  Page 39
+
+PDF page 191
+Chapter 6 Rules & Regulations 2016
+COMMUNICATIONS BASED TRAIN CONTROL (CBTC) RULES
+COMMUNICATIONS BASED TRAIN CONTROL (CBTC) RULES
+KNOWLEDGE OF AND COMPLIANCE WITH THE RULES
+Rule 6.01 
+6.01(a) These rules and regulations govern all employees on, or working with, CBTC-equipped
+trains and all employees in CBTC Territory. 
+6.01(b) Should there be any discrepancy and/or conflict, while in CBTC Territory, between the
+rules and regulations contained herein and other rules and regulations contained in other
+chapters of this document, the rules contained in this chapter shall take precedence. 
+CBTC QUALIFICATION REQUIRED TO MOVE CARS
+Rule 6.02 
+6.02(a) Only CBTC-qualified Train Service Supervisors and Train Operators may operate
+CBTC-equipped trains in CBTC Territory. Train Dispatchers and Assistant Train
+Dispatchers are to ensure that reporting Train Operators are CBTC-qualified.
+6.02(b) A student Train Operator being qualified for CBTC may operate a train only under the
+supervision of a CBTC-qualified Train Service Supervisor or authorized CBTC-qualified
+Train Operator.
+CBTC OPERATING MODES
+Rule 6.03 
+6.03(a) Unless otherwise authorized by the Rail Control Center, CBTC-equipped trains are to
+operate with the CBTC Mode Switch in the “NORMAL” position.
+6.03(b) Unless otherwise authorized by the Rail Control Center, CBTC-equipped trains are to
+operate with the CBTC Bypass Switch in its sealed “CBTC” position. The seal must be
+checked in the operating cab before each trip; if the seal is discovered broken, it must be
+reported immediately to the Rail Control Center.
+6.03(c) Unless otherwise authorized by the Rail Control Center, CBTC-equipped trains are to
+operate with the RM Release Switch in its sealed “NORMAL” position. The seal must be
+checked in the operating cab before each trip; if the seal is discovered broken, it must be
+reported immediately to the Rail Control Center.
+176
+R&R Chap 6 Redux_RulesBook TextTest Chap1  3/14/16  10:01 AM  Page 176
+
+PDF page 192
+Rules & Regulations 2016
+177
+AUTOMATIC TRAIN OPERATION MODE
+6.03(d) Automatic Train Operation is the normal operating mode for CBTC-equipped trains in CBTC
+Mainline Territory.
+6.03(e) While in Automatic Train Operation mode, the Train Operator must always be prepared to select
+Automatic Train Protection Manual mode whenever necessary.
+6.03(f) A train with a malfunctioning Alerter is prohibited from being operated in Automatic Train Operation
+mode.
+AUTOMATIC TRAIN PROTECTION MANUAL MODE
+6.03(g) Automatic Train Protection Manual is the normal operating mode used when manual train operation
+is required in CBTC Mainline Territory.
+YARD MODE
+6.03(h) While in CBTC-controlled yards, CBTC-equipped trains must be operated in CBTC Yard mode. Train
+Operators must observe CBTC indications on the Train Operator Display, and move the train WITH
+RESTRICTED SPEED AND EXTREME CAUTION AND EXPECT TO FIND TRACK OCCUPIED.
+WAYSIDE SIGNAL PROTECTION MODE
+6.03(i) Unless otherwise authorized by the Rail Control Center, CBTC-equipped trains operating in non-
+CBTC territory will operate in Wayside Signal Protection mode.
+AUXILIARY WAYSIDE PROTECTION MODE
+6.03(j) Before selecting Auxiliary Wayside Protection mode, a Train Operator must obtain authorization from
+the Rail Control Center.  
+6.03(k) When taking over a train that has been operating in Auxiliary Wayside Protection mode, the Train
+Operator must obtain authorization from the Rail Control Center to continue in Auxiliary Wayside
+Protection mode before moving the train.
+6.03(l) When leaving a train that has been operating in Auxiliary Wayside Protection mode, or when
+changing ends of a train that has been operating in Auxiliary Wayside Protection mode, the Train
+Operator must place the CBTC Mode Switch back to the NORMAL position.
+RESTRICTED MANUAL MODE
+6.03(m) Before selecting Restricted Manual mode, a Train Operator must obtain authorization from the Rail
+Control Center. 
+6.03(n) While in Restricted Manual Mode, the Train Operator must proceed WITH RESTRICTED SPEED
+AND EXTREME CAUTION. 
+R&R Chap 6 Redux_RulesBook TextTest Chap1  3/14/16  10:01 AM  Page 177
+
+PDF page 193
+6.03(o) When taking over a train that has been operating in Restricted Manual mode, the Train
+Operator must obtain authorization from the Rail Control Center to continue in Restricted
+Manual mode before moving the train.
+6.03(p) When vacating an operating cab that has been operating in Restricted Manual mode, the
+Train Operator must place the CBTC Mode Switch back to the NORMAL position.
+CBTC BYPASS MODE
+6.03(q) Before breaking the CBTC Bypass seal and selecting the CBTC Bypass mode, a Train
+Operator must obtain authorization from the Rail Control Center. 
+6.03(r) Unless otherwise authorized by the Rail Control Center, a CBTC-qualified RTO
+Supervisor must be on board the train before moving and during operation in CBTC
+Bypass.  The Train Operator must proceed WITH RESTRICTED SPEED AND EXTREME
+CAUTION to the next wayside signal.  
+6.03(s) When taking over a train that has been operating in CBTC Bypass mode, the Train
+Operator must obtain authorization from the Rail Control Center to continue operation in
+CBTC Bypass mode.
+6.03(t) Before vacating the operating cab of a train that has been operating in CBTC Bypass
+mode, the Train Operator must place the CBTC Bypass Switch back to the CBTC
+position.
+TRAIN BRAKES
+Rule 6.04 
+BRAKE TEST
+6.04(a) A train must not be operated in Automatic Train Operation mode immediately after it has
+been stopped due to an application of the train’s emergency brake system, or when
+assuming operation of a train on a storage or relay track, or at a terminal. The Train
+Operator must make all the required brake tests. At the next station stop, select
+Automatic Train Operation mode if conditions allow.
+SNOW BRAKES
+6.04(b) A train must not be operated in Automatic Train Operation mode whenever snow brakes
+are applied.
+BRAKES CUTOUT
+6.04(c) A train with brakes cutout on one or more trucks must not be operated in Automatic Train
+Operation mode and must be removed from service at the next station.
+Chapter 6 Rules & Regulations 2016
+COMMUNICATIONS BASED TRAIN CONTROL (CBTC) RULES
+178
+R&R Chap 6 Redux_RulesBook TextTest Chap1  3/14/16  10:01 AM  Page 178
+
+PDF page 194
+179
+Rules & Regulations 2016
+TIMETABLE
+Rule 6.05
+When a conflict exists between the CBTC Train Operator Display and Schedule Card, the Train Operator
+must operate in accordance with the CBTC Train Operator Display.
+Rule 6.06 NOT USED
+ENTERING CBTC MAINLINE TERRITORY
+Rule 6.07 
+At each entry point to CBTC Mainline Territory, an
+“ENTERING CBTC AREA” sign is displayed.  On
+approach to the entry point, CBTC-equipped trains
+will receive a Movement Authority Limit, and the
+train’s mode changes to Automatic Train Protection
+Manual.  When the CBTC Aspect is displayed on the
+entry Home Signal, the train may proceed into CBTC
+Territory in accordance with the Movement Authority
+Limit indicated on the CBTC Train Operator Display.
+If the CBTC Aspect is not displayed, the Train
+operator is to stop the train at the Home Signal and
+report the condition immediately to the
+Rail Control Center. 
+LEAVING CBTC TERRITORY
+Rule 6.08
+At each exit point from CBTC Territory, a “LEAVING
+CBTC AREA” sign is displayed.  The leaving Home
+Signal will display non-CBTC aspects. After passing
+the leaving Home Signal, the train’s mode will change
+to Wayside Signal Protection and the Movement
+Authority Limit indication is removed from the CBTC
+Train Operator Display. All trains are to proceed
+according to the rules governing operation by
+wayside signals.
+ENTERING
+CBTC AREA
+LEAVING
+CBTC AREA
+Illustration 6.07
+Illustration 6.08
+R&R Chap 6 Redux_RulesBook TextTest Chap1  3/14/16  10:01 AM  Page 179
+
+PDF page 196
+Rules & Regulations 2016
+181
+RESTRICTED AUTHORITY
+Rule 6.13 
+Whenever a Restricted Authority is in progress, the train must proceed in Automatic Train Protection Manual
+mode WITH RESTRICTED SPEED AND EXTREME CAUTION until the CBTC Train Operator Display no
+longer indicates a Restricted Authority.
+PUSHING A TRAIN THAT CANNOT MOVE UNDER ITS OWN POWER
+Rule 6.14
+A Train Service Supervisor, RTO Superintendent or other qualified supervisor must be on the train
+whenever possible. The employee supervising the move must not permit the train to move until the Train
+Operator, and Road Car Inspector, if any, have made sure BY TEST that there is enough braking power.
+Whenever two CBTC-equipped consists are mechanically coupled together, Restricted Manual mode
+must be selected in any active cab.  When a CBTC-equi pped unit is coupled to an unequipped unit, the
+CBTC-equipped unit must be operated in Restricted Manual mode.
+COUPLING AND UNCOUPLING OF CBTC-EQUIPPED TRAINS
+Rule 6.15
+6.15(a) CBTC-equipped trains that are operated in Automatic Train Operation or Automatic Train Protection
+Manual mode must not be coupled in consists greater than two units.  CBTC-equipped trains must
+normally be coupled and uncoupled in the CBTC locations designated for coupling and uncoupling.
+Train Operators must contact the Rail Control Center for permission to couple or uncouple at any
+other location.
+6.15(b) On the Canarsie Line: The designated coupling and uncoupling locations are:
+• Platform Pocket tracks at 8th Avenue. 
+• Relay track at 8th Avenue.
+• Relay track at Myrtle Avenue. 
+• Platform Pocket tracks at Rockaway Parkway. 
+• Canarsie Yard.
+SPEED ENTERING TERMINALS ENDING IN A BUMPER BLOCK
+Rule 6.16
+When entering a terminal ending in a bumper block, Train Operators must not exceed the recommended
+speed on the CBTC Train Operator Display.
+R&R Chap 6 Redux_RulesBook TextTest Chap1  3/14/16  10:01 AM  Page 181

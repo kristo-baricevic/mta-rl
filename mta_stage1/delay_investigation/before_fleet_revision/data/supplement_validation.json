@@ -1,0 +1,387 @@
+{
+  "duplicate_stop_orders": 0,
+  "entry_coverage": [
+    {
+      "hours_present": 677,
+      "missing_hours": 67,
+      "station_complex_id": 118
+    },
+    {
+      "hours_present": 729,
+      "missing_hours": 15,
+      "station_complex_id": 119
+    },
+    {
+      "hours_present": 723,
+      "missing_hours": 21,
+      "station_complex_id": 120
+    },
+    {
+      "hours_present": 744,
+      "missing_hours": 0,
+      "station_complex_id": 122
+    },
+    {
+      "hours_present": 744,
+      "missing_hours": 0,
+      "station_complex_id": 123
+    },
+    {
+      "hours_present": 744,
+      "missing_hours": 0,
+      "station_complex_id": 124
+    },
+    {
+      "hours_present": 744,
+      "missing_hours": 0,
+      "station_complex_id": 125
+    },
+    {
+      "hours_present": 744,
+      "missing_hours": 0,
+      "station_complex_id": 126
+    },
+    {
+      "hours_present": 744,
+      "missing_hours": 0,
+      "station_complex_id": 127
+    },
+    {
+      "hours_present": 744,
+      "missing_hours": 0,
+      "station_complex_id": 129
+    },
+    {
+      "hours_present": 742,
+      "missing_hours": 2,
+      "station_complex_id": 130
+    },
+    {
+      "hours_present": 742,
+      "missing_hours": 2,
+      "station_complex_id": 131
+    },
+    {
+      "hours_present": 724,
+      "missing_hours": 20,
+      "station_complex_id": 133
+    },
+    {
+      "hours_present": 727,
+      "missing_hours": 17,
+      "station_complex_id": 134
+    },
+    {
+      "hours_present": 734,
+      "missing_hours": 10,
+      "station_complex_id": 135
+    },
+    {
+      "hours_present": 724,
+      "missing_hours": 20,
+      "station_complex_id": 136
+    },
+    {
+      "hours_present": 726,
+      "missing_hours": 18,
+      "station_complex_id": 137
+    },
+    {
+      "hours_present": 744,
+      "missing_hours": 0,
+      "station_complex_id": 138
+    },
+    {
+      "hours_present": 744,
+      "missing_hours": 0,
+      "station_complex_id": 601
+    },
+    {
+      "hours_present": 744,
+      "missing_hours": 0,
+      "station_complex_id": 602
+    },
+    {
+      "hours_present": 744,
+      "missing_hours": 0,
+      "station_complex_id": 618
+    },
+    {
+      "hours_present": 744,
+      "missing_hours": 0,
+      "station_complex_id": 621
+    },
+    {
+      "hours_present": 744,
+      "missing_hours": 0,
+      "station_complex_id": 629
+    },
+    {
+      "hours_present": 744,
+      "missing_hours": 0,
+      "station_complex_id": 630
+    }
+  ],
+  "historical_platform_records": 40,
+  "hourly_entry_rows": 17664,
+  "l_envelope_candidates": 26,
+  "latest_operating_service_date": "2026-08-22T00:00:00.000",
+  "limitations": [
+    "October demand estimates are monthly averages, not individual observed journeys.",
+    "L-complex-related demand does not cover all demand on the 18 connecting services.",
+    "An L-complex origin or destination does not imply that the rider uses L.",
+    "Route choice and platform walking times remain unmeasured in this package.",
+    "Operating schedules are August evidence; do not attach their track/next-trip fields to November GTFS trips.",
+    "Next-trip times are published planned links, not vehicle serial numbers or a validated finite fleet.",
+    "Historical platform lengths and secondary conflicts do not establish current platform endpoints."
+  ],
+  "next_trip_link_statuses": {
+    "missing_next_time": 291,
+    "missing_trip_end_time": 48,
+    "negative_time_gap": 107,
+    "unique_candidate": 3757,
+    "unmatched": 115
+  },
+  "od_partitions": [
+    {
+      "file": "od_oct2026_origin_118.json",
+      "rows": 24280
+    },
+    {
+      "file": "od_oct2026_destination_118.json",
+      "rows": 22563
+    },
+    {
+      "file": "od_oct2026_origin_119.json",
+      "rows": 44415
+    },
+    {
+      "file": "od_oct2026_destination_119.json",
+      "rows": 39280
+    },
+    {
+      "file": "od_oct2026_origin_120.json",
+      "rows": 44806
+    },
+    {
+      "file": "od_oct2026_destination_120.json",
+      "rows": 39447
+    },
+    {
+      "file": "od_oct2026_origin_122.json",
+      "rows": 28904
+    },
+    {
+      "file": "od_oct2026_destination_122.json",
+      "rows": 24638
+    },
+    {
+      "file": "od_oct2026_origin_123.json",
+      "rows": 29058
+    },
+    {
+      "file": "od_oct2026_destination_123.json",
+      "rows": 24200
+    },
+    {
+      "file": "od_oct2026_origin_124.json",
+      "rows": 26909
+    },
+    {
+      "file": "od_oct2026_destination_124.json",
+      "rows": 22817
+    },
+    {
+      "file": "od_oct2026_origin_125.json",
+      "rows": 30165
+    },
+    {
+      "file": "od_oct2026_destination_125.json",
+      "rows": 25313
+    },
+    {
+      "file": "od_oct2026_origin_126.json",
+      "rows": 35401
+    },
+    {
+      "file": "od_oct2026_destination_126.json",
+      "rows": 27897
+    },
+    {
+      "file": "od_oct2026_origin_127.json",
+      "rows": 33099
+    },
+    {
+      "file": "od_oct2026_destination_127.json",
+      "rows": 27932
+    },
+    {
+      "file": "od_oct2026_origin_129.json",
+      "rows": 29458
+    },
+    {
+      "file": "od_oct2026_destination_129.json",
+      "rows": 23811
+    },
+    {
+      "file": "od_oct2026_origin_130.json",
+      "rows": 21071
+    },
+    {
+      "file": "od_oct2026_destination_130.json",
+      "rows": 17134
+    },
+    {
+      "file": "od_oct2026_origin_131.json",
+      "rows": 13609
+    },
+    {
+      "file": "od_oct2026_destination_131.json",
+      "rows": 11683
+    },
+    {
+      "file": "od_oct2026_origin_133.json",
+      "rows": 12969
+    },
+    {
+      "file": "od_oct2026_destination_133.json",
+      "rows": 11343
+    },
+    {
+      "file": "od_oct2026_origin_134.json",
+      "rows": 15532
+    },
+    {
+      "file": "od_oct2026_destination_134.json",
+      "rows": 13371
+    },
+    {
+      "file": "od_oct2026_origin_135.json",
+      "rows": 15811
+    },
+    {
+      "file": "od_oct2026_destination_135.json",
+      "rows": 13229
+    },
+    {
+      "file": "od_oct2026_origin_136.json",
+      "rows": 17223
+    },
+    {
+      "file": "od_oct2026_destination_136.json",
+      "rows": 15244
+    },
+    {
+      "file": "od_oct2026_origin_137.json",
+      "rows": 15183
+    },
+    {
+      "file": "od_oct2026_destination_137.json",
+      "rows": 13060
+    },
+    {
+      "file": "od_oct2026_origin_138.json",
+      "rows": 31102
+    },
+    {
+      "file": "od_oct2026_destination_138.json",
+      "rows": 28368
+    },
+    {
+      "file": "od_oct2026_origin_601.json",
+      "rows": 52523
+    },
+    {
+      "file": "od_oct2026_destination_601.json",
+      "rows": 47318
+    },
+    {
+      "file": "od_oct2026_origin_602.json",
+      "rows": 59374
+    },
+    {
+      "file": "od_oct2026_destination_602.json",
+      "rows": 53353
+    },
+    {
+      "file": "od_oct2026_origin_618.json",
+      "rows": 51035
+    },
+    {
+      "file": "od_oct2026_destination_618.json",
+      "rows": 46060
+    },
+    {
+      "file": "od_oct2026_origin_621.json",
+      "rows": 31931
+    },
+    {
+      "file": "od_oct2026_destination_621.json",
+      "rows": 28043
+    },
+    {
+      "file": "od_oct2026_origin_629.json",
+      "rows": 40633
+    },
+    {
+      "file": "od_oct2026_destination_629.json",
+      "rows": 33542
+    },
+    {
+      "file": "od_oct2026_origin_630.json",
+      "rows": 40987
+    },
+    {
+      "file": "od_oct2026_destination_630.json",
+      "rows": 35133
+    }
+  ],
+  "od_rows": 1390257,
+  "operating_schedule_partitions": [
+    {
+      "file": "l_operating_2026-08-15.json",
+      "rows": 12507
+    },
+    {
+      "file": "l_operating_2026-08-16.json",
+      "rows": 11207
+    },
+    {
+      "file": "l_operating_2026-08-17.json",
+      "rows": 13726
+    },
+    {
+      "file": "l_operating_2026-08-18.json",
+      "rows": 12035
+    },
+    {
+      "file": "l_operating_2026-08-19.json",
+      "rows": 12035
+    },
+    {
+      "file": "l_operating_2026-08-20.json",
+      "rows": 12035
+    },
+    {
+      "file": "l_operating_2026-08-21.json",
+      "rows": 11904
+    },
+    {
+      "file": "l_operating_2026-08-22.json",
+      "rows": 6440
+    }
+  ],
+  "operating_schedule_rows": 91889,
+  "operating_trip_candidates": 4318,
+  "operating_trip_types": {
+    "0": 3930,
+    "L": 183,
+    "P": 160,
+    "R": 45
+  },
+  "platform_stations": 24,
+  "secondary_length_disagreements": 14,
+  "simulation_ready": false,
+  "station_envelopes_downloaded": 520,
+  "trips_with_next_trip_time": 4027
+}

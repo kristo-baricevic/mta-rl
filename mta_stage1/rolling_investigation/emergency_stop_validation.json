@@ -1,0 +1,266 @@
+[
+  {
+    "step_s": 1,
+    "stop_time_s": 35.3,
+    "instant": false,
+    "minimum_centre_spacing_m": 175.31819181818173,
+    "minimum_body_gap_m": 25.31819181818173,
+    "follower_stopped": true,
+    "minimum_follower_acceleration": -1.1,
+    "envelope": {
+      "stopping_envelope_checks": 362,
+      "minimum_stopping_slack_m": -1.1368683772161603e-13,
+      "rolling_stopped_seconds": 240.39999999999998,
+      "emergency_events": [
+        {
+          "vehicle": "A",
+          "time": 35.3,
+          "instant": false,
+          "speed_before": 20.0
+        }
+      ]
+    }
+  },
+  {
+    "step_s": 1,
+    "stop_time_s": 35.3,
+    "instant": true,
+    "minimum_centre_spacing_m": 193.50000999999997,
+    "minimum_body_gap_m": 43.500009999999975,
+    "follower_stopped": true,
+    "minimum_follower_acceleration": -1.1,
+    "envelope": {
+      "stopping_envelope_checks": 362,
+      "minimum_stopping_slack_m": -9.237055564881302e-14,
+      "rolling_stopped_seconds": 272.4,
+      "emergency_events": [
+        {
+          "vehicle": "A",
+          "time": 35.3,
+          "instant": true,
+          "speed_before": 20.0
+        }
+      ]
+    }
+  },
+  {
+    "step_s": 1,
+    "stop_time_s": 130.3,
+    "instant": false,
+    "minimum_centre_spacing_m": 187.50000999999975,
+    "minimum_body_gap_m": 37.50000999999975,
+    "follower_stopped": true,
+    "minimum_follower_acceleration": -1.1,
+    "envelope": {
+      "stopping_envelope_checks": 362,
+      "minimum_stopping_slack_m": -1.9895196601282805e-13,
+      "rolling_stopped_seconds": 60.39999999999998,
+      "emergency_events": [
+        {
+          "vehicle": "A",
+          "time": 130.3,
+          "instant": false,
+          "speed_before": 15.170000000000003
+        }
+      ]
+    }
+  },
+  {
+    "step_s": 1,
+    "stop_time_s": 130.3,
+    "instant": true,
+    "minimum_centre_spacing_m": 182.89596454545472,
+    "minimum_body_gap_m": 32.89596454545472,
+    "follower_stopped": true,
+    "minimum_follower_acceleration": -1.1,
+    "envelope": {
+      "stopping_envelope_checks": 362,
+      "minimum_stopping_slack_m": -3.0375701953744283e-13,
+      "rolling_stopped_seconds": 80.39999999999998,
+      "emergency_events": [
+        {
+          "vehicle": "A",
+          "time": 130.3,
+          "instant": true,
+          "speed_before": 15.170000000000003
+        }
+      ]
+    }
+  },
+  {
+    "step_s": 0.5,
+    "stop_time_s": 35.3,
+    "instant": false,
+    "minimum_centre_spacing_m": 175.3181918181815,
+    "minimum_body_gap_m": 25.318191818181504,
+    "follower_stopped": true,
+    "minimum_follower_acceleration": -1.1,
+    "envelope": {
+      "stopping_envelope_checks": 722,
+      "minimum_stopping_slack_m": -1.1368683772161603e-13,
+      "rolling_stopped_seconds": 241.39999999999998,
+      "emergency_events": [
+        {
+          "vehicle": "A",
+          "time": 35.3,
+          "instant": false,
+          "speed_before": 20.0
+        }
+      ]
+    }
+  },
+  {
+    "step_s": 0.5,
+    "stop_time_s": 35.3,
+    "instant": true,
+    "minimum_centre_spacing_m": 193.50000999999975,
+    "minimum_body_gap_m": 43.50000999999975,
+    "follower_stopped": true,
+    "minimum_follower_acceleration": -1.1,
+    "envelope": {
+      "stopping_envelope_checks": 722,
+      "minimum_stopping_slack_m": -1.156852391659413e-13,
+      "rolling_stopped_seconds": 272.4,
+      "emergency_events": [
+        {
+          "vehicle": "A",
+          "time": 35.3,
+          "instant": true,
+          "speed_before": 20.0
+        }
+      ]
+    }
+  },
+  {
+    "step_s": 0.5,
+    "stop_time_s": 130.3,
+    "instant": false,
+    "minimum_centre_spacing_m": 187.5000099999993,
+    "minimum_body_gap_m": 37.50000999999929,
+    "follower_stopped": true,
+    "minimum_follower_acceleration": -1.1,
+    "envelope": {
+      "stopping_envelope_checks": 722,
+      "minimum_stopping_slack_m": -1.0434847430573768e-12,
+      "rolling_stopped_seconds": 60.89999999999998,
+      "emergency_events": [
+        {
+          "vehicle": "A",
+          "time": 130.3,
+          "instant": false,
+          "speed_before": 15.170000000000014
+        }
+      ]
+    }
+  },
+  {
+    "step_s": 0.5,
+    "stop_time_s": 130.3,
+    "instant": true,
+    "minimum_centre_spacing_m": 182.89596454545335,
+    "minimum_body_gap_m": 32.89596454545335,
+    "follower_stopped": true,
+    "minimum_follower_acceleration": -1.1,
+    "envelope": {
+      "stopping_envelope_checks": 722,
+      "minimum_stopping_slack_m": -9.094947017729282e-13,
+      "rolling_stopped_seconds": 80.39999999999998,
+      "emergency_events": [
+        {
+          "vehicle": "A",
+          "time": 130.3,
+          "instant": true,
+          "speed_before": 15.170000000000014
+        }
+      ]
+    }
+  },
+  {
+    "step_s": 0.25,
+    "stop_time_s": 35.3,
+    "instant": false,
+    "minimum_centre_spacing_m": 175.31819181818173,
+    "minimum_body_gap_m": 25.31819181818173,
+    "follower_stopped": true,
+    "minimum_follower_acceleration": -1.1,
+    "envelope": {
+      "stopping_envelope_checks": 1442,
+      "minimum_stopping_slack_m": -8.526512829121202e-14,
+      "rolling_stopped_seconds": 242.14999999999998,
+      "emergency_events": [
+        {
+          "vehicle": "A",
+          "time": 35.3,
+          "instant": false,
+          "speed_before": 20.0
+        }
+      ]
+    }
+  },
+  {
+    "step_s": 0.25,
+    "stop_time_s": 35.3,
+    "instant": true,
+    "minimum_centre_spacing_m": 193.50000999999952,
+    "minimum_body_gap_m": 43.50000999999952,
+    "follower_stopped": true,
+    "minimum_follower_acceleration": -1.1,
+    "envelope": {
+      "stopping_envelope_checks": 1442,
+      "minimum_stopping_slack_m": -4.746758541784857e-13,
+      "rolling_stopped_seconds": 272.9,
+      "emergency_events": [
+        {
+          "vehicle": "A",
+          "time": 35.3,
+          "instant": true,
+          "speed_before": 20.0
+        }
+      ]
+    }
+  },
+  {
+    "step_s": 0.25,
+    "stop_time_s": 130.3,
+    "instant": false,
+    "minimum_centre_spacing_m": 187.50000999999975,
+    "minimum_body_gap_m": 37.50000999999975,
+    "follower_stopped": true,
+    "minimum_follower_acceleration": -1.1,
+    "envelope": {
+      "stopping_envelope_checks": 1442,
+      "minimum_stopping_slack_m": -9.70486820246752e-13,
+      "rolling_stopped_seconds": 61.14999999999998,
+      "emergency_events": [
+        {
+          "vehicle": "A",
+          "time": 130.3,
+          "instant": false,
+          "speed_before": 15.170000000000025
+        }
+      ]
+    }
+  },
+  {
+    "step_s": 0.25,
+    "stop_time_s": 130.3,
+    "instant": true,
+    "minimum_centre_spacing_m": 182.8959645454538,
+    "minimum_body_gap_m": 32.89596454545381,
+    "follower_stopped": true,
+    "minimum_follower_acceleration": -1.1,
+    "envelope": {
+      "stopping_envelope_checks": 1442,
+      "minimum_stopping_slack_m": -9.094947017729282e-13,
+      "rolling_stopped_seconds": 80.89999999999998,
+      "emergency_events": [
+        {
+          "vehicle": "A",
+          "time": 130.3,
+          "instant": true,
+          "speed_before": 15.170000000000025
+        }
+      ]
+    }
+  }
+]

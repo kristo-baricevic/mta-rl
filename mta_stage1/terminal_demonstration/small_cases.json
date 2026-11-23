@@ -1,0 +1,609 @@
+[
+  {
+    "case": "single_platform_1",
+    "platform": 1,
+    "scheduled_arrival_s": 60,
+    "scheduled_departure_s": 180,
+    "scheduled_outgoing_arrival_s": 270,
+    "minimum_incoming_motion_s": 88.53025015366468,
+    "minimum_outgoing_motion_s": 46.97448357829942,
+    "arrival_s": 88.53025015366468,
+    "arrival_late_s": 28.53025015366468,
+    "preparation_complete_s": 208.53025015366467,
+    "departure_s": 208.53025015366467,
+    "departure_late_s": 28.530250153664667,
+    "outgoing_arrival_s": 260.0265312883669,
+    "outgoing_late_s": 0,
+    "arrival_blocked_s": 0.0,
+    "departure_blocked_s": 0.0,
+    "moves": [
+      {
+        "vehicle_id": "A",
+        "label": "A:arrive",
+        "start_s": 0.0,
+        "motion_start_s": 0.0,
+        "end_s": 88.53025015366468,
+        "choice": 0
+      },
+      {
+        "vehicle_id": "A",
+        "label": "A:depart",
+        "start_s": 208.53025015366467,
+        "motion_start_s": 208.53025015366467,
+        "end_s": 260.0265312883669,
+        "choice": 0
+      }
+    ],
+    "blocked_states": [],
+    "audit": {
+      "occupancy_errors": [],
+      "reservation_intervals": 58,
+      "vehicles": 1,
+      "finished_programs": 1,
+      "sample_step_s": 0.5,
+      "body_samples": 290,
+      "unprotected_body_samples": [],
+      "motion_bounds_errors": []
+    }
+  },
+  {
+    "case": "single_platform_2",
+    "platform": 2,
+    "scheduled_arrival_s": 60,
+    "scheduled_departure_s": 180,
+    "scheduled_outgoing_arrival_s": 270,
+    "minimum_incoming_motion_s": 46.97502917096688,
+    "minimum_outgoing_motion_s": 88.41247700615202,
+    "arrival_s": 51.4970085915922,
+    "arrival_late_s": 0,
+    "preparation_complete_s": 171.4970085915922,
+    "departure_s": 180,
+    "departure_late_s": 0,
+    "outgoing_arrival_s": 268.412477006152,
+    "outgoing_late_s": 0,
+    "arrival_blocked_s": 0.0,
+    "departure_blocked_s": 0,
+    "moves": [
+      {
+        "vehicle_id": "A",
+        "label": "A:arrive",
+        "start_s": 0.0,
+        "motion_start_s": 0.0,
+        "end_s": 51.4970085915922,
+        "choice": 0
+      },
+      {
+        "vehicle_id": "A",
+        "label": "A:depart",
+        "start_s": 180,
+        "motion_start_s": 180,
+        "end_s": 268.412477006152,
+        "choice": 0
+      }
+    ],
+    "blocked_states": [],
+    "audit": {
+      "occupancy_errors": [],
+      "reservation_intervals": 58,
+      "vehicles": 1,
+      "finished_programs": 1,
+      "sample_step_s": 0.5,
+      "body_samples": 289,
+      "unprotected_body_samples": [],
+      "motion_bounds_errors": []
+    }
+  },
+  {
+    "case": "two_departing_platform_1",
+    "incoming_platform": 2,
+    "initial_state": "A ready at 8 Av; B ready at 6 Av. Both request movement at time zero. A continues past 6 Av instead of parking there.",
+    "incoming_wait_s": 0.0,
+    "incoming_arrival_s": 51.4970085915922,
+    "incoming_delay_s": 0,
+    "blocking_vehicles": [],
+    "moves": [
+      {
+        "vehicle_id": "A",
+        "label": "A:depart",
+        "start_s": 0.0,
+        "motion_start_s": 0.0,
+        "end_s": 65.31260352023521,
+        "choice": 0
+      },
+      {
+        "vehicle_id": "B",
+        "label": "B:arrive",
+        "start_s": 0.0,
+        "motion_start_s": 0.0,
+        "end_s": 51.4970085915922,
+        "choice": 0
+      },
+      {
+        "vehicle_id": "A",
+        "label": "A:continue",
+        "start_s": 75.31260352023521,
+        "motion_start_s": 75.31260352023521,
+        "end_s": 124.31260352023521,
+        "choice": 0
+      },
+      {
+        "vehicle_id": "B",
+        "label": "B:depart",
+        "start_s": 180,
+        "motion_start_s": 180,
+        "end_s": 268.412477006152,
+        "choice": 0
+      }
+    ],
+    "blocked_states": [],
+    "audit": {
+      "occupancy_errors": [],
+      "reservation_intervals": 112,
+      "vehicles": 2,
+      "finished_programs": 2,
+      "sample_step_s": 0.5,
+      "body_samples": 523,
+      "unprotected_body_samples": [],
+      "motion_bounds_errors": []
+    }
+  },
+  {
+    "case": "two_departing_platform_2",
+    "incoming_platform": 2,
+    "initial_state": "A ready at 8 Av; B ready at 6 Av. Both request movement at time zero. A continues past 6 Av instead of parking there.",
+    "incoming_wait_s": 57.62082241035551,
+    "incoming_arrival_s": 104.59585158132239,
+    "incoming_delay_s": 44.59585158132239,
+    "blocking_vehicles": [
+      "A"
+    ],
+    "moves": [
+      {
+        "vehicle_id": "A",
+        "label": "A:depart",
+        "start_s": 0.0,
+        "motion_start_s": 0.0,
+        "end_s": 88.41247700615202,
+        "choice": 0
+      },
+      {
+        "vehicle_id": "B",
+        "label": "B:arrive",
+        "start_s": 57.62082241035551,
+        "motion_start_s": 57.62082241035551,
+        "end_s": 104.59585158132239,
+        "choice": 0
+      },
+      {
+        "vehicle_id": "A",
+        "label": "A:continue",
+        "start_s": 98.41247700615202,
+        "motion_start_s": 98.41247700615202,
+        "end_s": 147.5958515813224,
+        "choice": 0
+      },
+      {
+        "vehicle_id": "B",
+        "label": "B:depart",
+        "start_s": 224.5958515813224,
+        "motion_start_s": 224.5958515813224,
+        "end_s": 313.0083285874744,
+        "choice": 0
+      }
+    ],
+    "blocked_states": [
+      {
+        "time_s": 0.0,
+        "vehicle_id": "B",
+        "label": "B:arrive",
+        "state": {
+          "earliest_s": 0,
+          "preferred_choice": null,
+          "choices": [
+            {
+              "choice": 0,
+              "blocked_by": {
+                "A": [
+                  [
+                    "cell",
+                    "BMT-Q-2::part0",
+                    0
+                  ],
+                  [
+                    "cell",
+                    "BMT-Q-2::part0",
+                    1
+                  ],
+                  [
+                    "cell",
+                    "BMT-Q-2::part0",
+                    2
+                  ],
+                  [
+                    "cell",
+                    "BMT-Q-2::part0",
+                    3
+                  ],
+                  [
+                    "cell",
+                    "BMT-Q-2::part0",
+                    4
+                  ],
+                  [
+                    "cell",
+                    "BMT-Q-2::part0",
+                    5
+                  ],
+                  [
+                    "cell",
+                    "BMT-Q-2::part0",
+                    6
+                  ],
+                  [
+                    "cell",
+                    "BMT-Q-2::part0",
+                    7
+                  ],
+                  [
+                    "switch",
+                    "8av_throat",
+                    "BMT-Q-2::part0"
+                  ]
+                ]
+              },
+              "held_for_preference": false
+            }
+          ]
+        }
+      },
+      {
+        "time_s": 8.230212214437925,
+        "vehicle_id": "B",
+        "label": "B:arrive",
+        "state": {
+          "earliest_s": 0,
+          "preferred_choice": null,
+          "choices": [
+            {
+              "choice": 0,
+              "blocked_by": {
+                "A": [
+                  [
+                    "cell",
+                    "BMT-Q-2::part0",
+                    1
+                  ],
+                  [
+                    "cell",
+                    "BMT-Q-2::part0",
+                    2
+                  ],
+                  [
+                    "cell",
+                    "BMT-Q-2::part0",
+                    3
+                  ],
+                  [
+                    "cell",
+                    "BMT-Q-2::part0",
+                    4
+                  ],
+                  [
+                    "cell",
+                    "BMT-Q-2::part0",
+                    5
+                  ],
+                  [
+                    "cell",
+                    "BMT-Q-2::part0",
+                    6
+                  ],
+                  [
+                    "cell",
+                    "BMT-Q-2::part0",
+                    7
+                  ],
+                  [
+                    "switch",
+                    "8av_throat",
+                    "BMT-Q-2::part0"
+                  ]
+                ]
+              },
+              "held_for_preference": false
+            }
+          ]
+        }
+      },
+      {
+        "time_s": 13.822552944573866,
+        "vehicle_id": "B",
+        "label": "B:arrive",
+        "state": {
+          "earliest_s": 0,
+          "preferred_choice": null,
+          "choices": [
+            {
+              "choice": 0,
+              "blocked_by": {
+                "A": [
+                  [
+                    "cell",
+                    "BMT-Q-2::part0",
+                    2
+                  ],
+                  [
+                    "cell",
+                    "BMT-Q-2::part0",
+                    3
+                  ],
+                  [
+                    "cell",
+                    "BMT-Q-2::part0",
+                    4
+                  ],
+                  [
+                    "cell",
+                    "BMT-Q-2::part0",
+                    5
+                  ],
+                  [
+                    "cell",
+                    "BMT-Q-2::part0",
+                    6
+                  ],
+                  [
+                    "cell",
+                    "BMT-Q-2::part0",
+                    7
+                  ],
+                  [
+                    "switch",
+                    "8av_throat",
+                    "BMT-Q-2::part0"
+                  ]
+                ]
+              },
+              "held_for_preference": false
+            }
+          ]
+        }
+      },
+      {
+        "time_s": 19.41489367470981,
+        "vehicle_id": "B",
+        "label": "B:arrive",
+        "state": {
+          "earliest_s": 0,
+          "preferred_choice": null,
+          "choices": [
+            {
+              "choice": 0,
+              "blocked_by": {
+                "A": [
+                  [
+                    "cell",
+                    "BMT-Q-2::part0",
+                    3
+                  ],
+                  [
+                    "cell",
+                    "BMT-Q-2::part0",
+                    4
+                  ],
+                  [
+                    "cell",
+                    "BMT-Q-2::part0",
+                    5
+                  ],
+                  [
+                    "cell",
+                    "BMT-Q-2::part0",
+                    6
+                  ],
+                  [
+                    "cell",
+                    "BMT-Q-2::part0",
+                    7
+                  ],
+                  [
+                    "switch",
+                    "8av_throat",
+                    "BMT-Q-2::part0"
+                  ]
+                ]
+              },
+              "held_for_preference": false
+            }
+          ]
+        }
+      },
+      {
+        "time_s": 25.007234404845757,
+        "vehicle_id": "B",
+        "label": "B:arrive",
+        "state": {
+          "earliest_s": 0,
+          "preferred_choice": null,
+          "choices": [
+            {
+              "choice": 0,
+              "blocked_by": {
+                "A": [
+                  [
+                    "cell",
+                    "BMT-Q-2::part0",
+                    4
+                  ],
+                  [
+                    "cell",
+                    "BMT-Q-2::part0",
+                    5
+                  ],
+                  [
+                    "cell",
+                    "BMT-Q-2::part0",
+                    6
+                  ],
+                  [
+                    "cell",
+                    "BMT-Q-2::part0",
+                    7
+                  ],
+                  [
+                    "switch",
+                    "8av_throat",
+                    "BMT-Q-2::part0"
+                  ]
+                ]
+              },
+              "held_for_preference": false
+            }
+          ]
+        }
+      },
+      {
+        "time_s": 30.5995751349817,
+        "vehicle_id": "B",
+        "label": "B:arrive",
+        "state": {
+          "earliest_s": 0,
+          "preferred_choice": null,
+          "choices": [
+            {
+              "choice": 0,
+              "blocked_by": {
+                "A": [
+                  [
+                    "cell",
+                    "BMT-Q-2::part0",
+                    5
+                  ],
+                  [
+                    "cell",
+                    "BMT-Q-2::part0",
+                    6
+                  ],
+                  [
+                    "cell",
+                    "BMT-Q-2::part0",
+                    7
+                  ],
+                  [
+                    "switch",
+                    "8av_throat",
+                    "BMT-Q-2::part0"
+                  ]
+                ]
+              },
+              "held_for_preference": false
+            }
+          ]
+        }
+      },
+      {
+        "time_s": 36.19191586511764,
+        "vehicle_id": "B",
+        "label": "B:arrive",
+        "state": {
+          "earliest_s": 0,
+          "preferred_choice": null,
+          "choices": [
+            {
+              "choice": 0,
+              "blocked_by": {
+                "A": [
+                  [
+                    "cell",
+                    "BMT-Q-2::part0",
+                    6
+                  ],
+                  [
+                    "cell",
+                    "BMT-Q-2::part0",
+                    7
+                  ],
+                  [
+                    "switch",
+                    "8av_throat",
+                    "BMT-Q-2::part0"
+                  ]
+                ]
+              },
+              "held_for_preference": false
+            }
+          ]
+        }
+      },
+      {
+        "time_s": 41.784256595253574,
+        "vehicle_id": "B",
+        "label": "B:arrive",
+        "state": {
+          "earliest_s": 0,
+          "preferred_choice": null,
+          "choices": [
+            {
+              "choice": 0,
+              "blocked_by": {
+                "A": [
+                  [
+                    "cell",
+                    "BMT-Q-2::part0",
+                    7
+                  ],
+                  [
+                    "switch",
+                    "8av_throat",
+                    "BMT-Q-2::part0"
+                  ]
+                ]
+              },
+              "held_for_preference": false
+            }
+          ]
+        }
+      },
+      {
+        "time_s": 47.37659732538953,
+        "vehicle_id": "B",
+        "label": "B:arrive",
+        "state": {
+          "earliest_s": 0,
+          "preferred_choice": null,
+          "choices": [
+            {
+              "choice": 0,
+              "blocked_by": {
+                "A": [
+                  [
+                    "switch",
+                    "8av_throat",
+                    "BMT-Q-2::part0"
+                  ]
+                ]
+              },
+              "held_for_preference": false
+            }
+          ]
+        }
+      },
+      {
+        "time_s": 57.62082241035551,
+        "vehicle_id": "B",
+        "label": "B:arrive",
+        "state": null
+      }
+    ],
+    "audit": {
+      "occupancy_errors": [],
+      "reservation_intervals": 115,
+      "vehicles": 2,
+      "finished_programs": 2,
+      "sample_step_s": 0.5,
+      "body_samples": 567,
+      "unprotected_body_samples": [],
+      "motion_bounds_errors": []
+    }
+  }
+]

@@ -1,0 +1,5 @@
+location,required_movement,status,train_movement_enabled,evidence
+L01,"Q2 arrival to Q1 departure, including platform access",unresolved,False,1965 terminal drawing shows crossover; current route/conflict mapping not yet traced
+L29,Q1 arrival to Q2 departure and storage access,unresolved,False,1968 terminal/yard drawing; source P labels require location-specific mapping
+L17,short-trip reversal and storage movement,unresolved,False,45 August relay rows identify location; track and event-time fields absent
+L28,position vehicle for northbound starting trip,unresolved,False,August schedule contains starts here; predecessor and yard path need review

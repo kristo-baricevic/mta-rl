@@ -1,0 +1,25 @@
+{
+  "published_duty_fields_unchanged": true,
+  "requested_duties": 15194,
+  "fleet_size": 25,
+  "changed_input_files": [
+    "data/l_november_duties.parquet",
+    "data/l_november_vehicle_links.parquet",
+    "data/l_november_fleet.parquet",
+    "data/l_november_fleet.csv",
+    "configs/l_fleet_plan.json"
+  ],
+  "changed_vehicle_assignments": 14480,
+  "initial_positions_and_movements_unchanged": true,
+  "current_input_and_runtime_hashes_match": true,
+  "half_second_trips": 554,
+  "half_second_zero_delay_arrivals": 381,
+  "all_half_second_trips_completed": true,
+  "max_absolute_arrival_difference_s": 0.5,
+  "mean_absolute_arrival_difference_s": 0.0016003339299226066,
+  "checked_canarsie_claims": {
+    "base_10mph_24h": 35,
+    "comparison_15mph_24h": 35,
+    "base_10mph_24h_step0.5s": 35
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "base_10mph": {
+    "comparison_scope": "Only crossover speed changes; geometry, train length, fleet, storage speed and preparation are held fixed.",
+    "crossover_speed_m_s": 4.4704,
+    "crossover_speed_mph": 10,
+    "movements": "l_research_movements.parquet",
+    "status": "User-approved provisional assumption informed by the 2016 general switch rule; current local exceptions unverified.",
+    "storage_speed_m_s": 5.0,
+    "terminal_preparation_s": 120,
+    "verified_local_speed": false
+  },
+  "comparison_15mph": {
+    "comparison_scope": "Only crossover speed changes; geometry, train length, fleet, storage speed and preparation are held fixed.",
+    "crossover_speed_m_s": 6.7056,
+    "crossover_speed_mph": 15,
+    "movements": "l_research_movements_15mph.parquet",
+    "status": "User-approved hypothetical comparison; not a verified permitted speed.",
+    "storage_speed_m_s": 5.0,
+    "terminal_preparation_s": 120,
+    "verified_local_speed": false
+  },
+  "calibrated_20mph": {
+    "movements": "l_research_movements.parquet",
+    "status": "Development calibration to published timetable; not verified NYCT limits.",
+    "verified_local_speed": false,
+    "calibration": {
+      "crossover_speed_mph": 20,
+      "train_length_m": 150,
+      "terminal_preparation_s": 120,
+      "scope": "8 Av Q11/Q13 and Canarsie Q841/Q843; other crossovers 10 mph, storage 5 m/s, full-train speed clearance 150 m. Protection reservations unchanged.",
+      "evidence_status": "timetable_calibrated_research_assumption"
+    },
+    "terminal_preparation_s": 120
+  },
+  "calibrated_terminal60": {
+    "movements": "l_research_movements.parquet",
+    "status": "Development calibration: 20 mph terminal crossovers and 60-second terminal preparation, within the declared preparation range; inferred, not verified NYCT instructions.",
+    "verified_local_speed": false,
+    "calibration": {
+      "crossover_speed_mph": 20,
+      "train_length_m": 150,
+      "terminal_preparation_s": 60,
+      "scope": "8 Av Q11/Q13 and Canarsie Q841/Q843; other crossovers 10 mph, storage 5 m/s, full-train speed clearance 150 m. Protection reservations unchanged.",
+      "evidence_status": "timetable_calibrated_research_assumption"
+    },
+    "terminal_preparation_s": 60
+  },
+  "calibrated_flexible": {
+    "movements": "l_research_movements.parquet",
+    "status": "Development calibration: 20 mph terminal crossovers and 60-second terminal preparation, within the declared preparation range; inferred, not verified NYCT instructions.",
+    "verified_local_speed": false,
+    "calibration": {
+      "crossover_speed_mph": 20,
+      "train_length_m": 150,
+      "terminal_preparation_s": 60,
+      "scope": "8 Av Q11/Q13 and Canarsie Q841/Q843; other crossovers 10 mph, storage 5 m/s, full-train speed clearance 150 m. Protection reservations unchanged.",
+      "evidence_status": "timetable_calibrated_research_assumption",
+      "flexible_empty_canarsie_arrival": true
+    },
+    "terminal_preparation_s": 60
+  },
+  "calibrated_prompt": {
+    "movements": "l_research_movements.parquet",
+    "status": "Development calibration: 20 mph terminal crossovers and 60-second terminal preparation, within the declared preparation range; inferred, not verified NYCT instructions.",
+    "verified_local_speed": false,
+    "calibration": {
+      "crossover_speed_mph": 20,
+      "train_length_m": 150,
+      "terminal_preparation_s": 60,
+      "scope": "8 Av Q11/Q13 and Canarsie Q841/Q843; other crossovers 10 mph, storage 5 m/s, full-train speed clearance 150 m. Protection reservations unchanged.",
+      "evidence_status": "timetable_calibrated_research_assumption",
+      "flexible_empty_canarsie_arrival": true,
+      "clear_terminal_promptly": true
+    },
+    "terminal_preparation_s": 60
+  },
+  "calibrated_early_return": {
+    "movements": "l_research_movements.parquet",
+    "status": "Development calibration: 20 mph terminal crossovers and 60-second terminal preparation, within the declared preparation range; inferred, not verified NYCT instructions.",
+    "verified_local_speed": false,
+    "calibration": {
+      "crossover_speed_mph": 20,
+      "train_length_m": 150,
+      "terminal_preparation_s": 60,
+      "scope": "8 Av Q11/Q13 and Canarsie Q841/Q843; other crossovers 10 mph, storage 5 m/s, full-train speed clearance 150 m. Protection reservations unchanged.",
+      "evidence_status": "timetable_calibrated_research_assumption",
+      "flexible_empty_canarsie_arrival": true,
+      "clear_terminal_promptly": true,
+      "yard_return_buffer_s": 180
+    },
+    "terminal_preparation_s": 60
+  },
+  "calibrated_planned": {
+    "movements": "l_research_movements.parquet",
+    "status": "Development calibration: 20 mph terminal crossovers and 60-second terminal preparation, within the declared preparation range; inferred, not verified NYCT instructions.",
+    "verified_local_speed": false,
+    "calibration": {
+      "crossover_speed_mph": 20,
+      "train_length_m": 150,
+      "terminal_preparation_s": 60,
+      "scope": "8 Av Q11/Q13 and Canarsie Q841/Q843; other crossovers 10 mph, storage 5 m/s, full-train speed clearance 150 m. Protection reservations unchanged.",
+      "evidence_status": "timetable_calibrated_research_assumption",
+      "flexible_empty_canarsie_arrival": true,
+      "clear_terminal_promptly": true,
+      "plan_canarsie": true
+    },
+    "terminal_preparation_s": 60
+  },
+  "calibrated_fifo": {
+    "movements": "l_research_movements.parquet",
+    "status": "Development calibration: 20 mph terminal crossovers and 60-second terminal preparation, within the declared preparation range; inferred, not verified NYCT instructions.",
+    "verified_local_speed": false,
+    "calibration": {
+      "crossover_speed_mph": 20,
+      "train_length_m": 150,
+      "terminal_preparation_s": 60,
+      "scope": "8 Av Q11/Q13 and Canarsie Q841/Q843; other crossovers 10 mph, storage 5 m/s, full-train speed clearance 150 m. Protection reservations unchanged.",
+      "evidence_status": "timetable_calibrated_research_assumption",
+      "flexible_empty_canarsie_arrival": true,
+      "clear_terminal_promptly": true,
+      "fifo_canarsie": true
+    },
+    "terminal_preparation_s": 60
+  },
+  "calibrated_local": {
+    "movements": "l_research_movements.parquet",
+    "status": "Development calibration: 20 mph terminal crossovers and 60-second terminal preparation, within the declared preparation range; inferred, not verified NYCT instructions.",
+    "verified_local_speed": false,
+    "calibration": {
+      "crossover_speed_mph": 20,
+      "train_length_m": 150,
+      "terminal_preparation_s": 60,
+      "scope": "8 Av Q11/Q13 and Canarsie Q841/Q843; other crossovers 10 mph, storage 5 m/s, full-train speed clearance 150 m. Protection reservations unchanged.",
+      "evidence_status": "timetable_calibrated_research_assumption",
+      "flexible_empty_canarsie_arrival": true,
+      "clear_terminal_promptly": true,
+      "local_terminal_conflicts": true
+    },
+    "terminal_preparation_s": 60
+  },
+  "calibrated_service": {
+    "movements": "l_research_movements.parquet",
+    "status": "Development calibration: 20 mph terminal crossovers and 60-second terminal preparation, within the declared preparation range; inferred, not verified NYCT instructions.",
+    "verified_local_speed": false,
+    "calibration": {
+      "crossover_speed_mph": 20,
+      "train_length_m": 150,
+      "terminal_preparation_s": 60,
+      "scope": "8 Av Q11/Q13 and Canarsie Q841/Q843; other crossovers 10 mph, storage 5 m/s, full-train speed clearance 150 m. Protection reservations unchanged.",
+      "evidence_status": "timetable_calibrated_research_assumption",
+      "flexible_empty_canarsie_arrival": true,
+      "clear_terminal_promptly": true,
+      "local_terminal_conflicts": true,
+      "protect_service": true
+    },
+    "terminal_preparation_s": 60
+  }
+}

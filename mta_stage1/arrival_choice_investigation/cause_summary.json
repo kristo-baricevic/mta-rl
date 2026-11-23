@@ -1,0 +1,13 @@
+{
+  "lost_zero_delay": 144,
+  "gained_zero_delay": 105,
+  "net_loss": 39,
+  "eight_av_lost": 133,
+  "eight_av_lost_delays": [
+    28.530250072479248
+  ],
+  "eight_av_motion_seconds": {
+    "1": 88.53025015366468,
+    "2": 46.97502917096688
+  }
+}

@@ -1,0 +1,1031 @@
+[
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_030850_L..N21R",
+    "arrival_change_s": 3.987459182739258,
+    "departure_change_s": 0.0,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_030850_L..N21R",
+        "stop_id": "L24N",
+        "arrival_s": 1794824148.1519656,
+        "leg_departure_s": 1794824070,
+        "scheduled_departure_s": 1794824070
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_030850_L..N21R",
+        "stop_id": "L24N",
+        "arrival_s": 1794824147.815693,
+        "leg_departure_s": 1794824070.0,
+        "scheduled_departure_s": 1794824070
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_032300_L..N21R",
+    "arrival_change_s": 0.18765735626220703,
+    "departure_change_s": 0.0,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_032300_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794824646.1857026,
+        "leg_departure_s": 1794824580,
+        "scheduled_departure_s": 1794824580
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_032300_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794824665.400743,
+        "leg_departure_s": 1794824580.0,
+        "scheduled_departure_s": 1794824580
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_033500_L..N21R",
+    "arrival_change_s": 0.18765735626220703,
+    "departure_change_s": -9.8181312084198,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_033500_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794825357.0321853,
+        "leg_departure_s": 1794825300,
+        "scheduled_departure_s": 1794825300
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_033500_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794825366.8503165,
+        "leg_departure_s": 1794825309.8181312,
+        "scheduled_departure_s": 1794825300
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_034700_L..N21R",
+    "arrival_change_s": 0.18765735626220703,
+    "departure_change_s": 0.0,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_034700_L..N21R",
+        "stop_id": "L25N",
+        "arrival_s": 1794826360.105477,
+        "leg_departure_s": 1794826290,
+        "scheduled_departure_s": 1794826290
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_034700_L..N21R",
+        "stop_id": "L25N",
+        "arrival_s": 1794826360.7692044,
+        "leg_departure_s": 1794826290.0,
+        "scheduled_departure_s": 1794826290
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_035900_L..N21R",
+    "arrival_change_s": 0.18765735626220703,
+    "departure_change_s": 0.0,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_035900_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794826806.1857026,
+        "leg_departure_s": 1794826740,
+        "scheduled_departure_s": 1794826740
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_035900_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794826825.400743,
+        "leg_departure_s": 1794826740.0,
+        "scheduled_departure_s": 1794826740
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_037100_L..N21R",
+    "arrival_change_s": 0.18765735626220703,
+    "departure_change_s": 0.0,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_037100_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794827526.1857026,
+        "leg_departure_s": 1794827460,
+        "scheduled_departure_s": 1794827460
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_037100_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794827545.400743,
+        "leg_departure_s": 1794827460.0,
+        "scheduled_departure_s": 1794827460
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_038300_L..N21R",
+    "arrival_change_s": 0.18765735626220703,
+    "departure_change_s": 0.0,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_038300_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794828246.1857026,
+        "leg_departure_s": 1794828180,
+        "scheduled_departure_s": 1794828180
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_038300_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794828265.400743,
+        "leg_departure_s": 1794828180.0,
+        "scheduled_departure_s": 1794828180
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_039500_L..N21R",
+    "arrival_change_s": 0.18765735626220703,
+    "departure_change_s": 0.0,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_039500_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794828966.1857026,
+        "leg_departure_s": 1794828900,
+        "scheduled_departure_s": 1794828900
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_039500_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794828985.400743,
+        "leg_departure_s": 1794828900.0,
+        "scheduled_departure_s": 1794828900
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_045400_L..N21R",
+    "arrival_change_s": 0.0,
+    "departure_change_s": 49.259414196014404,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_045400_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794832532.0936887,
+        "leg_departure_s": 1794832489.2594142,
+        "scheduled_departure_s": 1794832440
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_045400_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794832497.0321853,
+        "leg_departure_s": 1794832440.0,
+        "scheduled_departure_s": 1794832440
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_046000_L..N21R",
+    "arrival_change_s": 0.0,
+    "departure_change_s": 49.259414196014404,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_046000_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794832892.0936887,
+        "leg_departure_s": 1794832849.2594142,
+        "scheduled_departure_s": 1794832800
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_046000_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794832857.0321853,
+        "leg_departure_s": 1794832800.0,
+        "scheduled_departure_s": 1794832800
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_047150_L..N21R",
+    "arrival_change_s": 0.0,
+    "departure_change_s": 19.259414196014404,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_047150_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794833566.2915995,
+        "leg_departure_s": 1794833509.2594142,
+        "scheduled_departure_s": 1794833490
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_047150_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794833547.0321853,
+        "leg_departure_s": 1794833490.0,
+        "scheduled_departure_s": 1794833490
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_048550_L..N21R",
+    "arrival_change_s": -28.34259271621704,
+    "departure_change_s": 49.259414196014404,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_048550_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794834422.0936887,
+        "leg_departure_s": 1794834379.2594142,
+        "scheduled_departure_s": 1794834330
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_048550_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794834387.0321853,
+        "leg_departure_s": 1794834330.0,
+        "scheduled_departure_s": 1794834330
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_053800_L..N21R",
+    "arrival_change_s": 0.0,
+    "departure_change_s": 2.0529513359069824,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_053800_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794837555.581036,
+        "leg_departure_s": 1794837499.0800886,
+        "scheduled_departure_s": 1794837480
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_053800_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794837582.4278803,
+        "leg_departure_s": 1794837497.0271373,
+        "scheduled_departure_s": 1794837480
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_060150_L..S21R",
+    "arrival_change_s": 109.2840485572815,
+    "departure_change_s": 0.0,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_060150_L..S21R",
+        "stop_id": "L02S",
+        "arrival_s": 1794841360.2718835,
+        "leg_departure_s": 1794841290,
+        "scheduled_departure_s": 1794841290
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_060150_L..S21R",
+        "stop_id": "L02S",
+        "arrival_s": 1794841378.412477,
+        "leg_departure_s": 1794841290.0,
+        "scheduled_departure_s": 1794841290
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_060450_L..S21R",
+    "arrival_change_s": 9.860672950744629,
+    "departure_change_s": 0.0,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_060450_L..S21R",
+        "stop_id": "L08S",
+        "arrival_s": 1794841987.4625456,
+        "leg_departure_s": 1794841800,
+        "scheduled_departure_s": 1794841800
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_060450_L..S21R",
+        "stop_id": "L08S",
+        "arrival_s": 1794841988.0073993,
+        "leg_departure_s": 1794841800.0,
+        "scheduled_departure_s": 1794841800
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_061250_L..N21R",
+    "arrival_change_s": -28.34259271621704,
+    "departure_change_s": 24.28911066055298,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_061250_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794842020.265113,
+        "leg_departure_s": 1794841974.2891107,
+        "scheduled_departure_s": 1794841950
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_061250_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794842007.0321853,
+        "leg_departure_s": 1794841950.0,
+        "scheduled_departure_s": 1794841950
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_062050_L..N21R",
+    "arrival_change_s": -28.34259271621704,
+    "departure_change_s": 11.23885440826416,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_062050_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794842498.2710397,
+        "leg_departure_s": 1794842441.2388544,
+        "scheduled_departure_s": 1794842430
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_062050_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794842487.0321853,
+        "leg_departure_s": 1794842430.0,
+        "scheduled_departure_s": 1794842430
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_063250_L..N21R",
+    "arrival_change_s": 0.0,
+    "departure_change_s": 42.30588889122009,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_063250_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794843248.8068364,
+        "leg_departure_s": 1794843192.305889,
+        "scheduled_departure_s": 1794843150
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_063250_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794843235.400743,
+        "leg_departure_s": 1794843150.0,
+        "scheduled_departure_s": 1794843150
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_063650_L..N21R",
+    "arrival_change_s": -28.34259271621704,
+    "departure_change_s": 136.95178246498108,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_063650_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794843646.7079718,
+        "leg_departure_s": 1794843603.8736973,
+        "scheduled_departure_s": 1794843390
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_063650_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794843509.7561893,
+        "leg_departure_s": 1794843466.9219148,
+        "scheduled_departure_s": 1794843390
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_064050_L..N21R",
+    "arrival_change_s": 0.0,
+    "departure_change_s": 82.29672336578369,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_064050_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794843768.7976708,
+        "leg_departure_s": 1794843712.2967234,
+        "scheduled_departure_s": 1794843630
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_064050_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794843715.400743,
+        "leg_departure_s": 1794843630.0,
+        "scheduled_departure_s": 1794843630
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_065650_L..N21R",
+    "arrival_change_s": 0.0,
+    "departure_change_s": 89.95436263084412,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_065650_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794844736.45531,
+        "leg_departure_s": 1794844679.9543626,
+        "scheduled_departure_s": 1794844590
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_065650_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794844675.400743,
+        "leg_departure_s": 1794844590.0,
+        "scheduled_departure_s": 1794844590
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_068850_L..N21R",
+    "arrival_change_s": 0.0,
+    "departure_change_s": 89.95436263084412,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_068850_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794846656.45531,
+        "leg_departure_s": 1794846599.9543626,
+        "scheduled_departure_s": 1794846510
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_068850_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794846595.400743,
+        "leg_departure_s": 1794846510.0,
+        "scheduled_departure_s": 1794846510
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_069850_L..N21R",
+    "arrival_change_s": 0.0,
+    "departure_change_s": 34.622050285339355,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_069850_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794847201.1229978,
+        "leg_departure_s": 1794847144.6220503,
+        "scheduled_departure_s": 1794847110
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_069850_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794847195.400743,
+        "leg_departure_s": 1794847110.0,
+        "scheduled_departure_s": 1794847110
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_070350_L..N21R",
+    "arrival_change_s": -28.34259271621704,
+    "departure_change_s": 2.0529513359069824,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_070350_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794847545.581036,
+        "leg_departure_s": 1794847489.0800886,
+        "scheduled_departure_s": 1794847410
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_070350_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794847572.4278803,
+        "leg_departure_s": 1794847487.0271373,
+        "scheduled_departure_s": 1794847410
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_072350_L..N21R",
+    "arrival_change_s": -28.34259271621704,
+    "departure_change_s": 2.0529513359069824,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_072350_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794848715.581036,
+        "leg_departure_s": 1794848659.0800886,
+        "scheduled_departure_s": 1794848610
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_072350_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794848742.4278803,
+        "leg_departure_s": 1794848657.0271373,
+        "scheduled_departure_s": 1794848610
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_073350_L..N21R",
+    "arrival_change_s": -28.34259271621704,
+    "departure_change_s": 34.622050285339355,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_073350_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794849301.1229978,
+        "leg_departure_s": 1794849244.6220503,
+        "scheduled_departure_s": 1794849210
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_073350_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794849295.400743,
+        "leg_departure_s": 1794849210.0,
+        "scheduled_departure_s": 1794849210
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_074350_L..N21R",
+    "arrival_change_s": -28.34259271621704,
+    "departure_change_s": 2.0529513359069824,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_074350_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794849885.581036,
+        "leg_departure_s": 1794849829.0800886,
+        "scheduled_departure_s": 1794849810
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_074350_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794849912.4278803,
+        "leg_departure_s": 1794849827.0271373,
+        "scheduled_departure_s": 1794849810
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_075350_L..N21R",
+    "arrival_change_s": -28.34259271621704,
+    "departure_change_s": 64.62205028533936,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_075350_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794850531.1229978,
+        "leg_departure_s": 1794850474.6220503,
+        "scheduled_departure_s": 1794850410
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_075350_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794850495.400743,
+        "leg_departure_s": 1794850410.0,
+        "scheduled_departure_s": 1794850410
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_095900_L..N21R",
+    "arrival_change_s": -28.34259271621704,
+    "departure_change_s": 2.0529513359069824,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_095900_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794862875.581036,
+        "leg_departure_s": 1794862819.0800886,
+        "scheduled_departure_s": 1794862740
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_095900_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794862902.4278803,
+        "leg_departure_s": 1794862817.0271373,
+        "scheduled_departure_s": 1794862740
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_101500_L..N21R",
+    "arrival_change_s": 0.0,
+    "departure_change_s": 19.259414196014404,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_101500_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794866176.2915995,
+        "leg_departure_s": 1794866119.2594142,
+        "scheduled_departure_s": 1794866100
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_101500_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794866157.0321853,
+        "leg_departure_s": 1794866100.0,
+        "scheduled_departure_s": 1794866100
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_103400_L..N22R",
+    "arrival_change_s": -28.34259271621704,
+    "departure_change_s": 25.58103609085083,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_103400_L..N22R",
+        "stop_id": "L27N",
+        "arrival_s": 1794867331.8575006,
+        "leg_departure_s": 1794867265.581036,
+        "scheduled_departure_s": 1794867240
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_103400_L..N22R",
+        "stop_id": "L27N",
+        "arrival_s": 1794867317.2322557,
+        "leg_departure_s": 1794867240.0,
+        "scheduled_departure_s": 1794867240
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_103950_L..N21R",
+    "arrival_change_s": -28.34259271621704,
+    "departure_change_s": 19.259414196014404,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_103950_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794867646.2915995,
+        "leg_departure_s": 1794867589.2594142,
+        "scheduled_departure_s": 1794867570
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_103950_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794867627.0321853,
+        "leg_departure_s": 1794867570.0,
+        "scheduled_departure_s": 1794867570
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_105700_L..N21R",
+    "arrival_change_s": 0.0,
+    "departure_change_s": 2.0529513359069824,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_105700_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794868695.581036,
+        "leg_departure_s": 1794868639.0800886,
+        "scheduled_departure_s": 1794868620
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_105700_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794868722.4278803,
+        "leg_departure_s": 1794868637.0271373,
+        "scheduled_departure_s": 1794868620
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_106300_L..N21R",
+    "arrival_change_s": 0.0,
+    "departure_change_s": 2.0529513359069824,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_106300_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794869115.581036,
+        "leg_departure_s": 1794869059.0800886,
+        "scheduled_departure_s": 1794868980
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_106300_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794869142.4278803,
+        "leg_departure_s": 1794869057.0271373,
+        "scheduled_departure_s": 1794868980
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_113600_L..N21R",
+    "arrival_change_s": 0.0,
+    "departure_change_s": 99.23062181472778,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_113600_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794873515.7315693,
+        "leg_departure_s": 1794873459.2306218,
+        "scheduled_departure_s": 1794873360
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_113600_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794873445.400743,
+        "leg_departure_s": 1794873360.0,
+        "scheduled_departure_s": 1794873360
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_116000_L..N21R",
+    "arrival_change_s": 0.0,
+    "departure_change_s": 99.23062181472778,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_116000_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794874955.7315693,
+        "leg_departure_s": 1794874899.2306218,
+        "scheduled_departure_s": 1794874800
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_116000_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794874885.400743,
+        "leg_departure_s": 1794874800.0,
+        "scheduled_departure_s": 1794874800
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_116800_L..N21R",
+    "arrival_change_s": 0.0,
+    "departure_change_s": 2.0529513359069824,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_116800_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794875385.581036,
+        "leg_departure_s": 1794875329.0800886,
+        "scheduled_departure_s": 1794875280
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_116800_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794875412.4278803,
+        "leg_departure_s": 1794875327.0271373,
+        "scheduled_departure_s": 1794875280
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_127700_L..N21R",
+    "arrival_change_s": -28.34259271621704,
+    "departure_change_s": 41.23885440826416,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_127700_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794881904.073129,
+        "leg_departure_s": 1794881861.2388544,
+        "scheduled_departure_s": 1794881820
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_127700_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794881877.0321853,
+        "leg_departure_s": 1794881820.0,
+        "scheduled_departure_s": 1794881820
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_128700_L..N21R",
+    "arrival_change_s": -28.34259271621704,
+    "departure_change_s": 2.0529513359069824,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_128700_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794882525.581036,
+        "leg_departure_s": 1794882469.0800886,
+        "scheduled_departure_s": 1794882420
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_128700_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794882552.4278803,
+        "leg_departure_s": 1794882467.0271373,
+        "scheduled_departure_s": 1794882420
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_129700_L..N21R",
+    "arrival_change_s": -28.34259271621704,
+    "departure_change_s": 34.622050285339355,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_129700_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794883111.1229978,
+        "leg_departure_s": 1794883054.6220503,
+        "scheduled_departure_s": 1794883020
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_129700_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794883105.400743,
+        "leg_departure_s": 1794883020.0,
+        "scheduled_departure_s": 1794883020
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_130700_L..N21R",
+    "arrival_change_s": -28.34259271621704,
+    "departure_change_s": 2.0529513359069824,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_130700_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794883695.581036,
+        "leg_departure_s": 1794883639.0800886,
+        "scheduled_departure_s": 1794883620
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_130700_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794883722.4278803,
+        "leg_departure_s": 1794883637.0271373,
+        "scheduled_departure_s": 1794883620
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_131700_L..N21R",
+    "arrival_change_s": -28.34259271621704,
+    "departure_change_s": 34.622050285339355,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_131700_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794884311.1229978,
+        "leg_departure_s": 1794884254.6220503,
+        "scheduled_departure_s": 1794884220
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_131700_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794884305.400743,
+        "leg_departure_s": 1794884220.0,
+        "scheduled_departure_s": 1794884220
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_132700_L..N21R",
+    "arrival_change_s": -28.34259271621704,
+    "departure_change_s": 2.0529513359069824,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_132700_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794884895.581036,
+        "leg_departure_s": 1794884839.0800886,
+        "scheduled_departure_s": 1794884820
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_132700_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794884922.4278803,
+        "leg_departure_s": 1794884837.0271373,
+        "scheduled_departure_s": 1794884820
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_133700_L..N21R",
+    "arrival_change_s": -28.34259271621704,
+    "departure_change_s": 64.62205028533936,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_133700_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794885541.1229978,
+        "leg_departure_s": 1794885484.6220503,
+        "scheduled_departure_s": 1794885420
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_133700_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794885505.400743,
+        "leg_departure_s": 1794885420.0,
+        "scheduled_departure_s": 1794885420
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_134700_L..N21R",
+    "arrival_change_s": -28.34259271621704,
+    "departure_change_s": 2.0529513359069824,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_134700_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794886125.581036,
+        "leg_departure_s": 1794886069.0800886,
+        "scheduled_departure_s": 1794886020
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_134700_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794886152.4278803,
+        "leg_departure_s": 1794886067.0271373,
+        "scheduled_departure_s": 1794886020
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_135250_L..N21R",
+    "arrival_change_s": 0.0,
+    "departure_change_s": 71.23885440826416,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_135250_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794886464.073129,
+        "leg_departure_s": 1794886421.2388544,
+        "scheduled_departure_s": 1794886350
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_135250_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794886407.0321853,
+        "leg_departure_s": 1794886350.0,
+        "scheduled_departure_s": 1794886350
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_136150_L..N21R",
+    "arrival_change_s": -28.34259271621704,
+    "departure_change_s": 2.0529513359069824,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_136150_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794886965.581036,
+        "leg_departure_s": 1794886909.0800886,
+        "scheduled_departure_s": 1794886890
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_136150_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794886992.4278803,
+        "leg_departure_s": 1794886907.0271373,
+        "scheduled_departure_s": 1794886890
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_139250_L..N21R",
+    "arrival_change_s": 0.0,
+    "departure_change_s": 2.0529513359069824,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_139250_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794888855.581036,
+        "leg_departure_s": 1794888799.0800886,
+        "scheduled_departure_s": 1794888750
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_139250_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794888882.4278803,
+        "leg_departure_s": 1794888797.0271373,
+        "scheduled_departure_s": 1794888750
+      }
+    }
+  },
+  {
+    "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_143450_L..N21R",
+    "arrival_change_s": -28.34259271621704,
+    "departure_change_s": 64.62205028533936,
+    "first_divergence": {
+      "after": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_143450_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794891391.1229978,
+        "leg_departure_s": 1794891334.6220503,
+        "scheduled_departure_s": 1794891270
+      },
+      "before": {
+        "instance_id": "2026-11-16|BFA26GEN-L054-Weekday-00_143450_L..N21R",
+        "stop_id": "L28N",
+        "arrival_s": 1794891355.400743,
+        "leg_departure_s": 1794891270.0,
+        "scheduled_departure_s": 1794891270
+      }
+    }
+  }
+]

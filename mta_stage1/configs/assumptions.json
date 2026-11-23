@@ -1,0 +1,315 @@
+{
+  "L_fleet_plan": "l_fleet_plan.json",
+  "L_movement_rules": "../data/l_movement_rules.json",
+  "L_operating_profile": "l_operating_assumptions.json",
+  "L_profile_rule": "Use the L-specific profile and l_review tables for development values. Generic unresolved entries still apply to the expanded simulation. This does not enable unresolved movements or replace timetable simulation checks.",
+  "fleet": "L has a synthetic fixed 25-vehicle assignment to all requested November-feed duties, plus Sunday warm-up and initial positions. Expanded fleet is unresolved. Actual late reuse, storage and conflicts require Stage 2 execution checks.",
+  "parameter_errors": [
+    {
+      "errors": [
+        "unresolved parameter"
+      ],
+      "name": "length",
+      "scope": "expanded_per_vehicle_class"
+    },
+    {
+      "errors": [
+        "unresolved parameter"
+      ],
+      "name": "capacity",
+      "scope": "expanded_per_vehicle_class"
+    },
+    {
+      "errors": [
+        "unresolved parameter"
+      ],
+      "name": "car_count",
+      "scope": "expanded_per_vehicle_class"
+    },
+    {
+      "errors": [
+        "unresolved parameter"
+      ],
+      "name": "acceleration",
+      "scope": "expanded_per_vehicle_class"
+    },
+    {
+      "errors": [
+        "unresolved parameter"
+      ],
+      "name": "braking",
+      "scope": "expanded_per_vehicle_class"
+    },
+    {
+      "errors": [
+        "unresolved parameter"
+      ],
+      "name": "boarding_rate",
+      "scope": "expanded_per_vehicle_class"
+    },
+    {
+      "errors": [
+        "unresolved parameter"
+      ],
+      "name": "alighting_rate",
+      "scope": "expanded_per_vehicle_class"
+    },
+    {
+      "errors": [
+        "unresolved parameter"
+      ],
+      "name": "section_speed_limit",
+      "scope": "each_applicable_section_or_station"
+    },
+    {
+      "errors": [
+        "unresolved parameter"
+      ],
+      "name": "protection_margin",
+      "scope": "each_applicable_section_or_station"
+    },
+    {
+      "errors": [
+        "unresolved parameter"
+      ],
+      "name": "platform_length",
+      "scope": "each_applicable_section_or_station"
+    },
+    {
+      "errors": [
+        "unresolved parameter"
+      ],
+      "name": "minimum_stop_time",
+      "scope": "each_applicable_section_or_station"
+    },
+    {
+      "errors": [
+        "unresolved parameter"
+      ],
+      "name": "terminal_preparation",
+      "scope": "each_applicable_section_or_station"
+    }
+  ],
+  "parameters": [
+    {
+      "high": 155,
+      "low": 145,
+      "name": "length",
+      "scope": "L_vehicle",
+      "source": "Generic L-sized development vehicle; not an R143/R160 specification.",
+      "status": "synthetic_assumption",
+      "unit": "m",
+      "value": 150
+    },
+    {
+      "high": 1600,
+      "low": 1000,
+      "name": "capacity",
+      "scope": "L_vehicle",
+      "source": "Sensitivity range for total train capacity, not a measured load limit.",
+      "status": "synthetic_assumption",
+      "unit": "people",
+      "value": 1200
+    },
+    {
+      "high": 8,
+      "low": 8,
+      "name": "car_count",
+      "scope": "L_vehicle",
+      "source": "Eight-car development train; no physical car assignments inferred.",
+      "status": "synthetic_assumption",
+      "unit": "cars",
+      "value": 8
+    },
+    {
+      "high": 1.2,
+      "low": 0.8,
+      "name": "acceleration",
+      "scope": "L_vehicle",
+      "source": "Level-track constant acceleration approximation.",
+      "status": "synthetic_assumption",
+      "unit": "m/s2",
+      "value": 1
+    },
+    {
+      "high": 1.3,
+      "low": 0.8,
+      "name": "braking",
+      "scope": "L_vehicle",
+      "source": "Service-braking approximation, not emergency braking or CBTC logic.",
+      "status": "synthetic_assumption",
+      "unit": "m/s2",
+      "value": 1.1
+    },
+    {
+      "high": 20,
+      "low": 8,
+      "name": "boarding_rate",
+      "scope": "L_vehicle",
+      "source": "Total across the train; do not multiply by car or door count again.",
+      "status": "synthetic_assumption",
+      "unit": "people/s",
+      "value": 12
+    },
+    {
+      "high": 24,
+      "low": 10,
+      "name": "alighting_rate",
+      "scope": "L_vehicle",
+      "source": "Total across the train; initially sequential alighting then boarding.",
+      "status": "synthetic_assumption",
+      "unit": "people/s",
+      "value": 16
+    },
+    {
+      "high": null,
+      "low": null,
+      "name": "length",
+      "scope": "expanded_per_vehicle_class",
+      "source": null,
+      "status": "unresolved",
+      "unit": "m",
+      "value": null
+    },
+    {
+      "high": null,
+      "low": null,
+      "name": "capacity",
+      "scope": "expanded_per_vehicle_class",
+      "source": null,
+      "status": "unresolved",
+      "unit": "people",
+      "value": null
+    },
+    {
+      "high": null,
+      "low": null,
+      "name": "car_count",
+      "scope": "expanded_per_vehicle_class",
+      "source": null,
+      "status": "unresolved",
+      "unit": "cars",
+      "value": null
+    },
+    {
+      "high": null,
+      "low": null,
+      "name": "acceleration",
+      "scope": "expanded_per_vehicle_class",
+      "source": null,
+      "status": "unresolved",
+      "unit": "m/s2",
+      "value": null
+    },
+    {
+      "high": null,
+      "low": null,
+      "name": "braking",
+      "scope": "expanded_per_vehicle_class",
+      "source": null,
+      "status": "unresolved",
+      "unit": "m/s2",
+      "value": null
+    },
+    {
+      "high": null,
+      "low": null,
+      "name": "boarding_rate",
+      "scope": "expanded_per_vehicle_class",
+      "source": null,
+      "status": "unresolved",
+      "unit": "people/s",
+      "value": null
+    },
+    {
+      "high": null,
+      "low": null,
+      "name": "alighting_rate",
+      "scope": "expanded_per_vehicle_class",
+      "source": null,
+      "status": "unresolved",
+      "unit": "people/s",
+      "value": null
+    },
+    {
+      "high": null,
+      "low": null,
+      "name": "section_speed_limit",
+      "scope": "each_applicable_section_or_station",
+      "source": null,
+      "status": "unresolved",
+      "unit": "m/s",
+      "value": null
+    },
+    {
+      "high": null,
+      "low": null,
+      "name": "protection_margin",
+      "scope": "each_applicable_section_or_station",
+      "source": null,
+      "status": "unresolved",
+      "unit": "m",
+      "value": null
+    },
+    {
+      "high": null,
+      "low": null,
+      "name": "platform_length",
+      "scope": "each_applicable_section_or_station",
+      "source": null,
+      "status": "unresolved",
+      "unit": "m",
+      "value": null
+    },
+    {
+      "high": null,
+      "low": null,
+      "name": "minimum_stop_time",
+      "scope": "each_applicable_section_or_station",
+      "source": null,
+      "status": "unresolved",
+      "unit": "s",
+      "value": null
+    },
+    {
+      "high": null,
+      "low": null,
+      "name": "terminal_preparation",
+      "scope": "each_applicable_section_or_station",
+      "source": null,
+      "status": "unresolved",
+      "unit": "s",
+      "value": null
+    },
+    {
+      "high": 0.8,
+      "low": 0.2,
+      "name": "nominal_origin_capacity_fraction",
+      "scope": "passenger_demand",
+      "source": "Optional synthetic stress test only; base demand now has official October estimates",
+      "status": "synthetic_assumption",
+      "unit": "fraction",
+      "value": 0.5
+    },
+    {
+      "high": 2,
+      "low": 1,
+      "name": "GTFS_minimum_multiplier",
+      "scope": "walking",
+      "source": "Stage 1 proposed sensitivity settings, not measured walks",
+      "status": "synthetic_assumption",
+      "unit": "multiplier",
+      "value": 1.5
+    }
+  ],
+  "passengers": {
+    "capacity_rule": "Preserve the same arrival demand for every controller. Train capacity limits boarding, not the number of passengers generated.",
+    "generation_rule": "Use October 2026 origin/destination averages by weekday and hour as the empirical demand input. Choose feasible itineraries in a separate declared model; station-complex totals are not L-only boardings. Do not force the previous 50/50 direct/transfer split. The old capacity-scaled demand remains an optional synthetic stress test only.",
+    "measurement_limit": "MTA estimates destinations from later fare entries; routes and transfer walks are not observed. This download covers pairs touching L complexes, not the full expanded system.",
+    "seed": 20261121,
+    "status": "official_estimated_demand_available_not_yet_assigned_to_routes",
+    "walking_rule": "Use the low/base/high times in direct_l_transfers as three separate deterministic sensitivity settings initially. These substitute for missing measurements; GTFS minimum is not measured walking time. Do not add minimum transfer time again after the modeled walk."
+  },
+  "status": "incomplete_do_not_simulate",
+  "track_rule": "Raw geometry candidates remain unapproved. L research movements are explicitly enumerated in l_research_movements and labeled as assumed operating permissions; only those paths and their protection rules may be used. No passenger transfer creates a train connection."
+}

@@ -1,0 +1,5 @@
+minimum_stop_s,failing_intervals,affected_templates,max_shortfall_s
+5,0,0,0.0
+10,0,0,0.0
+15,1151,1151,0.5655805038101249
+20,4732,1498,5.565580503810125

@@ -1,0 +1,42 @@
+{
+  "L_operating_input_definition_complete": true,
+  "L_simulator_verified": false,
+  "completion_checks": {
+    "all_five_patterns_have_prescribed_movement_rules": true,
+    "all_terminal_variants_fit_published_intervals": false,
+    "assumptions_distinguished_from_NYCT_permissions": true,
+    "east105_starts_require_empty_positioning": true,
+    "finite_fleet_assigned_to_every_requested_trip": true,
+    "initial_25_vehicles_have_distinct_fitting_positions": true,
+    "joint_terminal_yard_and_mainline_timing_simulated": false,
+    "movement_endpoint_continuity_and_junction_angles_checked": true,
+    "myrtle_reversal_has_full_train_clearance": true,
+    "nominal_timetable_performance_verified": false,
+    "nominal_vehicle_duties_do_not_overlap": true,
+    "terminal_berth_arrival_departure_paths_connected": true
+  },
+  "evaluation_duties": 14748,
+  "fixed_fleet_size": 25,
+  "full_Stage1_complete": false,
+  "maximum_terminal_variant_shortfall_s": 28.53025015366468,
+  "numbered_yard_berths": 20,
+  "positioning_links": {
+    "east105_position_from_assigned_berth": 487,
+    "myrtle_continue_empty_to_canarsie": 38,
+    "myrtle_reverse": 171,
+    "myrtle_to_east105": 18,
+    "same_terminal_berth_reverse": 14455
+  },
+  "remaining_stage2_checks": [
+    "Execute setup and warm-up without overlap or inaccessible storage; verify readiness at scoring start.",
+    "Check the full train footprint, terminal berth selection, switch conflicts, yard ladder access and rear clearance.",
+    "Run all duties with the fixed 25 trains; measure lateness and queues. Revise the development fleet if evidence requires, not during final policy comparisons.",
+    "Verify long storage gaps, final storage, delayed reuse and no vehicles appearing/disappearing."
+  ],
+  "research_movement_paths": 96,
+  "simulation_ready": false,
+  "terminal_variant_checks": 5876,
+  "terminal_variant_interval_failures": 2201,
+  "vehicle_links": 15169,
+  "warmup_duties": 446
+}

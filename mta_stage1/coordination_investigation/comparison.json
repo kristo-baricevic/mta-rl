@@ -1,0 +1,92 @@
+{
+  "base_10mph": {
+    "before": {
+      "requested": 554,
+      "completed": 554,
+      "departures_within_one_minute": 522,
+      "departures_within_five_minutes": 553,
+      "mean_departure_delay_s": 8.935295205253986,
+      "max_departure_delay_s": 324.7347745895386,
+      "no_positive_delay": 384,
+      "within_30_seconds": 518,
+      "within_one_minute": 535,
+      "within_five_minutes": 554,
+      "mean_delay_s": 12.649076929161264,
+      "median_delay_s": 0.0,
+      "p95_delay_s": 52.6328341960907,
+      "max_delay_s": 277.55865359306335
+    },
+    "after": {
+      "requested": 554,
+      "completed": 554,
+      "departures_within_one_minute": 541,
+      "departures_within_five_minutes": 554,
+      "mean_departure_delay_s": 6.885472868754115,
+      "max_departure_delay_s": 118.5271782875061,
+      "no_positive_delay": 345,
+      "within_30_seconds": 527,
+      "within_one_minute": 545,
+      "within_five_minutes": 554,
+      "mean_delay_s": 12.329702776261616,
+      "median_delay_s": 0.0,
+      "p95_delay_s": 29.899279832839966,
+      "max_delay_s": 157.70567560195923
+    },
+    "trips_improved": 121,
+    "trips_worsened": 146,
+    "trips_unchanged": 287,
+    "largest_improvement_s": 249.0284035205841,
+    "largest_worsening_s": 100.68724727630615,
+    "requested_trips_and_assignments_unchanged": true,
+    "changed_existing_runtime_files": [
+      "scripts/physical_core.py",
+      "scripts/run_physical_baseline.py"
+    ],
+    "checked_platform_claims": 35
+  },
+  "comparison_15mph": {
+    "before": {
+      "requested": 554,
+      "completed": 554,
+      "departures_within_one_minute": 528,
+      "departures_within_five_minutes": 553,
+      "mean_departure_delay_s": 6.825481025750887,
+      "max_departure_delay_s": 319.96015906333923,
+      "no_positive_delay": 351,
+      "within_30_seconds": 532,
+      "within_one_minute": 544,
+      "within_five_minutes": 554,
+      "mean_delay_s": 6.670899142857493,
+      "median_delay_s": 0.0,
+      "p95_delay_s": 11.772942543029785,
+      "max_delay_s": 259.48045563697815
+    },
+    "after": {
+      "requested": 554,
+      "completed": 554,
+      "departures_within_one_minute": 542,
+      "departures_within_five_minutes": 554,
+      "mean_departure_delay_s": 4.244289198076682,
+      "max_departure_delay_s": 110.49841403961182,
+      "no_positive_delay": 355,
+      "within_30_seconds": 533,
+      "within_one_minute": 546,
+      "within_five_minutes": 554,
+      "mean_delay_s": 5.369072285369845,
+      "median_delay_s": 0.0,
+      "p95_delay_s": 11.772942543029785,
+      "max_delay_s": 133.57933831214905
+    },
+    "trips_improved": 16,
+    "trips_worsened": 9,
+    "trips_unchanged": 529,
+    "largest_improvement_s": 259.48045563697815,
+    "largest_worsening_s": 99.77568459510803,
+    "requested_trips_and_assignments_unchanged": true,
+    "changed_existing_runtime_files": [
+      "scripts/physical_core.py",
+      "scripts/run_physical_baseline.py"
+    ],
+    "checked_platform_claims": 35
+  }
+}

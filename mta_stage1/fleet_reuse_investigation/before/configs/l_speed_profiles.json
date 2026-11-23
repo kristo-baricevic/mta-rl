@@ -1,0 +1,22 @@
+{
+  "base_10mph": {
+    "comparison_scope": "Only crossover speed changes; geometry, train length, fleet, storage speed and preparation are held fixed.",
+    "crossover_speed_m_s": 4.4704,
+    "crossover_speed_mph": 10,
+    "movements": "l_research_movements.parquet",
+    "status": "User-approved provisional assumption informed by the 2016 general switch rule; current local exceptions unverified.",
+    "storage_speed_m_s": 5.0,
+    "terminal_preparation_s": 120,
+    "verified_local_speed": false
+  },
+  "comparison_15mph": {
+    "comparison_scope": "Only crossover speed changes; geometry, train length, fleet, storage speed and preparation are held fixed.",
+    "crossover_speed_m_s": 6.7056,
+    "crossover_speed_mph": 15,
+    "movements": "l_research_movements_15mph.parquet",
+    "status": "User-approved hypothetical comparison; not a verified permitted speed.",
+    "storage_speed_m_s": 5.0,
+    "terminal_preparation_s": 120,
+    "verified_local_speed": false
+  }
+}

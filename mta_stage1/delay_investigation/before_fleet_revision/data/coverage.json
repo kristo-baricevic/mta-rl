@@ -1,0 +1,380 @@
+{
+  "all_service_patterns": 224,
+  "development_dates": [
+    "2026-11-16",
+    "2026-12-13"
+  ],
+  "direct_l_connected_services": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "A",
+    "C",
+    "E",
+    "F",
+    "G",
+    "J",
+    "M",
+    "N",
+    "Q",
+    "R",
+    "W",
+    "Z"
+  ],
+  "directed_transfer_links": 20,
+  "final_test_dates": "not selected; this window is inspected development data",
+  "l_direction_counts": {
+    "0": 24,
+    "1": 24
+  },
+  "l_station_count": 24,
+  "services": {
+    "1": {
+      "calendar_service_ids": [
+        "Saturday",
+        "Sunday",
+        "Weekday"
+      ],
+      "direction_ids": [
+        "0",
+        "1"
+      ],
+      "patterns": 9,
+      "physical_paths_reviewed": false,
+      "source_route_ids": [
+        "1"
+      ],
+      "stations": 38,
+      "trip_templates": 1142
+    },
+    "2": {
+      "calendar_service_ids": [
+        "Saturday",
+        "Sunday",
+        "Weekday"
+      ],
+      "direction_ids": [
+        "0",
+        "1"
+      ],
+      "patterns": 15,
+      "physical_paths_reviewed": false,
+      "source_route_ids": [
+        "2"
+      ],
+      "stations": 71,
+      "trip_templates": 848
+    },
+    "3": {
+      "calendar_service_ids": [
+        "Saturday",
+        "Sunday",
+        "Weekday"
+      ],
+      "direction_ids": [
+        "0",
+        "1"
+      ],
+      "patterns": 7,
+      "physical_paths_reviewed": false,
+      "source_route_ids": [
+        "3"
+      ],
+      "stations": 34,
+      "trip_templates": 763
+    },
+    "4": {
+      "calendar_service_ids": [
+        "Saturday",
+        "Sunday",
+        "Weekday"
+      ],
+      "direction_ids": [
+        "0",
+        "1"
+      ],
+      "patterns": 22,
+      "physical_paths_reviewed": false,
+      "source_route_ids": [
+        "4"
+      ],
+      "stations": 54,
+      "trip_templates": 902
+    },
+    "5": {
+      "calendar_service_ids": [
+        "Saturday",
+        "Sunday",
+        "Weekday"
+      ],
+      "direction_ids": [
+        "0",
+        "1"
+      ],
+      "patterns": 37,
+      "physical_paths_reviewed": false,
+      "source_route_ids": [
+        "5"
+      ],
+      "stations": 55,
+      "trip_templates": 801
+    },
+    "6": {
+      "calendar_service_ids": [
+        "Saturday",
+        "Sunday",
+        "Weekday"
+      ],
+      "direction_ids": [
+        "0",
+        "1"
+      ],
+      "patterns": 9,
+      "physical_paths_reviewed": false,
+      "source_route_ids": [
+        "6",
+        "6X"
+      ],
+      "stations": 38,
+      "trip_templates": 1210
+    },
+    "A": {
+      "calendar_service_ids": [
+        "Saturday",
+        "Sunday",
+        "Weekday"
+      ],
+      "direction_ids": [
+        "0",
+        "1"
+      ],
+      "patterns": 25,
+      "physical_paths_reviewed": false,
+      "source_route_ids": [
+        "A"
+      ],
+      "stations": 66,
+      "trip_templates": 940
+    },
+    "C": {
+      "calendar_service_ids": [
+        "Saturday",
+        "Sunday",
+        "Weekday"
+      ],
+      "direction_ids": [
+        "0",
+        "1"
+      ],
+      "patterns": 3,
+      "physical_paths_reviewed": false,
+      "source_route_ids": [
+        "C"
+      ],
+      "stations": 40,
+      "trip_templates": 534
+    },
+    "E": {
+      "calendar_service_ids": [
+        "Saturday",
+        "Sunday",
+        "Weekday"
+      ],
+      "direction_ids": [
+        "0",
+        "1"
+      ],
+      "patterns": 11,
+      "physical_paths_reviewed": false,
+      "source_route_ids": [
+        "E"
+      ],
+      "stations": 36,
+      "trip_templates": 830
+    },
+    "F": {
+      "calendar_service_ids": [
+        "Saturday",
+        "Sunday",
+        "Weekday"
+      ],
+      "direction_ids": [
+        "0",
+        "1"
+      ],
+      "patterns": 17,
+      "physical_paths_reviewed": false,
+      "source_route_ids": [
+        "F",
+        "FX"
+      ],
+      "stations": 59,
+      "trip_templates": 810
+    },
+    "G": {
+      "calendar_service_ids": [
+        "Saturday",
+        "Sunday",
+        "Weekday"
+      ],
+      "direction_ids": [
+        "0",
+        "1"
+      ],
+      "patterns": 5,
+      "physical_paths_reviewed": false,
+      "source_route_ids": [
+        "G"
+      ],
+      "stations": 21,
+      "trip_templates": 814
+    },
+    "J": {
+      "calendar_service_ids": [
+        "Saturday",
+        "Sunday",
+        "Weekday"
+      ],
+      "direction_ids": [
+        "0",
+        "1"
+      ],
+      "patterns": 10,
+      "physical_paths_reviewed": false,
+      "source_route_ids": [
+        "J"
+      ],
+      "stations": 30,
+      "trip_templates": 777
+    },
+    "L": {
+      "calendar_service_ids": [
+        "Saturday",
+        "Sunday",
+        "Weekday"
+      ],
+      "direction_ids": [
+        "0",
+        "1"
+      ],
+      "patterns": 5,
+      "physical_paths_reviewed": false,
+      "source_route_ids": [
+        "L"
+      ],
+      "stations": 24,
+      "trip_templates": 1498
+    },
+    "M": {
+      "calendar_service_ids": [
+        "Saturday",
+        "Sunday",
+        "Weekday"
+      ],
+      "direction_ids": [
+        "0",
+        "1"
+      ],
+      "patterns": 10,
+      "physical_paths_reviewed": false,
+      "source_route_ids": [
+        "M"
+      ],
+      "stations": 36,
+      "trip_templates": 804
+    },
+    "N": {
+      "calendar_service_ids": [
+        "Saturday",
+        "Sunday",
+        "Weekday"
+      ],
+      "direction_ids": [
+        "0",
+        "1"
+      ],
+      "patterns": 14,
+      "physical_paths_reviewed": false,
+      "source_route_ids": [
+        "N"
+      ],
+      "stations": 50,
+      "trip_templates": 717
+    },
+    "Q": {
+      "calendar_service_ids": [
+        "Saturday",
+        "Sunday",
+        "Weekday"
+      ],
+      "direction_ids": [
+        "0",
+        "1"
+      ],
+      "patterns": 9,
+      "physical_paths_reviewed": false,
+      "source_route_ids": [
+        "Q"
+      ],
+      "stations": 34,
+      "trip_templates": 859
+    },
+    "R": {
+      "calendar_service_ids": [
+        "Saturday",
+        "Sunday",
+        "Weekday"
+      ],
+      "direction_ids": [
+        "0",
+        "1"
+      ],
+      "patterns": 9,
+      "physical_paths_reviewed": false,
+      "source_route_ids": [
+        "R"
+      ],
+      "stations": 52,
+      "trip_templates": 735
+    },
+    "W": {
+      "calendar_service_ids": [
+        "Weekday"
+      ],
+      "direction_ids": [
+        "0",
+        "1"
+      ],
+      "patterns": 5,
+      "physical_paths_reviewed": false,
+      "source_route_ids": [
+        "W"
+      ],
+      "stations": 47,
+      "trip_templates": 187
+    },
+    "Z": {
+      "calendar_service_ids": [
+        "Weekday"
+      ],
+      "direction_ids": [
+        "0",
+        "1"
+      ],
+      "patterns": 2,
+      "physical_paths_reviewed": false,
+      "source_route_ids": [
+        "Z"
+      ],
+      "stations": 21,
+      "trip_templates": 12
+    }
+  },
+  "source_trip_templates_total": 20310,
+  "stop_time_rows": 484615,
+  "trip_instances_28day": 159141,
+  "trip_templates": 15183
+}

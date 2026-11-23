@@ -1,0 +1,120 @@
+{
+  "additional_yard_reversal_s": 60,
+  "assumption_ranges": {
+    "additional_yard_reversal_s": [
+      30,
+      60,
+      120
+    ],
+    "buffer_clearance_m": [
+      5,
+      5,
+      10
+    ],
+    "crossover_speed_m_s": [
+      4.4704,
+      6.7056
+    ],
+    "yard_clearance_m": [
+      5,
+      10,
+      15
+    ]
+  },
+  "buffer_clearance_m": 5,
+  "crossover_speed_m_s": 4.4704,
+  "dispatch_rule": "No RL route choice. Follow the assigned trip and the selected physical berth path. If a train is late, its next assigned trip waits; never borrow an extra train automatically.",
+  "evidence_status": "explicit_research_rules_not_verified_NYCT_permissions",
+  "initialization_rule": "Fixed fleet exists before warm-up. Remote storage trains transfer to Canarsie during the Sunday warm-up, before Monday Myrtle short turns begin. Reserve the same resources as other trains. Do not reset vehicles or queues at the November 16 scoring boundary.",
+  "mainline_clearance_m": 25,
+  "mainline_speed_m_s": 20,
+  "myrtle_initial_storage_positions": 2,
+  "myrtle_service_relay_positions": 1,
+  "numbered_yard_berths": 20,
+  "permitted_train_length_range_m": [
+    145,
+    155
+  ],
+  "preparation_accounting": "Count each preparation pause once. The same-terminal fleet allowance and the departure-path pause describe the same 120 seconds before published departure; do not add them together. Yard arrival followed by a passenger departure needs its final terminal preparation as recorded in the departure path.",
+  "resource_rule": "For each local shunt, reserve its switch zones together with an exit space that fits the whole train before entering; wait at the current protected position if unavailable. Release each zone after the rear clears plus margin. Long empty mainline runs use rolling protection and request the next terminal berth only on its approach; never lock both distant terminals for the whole journey. A waiting train retains its occupied track footprint. Empty trains obey the same mainline protection as passenger trains.",
+  "same_track_and_ladder_conflicts": "Track portions occupied by train bodies are exclusive. Passing a branch requires its conflicting straight and diverging routes to be free, including branches on numbered yard tracks. Parked trains must fit beyond the last branch.",
+  "sensitivity_rule": "Regenerate movements, clearances and fleet feasibility for changed parameters. Base-profile checks do not certify all combinations of sensitivity values.",
+  "speed_rule": "Provisional 10 mph (4.4704 m/s) on crossover connectors; hypothetical comparison 15 mph (6.7056 m/s). Storage pieces retain the separate 5 m/s assumption; straight mainline 20 m/s. The lower limit applies where restrictions overlap. Slow regions extend 77.5 m on each side for whole-train clearance. Current local permissions, terminal approach profile and brake-test timing remain unverified. See l_speed_profiles.json.",
+  "storage_policy": "Prefer a numbered yard berth for Canarsie waits above 1000 seconds; otherwise use a terminal berth. If full, wait on the approach under train protection. Never create a slot or vehicle. Request put-in early enough for its complete movement and terminal preparation.",
+  "storage_speed_m_s": 5,
+  "switch_conflict_groups": {
+    "8av_throat": {
+      "capacity": 1,
+      "mainline_intervals_m": {
+        "BMT-Q-1::part0": [
+          170,
+          340
+        ],
+        "BMT-Q-2::part0": [
+          170,
+          340
+        ]
+      },
+      "parts": [
+        "BMT-Q-Q11A_Q11B_s115::part0",
+        "BMT-Q-Q13B_Q13A_s115::part0",
+        "BMT-Q-Q17B_Q17A_s115::part0"
+      ]
+    },
+    "canarsie_throat": {
+      "capacity": 1,
+      "mainline_intervals_m": {
+        "BMT-Q-1::part0": [
+          15980,
+          16300
+        ],
+        "BMT-Q-2::part0": [
+          15980,
+          16300
+        ]
+      },
+      "parts": [
+        "BMT-Q-Q841A_Q841B_N138::part0",
+        "BMT-Q-Q843B_Q843A_N138::part0",
+        "BMT-AY-Q821A_Q821B::part0",
+        "BMT-AY-Q823B_Q823A::part0"
+      ]
+    },
+    "myrtle_throat": {
+      "capacity": 1,
+      "mainline_intervals_m": {
+        "BMT-Q-1::part0": [
+          9830,
+          9950
+        ],
+        "BMT-Q-2::part0": [
+          9830,
+          9950
+        ],
+        "BMT-Q-3/4::part1": [
+          0,
+          72.25728427038405
+        ]
+      },
+      "parts": [
+        "BMT-Q-Q317B_Q317A_s128::part0"
+      ]
+    },
+    "yard_access": {
+      "capacity": 1,
+      "mainline_intervals_m": {},
+      "parts": [
+        "BMT-AY-Y3::part0"
+      ]
+    }
+  },
+  "terminal_berths": {
+    "L01": 2,
+    "L29": 2
+  },
+  "terminal_policy": "Reserve a free arrival berth before entering. Arrive and reverse in that same berth; use its matching departure path. Passenger direction N/S is not a physical terminal track assignment.",
+  "terminal_preparation_s": 120,
+  "train_length_m": 150,
+  "yard_clearance_m": 10,
+  "yard_tail_parking_allowed": false
+}

@@ -1,0 +1,21 @@
+from_station,to_station,from_name,to_name,from_services,to_services,transfer_type,source_min_transfer_s,walking_low_s,walking_base_s,walking_high_s,walking_status,link_kind,train_movement_allowed,source
+132,L02,14 St,6 Av,"['1', '2', '3']",['L'],2,180,180,270.0,360,synthetic_assumption_not_measured,passenger_only,False,regular_gtfs.zip/transfers.txt
+254,L26,Junius St,Livonia Av,"['2', '3', '4', '5']",['L'],2,300,300,450.0,600,synthetic_assumption_not_measured,passenger_only,False,regular_gtfs.zip/transfers.txt
+635,L03,14 St-Union Sq,14 St-Union Sq,"['4', '5', '6']",['L'],2,180,180,270.0,360,synthetic_assumption_not_measured,passenger_only,False,regular_gtfs.zip/transfers.txt
+A31,L01,14 St,8 Av,"['A', 'C', 'E']",['L'],2,90,90,135.0,180,synthetic_assumption_not_measured,passenger_only,False,regular_gtfs.zip/transfers.txt
+A51,L22,Broadway Junction,Broadway Junction,"['A', 'C']",['L'],2,180,180,270.0,360,synthetic_assumption_not_measured,passenger_only,False,regular_gtfs.zip/transfers.txt
+D19,L02,14 St,6 Av,"['F', 'M']",['L'],2,180,180,270.0,360,synthetic_assumption_not_measured,passenger_only,False,regular_gtfs.zip/transfers.txt
+G29,L10,Metropolitan Av,Lorimer St,['G'],['L'],2,180,180,270.0,360,synthetic_assumption_not_measured,passenger_only,False,regular_gtfs.zip/transfers.txt
+J27,L22,Broadway Junction,Broadway Junction,"['J', 'Z']",['L'],2,180,180,270.0,360,synthetic_assumption_not_measured,passenger_only,False,regular_gtfs.zip/transfers.txt
+L01,A31,8 Av,14 St,['L'],"['A', 'C', 'E']",2,90,90,135.0,180,synthetic_assumption_not_measured,passenger_only,False,regular_gtfs.zip/transfers.txt
+L02,132,6 Av,14 St,['L'],"['1', '2', '3']",2,180,180,270.0,360,synthetic_assumption_not_measured,passenger_only,False,regular_gtfs.zip/transfers.txt
+L02,D19,6 Av,14 St,['L'],"['F', 'M']",2,180,180,270.0,360,synthetic_assumption_not_measured,passenger_only,False,regular_gtfs.zip/transfers.txt
+L03,635,14 St-Union Sq,14 St-Union Sq,['L'],"['4', '5', '6']",2,180,180,270.0,360,synthetic_assumption_not_measured,passenger_only,False,regular_gtfs.zip/transfers.txt
+L03,R20,14 St-Union Sq,14 St-Union Sq,['L'],"['N', 'Q', 'R', 'W']",2,180,180,270.0,360,synthetic_assumption_not_measured,passenger_only,False,regular_gtfs.zip/transfers.txt
+L10,G29,Lorimer St,Metropolitan Av,['L'],['G'],2,180,180,270.0,360,synthetic_assumption_not_measured,passenger_only,False,regular_gtfs.zip/transfers.txt
+L17,M08,Myrtle-Wyckoff Avs,Myrtle-Wyckoff Avs,['L'],['M'],2,180,180,270.0,360,synthetic_assumption_not_measured,passenger_only,False,regular_gtfs.zip/transfers.txt
+L22,A51,Broadway Junction,Broadway Junction,['L'],"['A', 'C']",2,180,180,270.0,360,synthetic_assumption_not_measured,passenger_only,False,regular_gtfs.zip/transfers.txt
+L22,J27,Broadway Junction,Broadway Junction,['L'],"['J', 'Z']",2,180,180,270.0,360,synthetic_assumption_not_measured,passenger_only,False,regular_gtfs.zip/transfers.txt
+L26,254,Livonia Av,Junius St,['L'],"['2', '3', '4', '5']",2,300,300,450.0,600,synthetic_assumption_not_measured,passenger_only,False,regular_gtfs.zip/transfers.txt
+M08,L17,Myrtle-Wyckoff Avs,Myrtle-Wyckoff Avs,['M'],['L'],2,180,180,270.0,360,synthetic_assumption_not_measured,passenger_only,False,regular_gtfs.zip/transfers.txt
+R20,L03,14 St-Union Sq,14 St-Union Sq,"['N', 'Q', 'R', 'W']",['L'],2,180,180,270.0,360,synthetic_assumption_not_measured,passenger_only,False,regular_gtfs.zip/transfers.txt

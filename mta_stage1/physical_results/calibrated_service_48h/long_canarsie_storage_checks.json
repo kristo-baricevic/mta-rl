@@ -1,0 +1,425 @@
+[
+  {
+    "actual_gap_s": 29763.99780201912,
+    "next_instance": "2026-11-17|BFA26GEN-L054-Weekday-00_041750_L..N22R",
+    "observed_yard_wait_s": 29376.62670826912,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 29730,
+    "previous_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_132450_L..S21R",
+    "vehicle_id": "L001"
+  },
+  {
+    "actual_gap_s": 48633.99780201912,
+    "next_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_046000_L..N21R",
+    "observed_yard_wait_s": 48028.26009392738,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 48600,
+    "previous_instance": "2026-11-15|BFA26GEN-L028-Sunday-00_105200_L..S21R",
+    "vehicle_id": "L002"
+  },
+  {
+    "actual_gap_s": 18303.99780201912,
+    "next_instance": "2026-11-17|BFA26GEN-L054-Weekday-00_033500_L..N21R",
+    "observed_yard_wait_s": 17696.602966308594,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 18270,
+    "previous_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_143000_L..S21R",
+    "vehicle_id": "L002"
+  },
+  {
+    "actual_gap_s": 12136.961732387543,
+    "next_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_030850_L..N21R",
+    "observed_yard_wait_s": 11543.395332336426,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 12090,
+    "previous_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_006650_L..S21R",
+    "vehicle_id": "L003"
+  },
+  {
+    "actual_gap_s": 24282.43605041504,
+    "next_instance": "2026-11-17|BFA26GEN-L054-Weekday-00_101500_L..N21R",
+    "observed_yard_wait_s": 23541.01704454422,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 24240,
+    "previous_instance": "2026-11-17|BFA26GEN-L054-Weekday-00_057100_L..S21R",
+    "vehicle_id": "L003"
+  },
+  {
+    "actual_gap_s": 33976.96173238754,
+    "next_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_041750_L..N22R",
+    "observed_yard_wait_s": 33499.11725139618,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 33930,
+    "previous_instance": "2026-11-15|BFA26GEN-L028-Sunday-00_125500_L..S21R",
+    "vehicle_id": "L004"
+  },
+  {
+    "actual_gap_s": 32763.99780201912,
+    "next_instance": "2026-11-17|BFA26GEN-L054-Weekday-00_044150_L..N22R",
+    "observed_yard_wait_s": 32286.17019534111,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 32730,
+    "previous_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_129850_L..S21R",
+    "vehicle_id": "L004"
+  },
+  {
+    "actual_gap_s": 16846.961732387543,
+    "next_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_033050_L..N22R",
+    "observed_yard_wait_s": 16425.059770584106,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 16800,
+    "previous_instance": "2026-11-15|BFA26GEN-L028-Sunday-00_145000_L..S21R",
+    "vehicle_id": "L005"
+  },
+  {
+    "actual_gap_s": 22842.43605041504,
+    "next_instance": "2026-11-17|BFA26GEN-L054-Weekday-00_035450_L..N22R",
+    "observed_yard_wait_s": 22420.600016117096,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 22800,
+    "previous_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_137450_L..S21R",
+    "vehicle_id": "L005"
+  },
+  {
+    "actual_gap_s": 26566.961732387543,
+    "next_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_036650_L..N22R",
+    "observed_yard_wait_s": 26175.666685581207,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 26520,
+    "previous_instance": "2026-11-15|BFA26GEN-L028-Sunday-00_132700_L..S21R",
+    "vehicle_id": "L007"
+  },
+  {
+    "actual_gap_s": 18166.961732387543,
+    "next_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_099900_L..N22R",
+    "observed_yard_wait_s": 17754.14935016632,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 18120,
+    "previous_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_065850_L..S21R",
+    "vehicle_id": "L007"
+  },
+  {
+    "actual_gap_s": 45213.99780201912,
+    "next_instance": "2026-11-17|BFA26GEN-L054-Weekday-00_047150_L..N21R",
+    "observed_yard_wait_s": 44518.26009392738,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 45180,
+    "previous_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_112100_L..S21R",
+    "vehicle_id": "L007"
+  },
+  {
+    "actual_gap_s": 31083.99780201912,
+    "next_instance": "2026-11-17|BFA26GEN-L054-Weekday-00_042950_L..N22R",
+    "observed_yard_wait_s": 30640.35009407997,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 31050,
+    "previous_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_131450_L..S21R",
+    "vehicle_id": "L008"
+  },
+  {
+    "actual_gap_s": 43996.96173238754,
+    "next_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_044150_L..N22R",
+    "observed_yard_wait_s": 43512.157549619675,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 43950,
+    "previous_instance": "2026-11-15|BFA26GEN-L028-Sunday-00_111200_L..S21R",
+    "vehicle_id": "L009"
+  },
+  {
+    "actual_gap_s": 14103.99780201912,
+    "next_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_031750_L..N22R",
+    "observed_yard_wait_s": 13666.408415555954,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 14070,
+    "previous_instance": "2026-11-15|BFA26GEN-L028-Sunday-00_148250_L..S21R",
+    "vehicle_id": "L010"
+  },
+  {
+    "actual_gap_s": 24162.43605041504,
+    "next_instance": "2026-11-17|BFA26GEN-L054-Weekday-00_036650_L..N22R",
+    "observed_yard_wait_s": 23741.140868663788,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 24120,
+    "previous_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_136450_L..S21R",
+    "vehicle_id": "L010"
+  },
+  {
+    "actual_gap_s": 18166.961732387543,
+    "next_instance": "2026-11-17|BFA26GEN-L054-Weekday-00_099900_L..N22R",
+    "observed_yard_wait_s": 17754.14935016632,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 18120,
+    "previous_instance": "2026-11-17|BFA26GEN-L054-Weekday-00_065850_L..S21R",
+    "vehicle_id": "L010"
+  },
+  {
+    "actual_gap_s": 27942.43605041504,
+    "next_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_037850_L..N22R",
+    "observed_yard_wait_s": 27551.412047863007,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 27960,
+    "previous_instance": "2026-11-15|BFA26GEN-L028-Sunday-00_131500_L..S21R",
+    "vehicle_id": "L011"
+  },
+  {
+    "actual_gap_s": 26943.99780201912,
+    "next_instance": "2026-11-17|BFA26GEN-L054-Weekday-00_039050_L..N22R",
+    "observed_yard_wait_s": 26508.085444688797,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 26910,
+    "previous_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_134450_L..S21R",
+    "vehicle_id": "L011"
+  },
+  {
+    "actual_gap_s": 18303.99780201912,
+    "next_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_033500_L..N21R",
+    "observed_yard_wait_s": 17696.896636724472,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 18270,
+    "previous_instance": "2026-11-15|BFA26GEN-L028-Sunday-00_143000_L..S21R",
+    "vehicle_id": "L012"
+  },
+  {
+    "actual_gap_s": 28803.99780201912,
+    "next_instance": "2026-11-17|BFA26GEN-L054-Weekday-00_041150_L..N22R",
+    "observed_yard_wait_s": 28367.680065870285,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 28770,
+    "previous_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_133450_L..S21R",
+    "vehicle_id": "L012"
+  },
+  {
+    "actual_gap_s": 24642.43605041504,
+    "next_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_035450_L..N22R",
+    "observed_yard_wait_s": 24221.140868663788,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 24630,
+    "previous_instance": "2026-11-15|BFA26GEN-L028-Sunday-00_134500_L..S21R",
+    "vehicle_id": "L013"
+  },
+  {
+    "actual_gap_s": 24282.43605041504,
+    "next_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_101500_L..N21R",
+    "observed_yard_wait_s": 23541.01704454422,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 24240,
+    "previous_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_057100_L..S21R",
+    "vehicle_id": "L014"
+  },
+  {
+    "actual_gap_s": 51093.99780201912,
+    "next_instance": "2026-11-17|BFA26GEN-L054-Weekday-00_050400_L..N22R",
+    "observed_yard_wait_s": 50575.3942258358,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 51060,
+    "previous_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_105450_L..S21R",
+    "vehicle_id": "L014"
+  },
+  {
+    "actual_gap_s": 11703.99780201912,
+    "next_instance": "2026-11-17|BFA26GEN-L054-Weekday-00_094700_L..N21R",
+    "observed_yard_wait_s": 11055.565675973892,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 11670,
+    "previous_instance": "2026-11-17|BFA26GEN-L054-Weekday-00_071450_L..S21R",
+    "vehicle_id": "L014"
+  },
+  {
+    "actual_gap_s": 47493.99780201912,
+    "next_instance": "2026-11-17|BFA26GEN-L054-Weekday-00_048550_L..N21R",
+    "observed_yard_wait_s": 46794.78499913216,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 47460,
+    "previous_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_109650_L..S21R",
+    "vehicle_id": "L015"
+  },
+  {
+    "actual_gap_s": 14146.961732387543,
+    "next_instance": "2026-11-17|BFA26GEN-L054-Weekday-00_096700_L..N21R",
+    "observed_yard_wait_s": 13570.63815832138,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 14100,
+    "previous_instance": "2026-11-17|BFA26GEN-L054-Weekday-00_069450_L..S21R",
+    "vehicle_id": "L015"
+  },
+  {
+    "actual_gap_s": 23073.99780201912,
+    "next_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_034700_L..N21R",
+    "observed_yard_wait_s": 22486.456763982773,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 23040,
+    "previous_instance": "2026-11-15|BFA26GEN-L028-Sunday-00_136300_L..S21R",
+    "vehicle_id": "L016"
+  },
+  {
+    "actual_gap_s": 34383.99780201912,
+    "next_instance": "2026-11-17|BFA26GEN-L054-Weekday-00_044800_L..N21R",
+    "observed_yard_wait_s": 33702.78587317467,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 34350,
+    "previous_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_127850_L..S21R",
+    "vehicle_id": "L016"
+  },
+  {
+    "actual_gap_s": 29446.961732387543,
+    "next_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_039050_L..N22R",
+    "observed_yard_wait_s": 28976.447223186493,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 29400,
+    "previous_instance": "2026-11-15|BFA26GEN-L028-Sunday-00_130300_L..S21R",
+    "vehicle_id": "L017"
+  },
+  {
+    "actual_gap_s": 36496.96173238754,
+    "next_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_042950_L..N22R",
+    "observed_yard_wait_s": 36014.93735265732,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 36450,
+    "previous_instance": "2026-11-15|BFA26GEN-L028-Sunday-00_122500_L..S21R",
+    "vehicle_id": "L018"
+  },
+  {
+    "actual_gap_s": 21243.99780201912,
+    "next_instance": "2026-11-17|BFA26GEN-L054-Weekday-00_034700_L..N21R",
+    "observed_yard_wait_s": 20576.896636724472,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 21210,
+    "previous_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_139350_L..S21R",
+    "vehicle_id": "L018"
+  },
+  {
+    "actual_gap_s": 47146.96173238754,
+    "next_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_045400_L..N21R",
+    "observed_yard_wait_s": 46484.459703207016,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 47100,
+    "previous_instance": "2026-11-15|BFA26GEN-L028-Sunday-00_107200_L..S21R",
+    "vehicle_id": "L019"
+  },
+  {
+    "actual_gap_s": 1083.9978020191193,
+    "next_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_063650_L..N21R",
+    "observed_yard_wait_s": 384.77385115623474,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 1050,
+    "previous_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_058050_L..S21R",
+    "vehicle_id": "L019"
+  },
+  {
+    "actual_gap_s": 16233.99780201912,
+    "next_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_098700_L..N21R",
+    "observed_yard_wait_s": 15550.839078187943,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 16200,
+    "previous_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_067850_L..S21R",
+    "vehicle_id": "L019"
+  },
+  {
+    "actual_gap_s": 16846.961732387543,
+    "next_instance": "2026-11-17|BFA26GEN-L054-Weekday-00_033050_L..N22R",
+    "observed_yard_wait_s": 16424.260700702667,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 16800,
+    "previous_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_145000_L..S21R",
+    "vehicle_id": "L019"
+  },
+  {
+    "actual_gap_s": 45586.96173238754,
+    "next_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_044800_L..N21R",
+    "observed_yard_wait_s": 44929.60623550415,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 45540,
+    "previous_instance": "2026-11-15|BFA26GEN-L028-Sunday-00_109200_L..S21R",
+    "vehicle_id": "L020"
+  },
+  {
+    "actual_gap_s": 14133.99780201912,
+    "next_instance": "2026-11-17|BFA26GEN-L054-Weekday-00_031750_L..N22R",
+    "observed_yard_wait_s": 13666.14756655693,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 14100,
+    "previous_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_148200_L..S21R",
+    "vehicle_id": "L020"
+  },
+  {
+    "actual_gap_s": 32103.99780201912,
+    "next_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_041150_L..N22R",
+    "observed_yard_wait_s": 31636.838837862015,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 32070,
+    "previous_instance": "2026-11-15|BFA26GEN-L028-Sunday-00_128000_L..S21R",
+    "vehicle_id": "L021"
+  },
+  {
+    "actual_gap_s": 25482.43605041504,
+    "next_instance": "2026-11-17|BFA26GEN-L054-Weekday-00_037850_L..N22R",
+    "observed_yard_wait_s": 25091.141003608704,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 25500,
+    "previous_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_135450_L..S21R",
+    "vehicle_id": "L022"
+  },
+  {
+    "actual_gap_s": 14146.961732387543,
+    "next_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_096700_L..N21R",
+    "observed_yard_wait_s": 13570.63815832138,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 14100,
+    "previous_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_069450_L..S21R",
+    "vehicle_id": "L023"
+  },
+  {
+    "actual_gap_s": 35956.96173238754,
+    "next_instance": "2026-11-17|BFA26GEN-L054-Weekday-00_045400_L..N21R",
+    "observed_yard_wait_s": 35378.691363334656,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 35910,
+    "previous_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_125850_L..S21R",
+    "vehicle_id": "L023"
+  },
+  {
+    "actual_gap_s": 1083.9978020191193,
+    "next_instance": "2026-11-17|BFA26GEN-L054-Weekday-00_063650_L..N21R",
+    "observed_yard_wait_s": 384.77385115623474,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 1050,
+    "previous_instance": "2026-11-17|BFA26GEN-L054-Weekday-00_058050_L..S21R",
+    "vehicle_id": "L023"
+  },
+  {
+    "actual_gap_s": 16233.99780201912,
+    "next_instance": "2026-11-17|BFA26GEN-L054-Weekday-00_098700_L..N21R",
+    "observed_yard_wait_s": 15550.839078187943,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 16200,
+    "previous_instance": "2026-11-17|BFA26GEN-L054-Weekday-00_067850_L..S21R",
+    "vehicle_id": "L023"
+  },
+  {
+    "actual_gap_s": 11703.99780201912,
+    "next_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_094700_L..N21R",
+    "observed_yard_wait_s": 11055.565675973892,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 11670,
+    "previous_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_071450_L..S21R",
+    "vehicle_id": "L024"
+  },
+  {
+    "actual_gap_s": 12136.961732387543,
+    "next_instance": "2026-11-17|BFA26GEN-L054-Weekday-00_030850_L..N21R",
+    "observed_yard_wait_s": 11543.101664543152,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 12090,
+    "previous_instance": "2026-11-17|BFA26GEN-L054-Weekday-00_006650_L..S21R",
+    "vehicle_id": "L024"
+  },
+  {
+    "actual_gap_s": 37473.99780201912,
+    "next_instance": "2026-11-17|BFA26GEN-L054-Weekday-00_046000_L..N21R",
+    "observed_yard_wait_s": 36815.69254589081,
+    "parked_in_numbered_yard_slot": true,
+    "planned_gap_s": 37440,
+    "previous_instance": "2026-11-16|BFA26GEN-L054-Weekday-00_123850_L..S21R",
+    "vehicle_id": "L025"
+  }
+]

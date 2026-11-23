@@ -1,0 +1,23 @@
+{
+  "arrivals_within_five_minutes_by_finish": 554,
+  "assumptions": "Fixed offline fleet; same paired alternating berth assignments; analytical travel with four speed fractions; 10 s intermediate stops; 120 s terminal preparation counted once. Existing empty-movement allowances retained, bounded below by profile travel times. Initial positioning is a time allowance from setup, NOT an executed movement.",
+  "berth_sequence_start": 2,
+  "completed_by_horizon": 547,
+  "completed_by_two_hour_finish": 554,
+  "days": 1,
+  "delay_carried_between_trips": true,
+  "departures_delayed_over_1s": 0,
+  "evidence_level": "analytical_timing_only_not_physical_simulation",
+  "excluded": "Train conflicts, berth/yard capacity, full train footprints, signal/CBTC approach profiles, brake-test movement details, gradients, passengers and disruptions. No physical feasibility or operational performance claim.",
+  "fleet_size": 25,
+  "horizon_rule": "Score requested departures in the wall-clock horizon, including after-midnight service-date carry-in. No new departures after horizon; report completions through a two-hour finish. Analytical results after cutoff are retained for diagnosis only.",
+  "max_completed_arrival_delay_s": 28.530250072479248,
+  "mean_completed_arrival_delay_s": 7.15831184128992,
+  "no_early_departures": true,
+  "physical_simulator_verified": false,
+  "profile": "base_10mph",
+  "requested_trips": 554,
+  "unfinished_at_finish": 0,
+  "vehicles_with_selected_duties": 25,
+  "warmup_and_carry_in_trips": 441
+}

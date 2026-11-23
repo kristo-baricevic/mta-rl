@@ -1,0 +1,1040 @@
+[
+  {
+    "wait": {
+      "vehicle_id": "L005",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_051150_L..N21R:0",
+      "requested_s": 1794836038.0852218,
+      "granted_s": 1794837283.5168424,
+      "wait_s": 1245.4316205978394
+    },
+    "midpoint": 1794836660.801032,
+    "nearby": [
+      {
+        "vehicle": "L004",
+        "part": "BMT-Q-1::part0",
+        "centre": 15901.290371158993,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L004",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_047850_L..S21R:22",
+          "start_s": 1794836670.4121587,
+          "motion_start_s": 1794836670.4121587,
+          "end_s": 1794836754.0820906,
+          "choice": 1
+        }
+      },
+      {
+        "vehicle": "L005",
+        "part": "BMT-Q-1::part0",
+        "centre": 16380.237541771658,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L005",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_051150_L..N21R:0",
+          "start_s": 1794837283.5168424,
+          "motion_start_s": 1794837283.5168424,
+          "end_s": 1794837368.9175854,
+          "choice": 0
+        }
+      },
+      {
+        "vehicle": "L015",
+        "part": "BMT-Q-2::part0",
+        "centre": 15924.402387372404,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L015",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_050750_L..N21R:1",
+          "start_s": 1794836664.1828108,
+          "motion_start_s": 1794836664.1828108,
+          "end_s": 1794836730.4592752,
+          "choice": 0
+        }
+      }
+    ]
+  },
+  {
+    "wait": {
+      "vehicle_id": "L025",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_052350_L..N22R:5",
+      "requested_s": 1794837676.3228753,
+      "granted_s": 1794838427.033786,
+      "wait_s": 750.7109107971191
+    },
+    "midpoint": 1794838051.6783307,
+    "nearby": [
+      {
+        "vehicle": "L018",
+        "part": "BMT-Q-1::part0",
+        "centre": 16380.237541771658,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L018",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_055100_L..N21R:0",
+          "start_s": 1794838985.9110286,
+          "motion_start_s": 1794838985.9110286,
+          "end_s": 1794839071.3117716,
+          "choice": 0
+        }
+      },
+      {
+        "vehicle": "L019",
+        "part": "BMT-Q-2::part0",
+        "centre": 16399.269695560935,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L019",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_054250_L..N21R:0",
+          "start_s": 1794838543.5168424,
+          "motion_start_s": 1794838543.5168424,
+          "end_s": 1794838586.351117,
+          "choice": 0
+        }
+      },
+      {
+        "vehicle": "L020",
+        "part": "BMT-Q-2::part0",
+        "centre": 15924.402387372404,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L020",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_053800_L..N21R:1",
+          "start_s": 1794838524.1828108,
+          "motion_start_s": 1794838524.1828108,
+          "end_s": 1794838590.4592752,
+          "choice": 0
+        }
+      }
+    ]
+  },
+  {
+    "wait": {
+      "vehicle_id": "L015",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_050750_L..N21R:7",
+      "requested_s": 1794837660.7899492,
+      "granted_s": 1794838408.163762,
+      "wait_s": 747.3738129138947
+    },
+    "midpoint": 1794838034.4768558,
+    "nearby": [
+      {
+        "vehicle": "L018",
+        "part": "BMT-Q-1::part0",
+        "centre": 16380.237541771658,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L018",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_055100_L..N21R:0",
+          "start_s": 1794838985.9110286,
+          "motion_start_s": 1794838985.9110286,
+          "end_s": 1794839071.3117716,
+          "choice": 0
+        }
+      },
+      {
+        "vehicle": "L019",
+        "part": "BMT-Q-2::part0",
+        "centre": 16399.269695560935,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L019",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_054250_L..N21R:0",
+          "start_s": 1794838543.5168424,
+          "motion_start_s": 1794838543.5168424,
+          "end_s": 1794838586.351117,
+          "choice": 0
+        }
+      },
+      {
+        "vehicle": "L020",
+        "part": "BMT-Q-2::part0",
+        "centre": 15924.402387372404,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L020",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_053800_L..N21R:1",
+          "start_s": 1794838524.1828108,
+          "motion_start_s": 1794838524.1828108,
+          "end_s": 1794838590.4592752,
+          "choice": 0
+        }
+      }
+    ]
+  },
+  {
+    "wait": {
+      "vehicle_id": "L004",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_051900_L..N21R:4",
+      "requested_s": 1794837724.961498,
+      "granted_s": 1794838465.3867648,
+      "wait_s": 740.4252667427063
+    },
+    "midpoint": 1794838095.1741314,
+    "nearby": [
+      {
+        "vehicle": "L018",
+        "part": "BMT-Q-1::part0",
+        "centre": 16380.237541771658,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L018",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_055100_L..N21R:0",
+          "start_s": 1794838985.9110286,
+          "motion_start_s": 1794838985.9110286,
+          "end_s": 1794839071.3117716,
+          "choice": 0
+        }
+      },
+      {
+        "vehicle": "L019",
+        "part": "BMT-Q-2::part0",
+        "centre": 16399.269695560935,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L019",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_054250_L..N21R:0",
+          "start_s": 1794838543.5168424,
+          "motion_start_s": 1794838543.5168424,
+          "end_s": 1794838586.351117,
+          "choice": 0
+        }
+      },
+      {
+        "vehicle": "L020",
+        "part": "BMT-Q-2::part0",
+        "centre": 15924.402387372404,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L020",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_053800_L..N21R:1",
+          "start_s": 1794838524.1828108,
+          "motion_start_s": 1794838524.1828108,
+          "end_s": 1794838590.4592752,
+          "choice": 0
+        }
+      }
+    ]
+  },
+  {
+    "wait": {
+      "vehicle_id": "L005",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_051150_L..N21R:5",
+      "requested_s": 1794837709.1407354,
+      "granted_s": 1794838445.9976075,
+      "wait_s": 736.8568720817566
+    },
+    "midpoint": 1794838077.5691714,
+    "nearby": [
+      {
+        "vehicle": "L018",
+        "part": "BMT-Q-1::part0",
+        "centre": 16380.237541771658,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L018",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_055100_L..N21R:0",
+          "start_s": 1794838985.9110286,
+          "motion_start_s": 1794838985.9110286,
+          "end_s": 1794839071.3117716,
+          "choice": 0
+        }
+      },
+      {
+        "vehicle": "L019",
+        "part": "BMT-Q-2::part0",
+        "centre": 16399.269695560935,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L019",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_054250_L..N21R:0",
+          "start_s": 1794838543.5168424,
+          "motion_start_s": 1794838543.5168424,
+          "end_s": 1794838586.351117,
+          "choice": 0
+        }
+      },
+      {
+        "vehicle": "L020",
+        "part": "BMT-Q-2::part0",
+        "centre": 15924.402387372404,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L020",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_053800_L..N21R:1",
+          "start_s": 1794838524.1828108,
+          "motion_start_s": 1794838524.1828108,
+          "end_s": 1794838590.4592752,
+          "choice": 0
+        }
+      }
+    ]
+  },
+  {
+    "wait": {
+      "vehicle_id": "L023",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_048550_L..N21R:8",
+      "requested_s": 1794837653.1306078,
+      "granted_s": 1794838389.3461697,
+      "wait_s": 736.2155618667603
+    },
+    "midpoint": 1794838021.2383888,
+    "nearby": [
+      {
+        "vehicle": "L018",
+        "part": "BMT-Q-1::part0",
+        "centre": 16380.237541771658,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L018",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_055100_L..N21R:0",
+          "start_s": 1794838985.9110286,
+          "motion_start_s": 1794838985.9110286,
+          "end_s": 1794839071.3117716,
+          "choice": 0
+        }
+      },
+      {
+        "vehicle": "L019",
+        "part": "BMT-Q-2::part0",
+        "centre": 16399.269695560935,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L019",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_054250_L..N21R:0",
+          "start_s": 1794838543.5168424,
+          "motion_start_s": 1794838543.5168424,
+          "end_s": 1794838586.351117,
+          "choice": 0
+        }
+      },
+      {
+        "vehicle": "L020",
+        "part": "BMT-Q-2::part0",
+        "centre": 15924.402387372404,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L020",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_053800_L..N21R:1",
+          "start_s": 1794838524.1828108,
+          "motion_start_s": 1794838524.1828108,
+          "end_s": 1794838590.4592752,
+          "choice": 0
+        }
+      }
+    ]
+  },
+  {
+    "wait": {
+      "vehicle_id": "L018",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_055100_L..N21R:0",
+      "requested_s": 1794838260,
+      "granted_s": 1794838985.9110286,
+      "wait_s": 725.9110286235809
+    },
+    "midpoint": 1794838622.9555144,
+    "nearby": [
+      {
+        "vehicle": "L009",
+        "part": "BMT-Q-1::part0",
+        "centre": 15901.290371158993,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L009",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_050500_L..S21R:22",
+          "start_s": 1794838903.9885745,
+          "motion_start_s": 1794838903.9885745,
+          "end_s": 1794838987.6585064,
+          "choice": 1
+        }
+      },
+      {
+        "vehicle": "L018",
+        "part": "BMT-Q-1::part0",
+        "centre": 16380.237541771658,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L018",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_055100_L..N21R:0",
+          "start_s": 1794838985.9110286,
+          "motion_start_s": 1794838985.9110286,
+          "end_s": 1794839071.3117716,
+          "choice": 0
+        }
+      },
+      {
+        "vehicle": "L019",
+        "part": "BMT-Q-2::part0",
+        "centre": 15924.402387372404,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L019",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_054250_L..N21R:1",
+          "start_s": 1794838897.7592266,
+          "motion_start_s": 1794838897.7592266,
+          "end_s": 1794838964.035691,
+          "choice": 0
+        }
+      }
+    ]
+  },
+  {
+    "wait": {
+      "vehicle_id": "L024",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_050400_L..N22R:8",
+      "requested_s": 1794837647.8359935,
+      "granted_s": 1794838370.3407326,
+      "wait_s": 722.5047390460968
+    },
+    "midpoint": 1794838009.0883632,
+    "nearby": [
+      {
+        "vehicle": "L018",
+        "part": "BMT-Q-1::part0",
+        "centre": 16380.237541771658,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L018",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_055100_L..N21R:0",
+          "start_s": 1794838985.9110286,
+          "motion_start_s": 1794838985.9110286,
+          "end_s": 1794839071.3117716,
+          "choice": 0
+        }
+      },
+      {
+        "vehicle": "L019",
+        "part": "BMT-Q-2::part0",
+        "centre": 16399.269695560935,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L019",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_054250_L..N21R:0",
+          "start_s": 1794838543.5168424,
+          "motion_start_s": 1794838543.5168424,
+          "end_s": 1794838586.351117,
+          "choice": 0
+        }
+      },
+      {
+        "vehicle": "L020",
+        "part": "BMT-Q-2::part0",
+        "centre": 15924.402387372404,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L020",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_053800_L..N21R:1",
+          "start_s": 1794838524.1828108,
+          "motion_start_s": 1794838524.1828108,
+          "end_s": 1794838590.4592752,
+          "choice": 0
+        }
+      }
+    ]
+  },
+  {
+    "wait": {
+      "vehicle_id": "L014",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_052950_L..N21R:3",
+      "requested_s": 1794837793.7660537,
+      "granted_s": 1794838484.8649688,
+      "wait_s": 691.0989151000977
+    },
+    "midpoint": 1794838139.3155112,
+    "nearby": [
+      {
+        "vehicle": "L018",
+        "part": "BMT-Q-1::part0",
+        "centre": 16380.237541771658,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L018",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_055100_L..N21R:0",
+          "start_s": 1794838985.9110286,
+          "motion_start_s": 1794838985.9110286,
+          "end_s": 1794839071.3117716,
+          "choice": 0
+        }
+      },
+      {
+        "vehicle": "L019",
+        "part": "BMT-Q-2::part0",
+        "centre": 16399.269695560935,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L019",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_054250_L..N21R:0",
+          "start_s": 1794838543.5168424,
+          "motion_start_s": 1794838543.5168424,
+          "end_s": 1794838586.351117,
+          "choice": 0
+        }
+      },
+      {
+        "vehicle": "L020",
+        "part": "BMT-Q-2::part0",
+        "centre": 15924.402387372404,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L020",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_053800_L..N21R:1",
+          "start_s": 1794838524.1828108,
+          "motion_start_s": 1794838524.1828108,
+          "end_s": 1794838590.4592752,
+          "choice": 0
+        }
+      }
+    ]
+  },
+  {
+    "wait": {
+      "vehicle_id": "L008",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_053350_L..N21R:2",
+      "requested_s": 1794837830.6127563,
+      "granted_s": 1794838504.5261946,
+      "wait_s": 673.9134383201599
+    },
+    "midpoint": 1794838167.5694754,
+    "nearby": [
+      {
+        "vehicle": "L018",
+        "part": "BMT-Q-1::part0",
+        "centre": 16380.237541771658,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L018",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_055100_L..N21R:0",
+          "start_s": 1794838985.9110286,
+          "motion_start_s": 1794838985.9110286,
+          "end_s": 1794839071.3117716,
+          "choice": 0
+        }
+      },
+      {
+        "vehicle": "L019",
+        "part": "BMT-Q-2::part0",
+        "centre": 16399.269695560935,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L019",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_054250_L..N21R:0",
+          "start_s": 1794838543.5168424,
+          "motion_start_s": 1794838543.5168424,
+          "end_s": 1794838586.351117,
+          "choice": 0
+        }
+      },
+      {
+        "vehicle": "L020",
+        "part": "BMT-Q-2::part0",
+        "centre": 15924.402387372404,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L020",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_053800_L..N21R:1",
+          "start_s": 1794838524.1828108,
+          "motion_start_s": 1794838524.1828108,
+          "end_s": 1794838590.4592752,
+          "choice": 0
+        }
+      }
+    ]
+  },
+  {
+    "wait": {
+      "vehicle_id": "L004",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_047850_L..S21R:22",
+      "requested_s": 1794836010,
+      "granted_s": 1794836670.4121587,
+      "wait_s": 660.4121587276459
+    },
+    "midpoint": 1794836340.2060795,
+    "nearby": [
+      {
+        "vehicle": "L004",
+        "part": "BMT-Q-1::part0",
+        "centre": 15901.290371158993,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L004",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_047850_L..S21R:22",
+          "start_s": 1794836670.4121587,
+          "motion_start_s": 1794836670.4121587,
+          "end_s": 1794836754.0820906,
+          "choice": 1
+        }
+      },
+      {
+        "vehicle": "L005",
+        "part": "BMT-Q-1::part0",
+        "centre": 16380.237541771658,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L005",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_051150_L..N21R:0",
+          "start_s": 1794837283.5168424,
+          "motion_start_s": 1794837283.5168424,
+          "end_s": 1794837368.9175854,
+          "choice": 0
+        }
+      },
+      {
+        "vehicle": "L015",
+        "part": "BMT-Q-2::part0",
+        "centre": 15924.402387372404,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L015",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_050750_L..N21R:1",
+          "start_s": 1794836664.1828108,
+          "motion_start_s": 1794836664.1828108,
+          "end_s": 1794836730.4592752,
+          "choice": 0
+        }
+      }
+    ]
+  },
+  {
+    "wait": {
+      "vehicle_id": "L012",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_047950_L..N21R:6",
+      "requested_s": 1794834955.496339,
+      "granted_s": 1794835607.033786,
+      "wait_s": 651.537446975708
+    },
+    "midpoint": 1794835281.2650626,
+    "nearby": [
+      {
+        "vehicle": "L001",
+        "part": "BMT-Q-2::part0",
+        "centre": 15933.80950683462,
+        "active": {
+          "vehicle_id": "L001",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_050000_L..N21R:0",
+          "start_s": 1794835200,
+          "motion_start_s": 1794835200,
+          "end_s": 1794835285.400743,
+          "choice": 0
+        },
+        "upcoming": {
+          "vehicle_id": "L001",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_050000_L..N21R:1",
+          "start_s": 1794835295.400743,
+          "motion_start_s": 1794835295.400743,
+          "end_s": 1794835361.6772075,
+          "choice": 0
+        }
+      },
+      {
+        "vehicle": "L023",
+        "part": "BMT-Q-1::part0",
+        "centre": 15901.290371158993,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L023",
+          "label": "initial_8av_storage_to_canarsie",
+          "start_s": 1794835282.7123413,
+          "motion_start_s": 1794835282.7123413,
+          "end_s": 1794835325.750609,
+          "choice": 0
+        }
+      }
+    ]
+  },
+  {
+    "wait": {
+      "vehicle_id": "L022",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_047150_L..N21R:7",
+      "requested_s": 1794834939.963413,
+      "granted_s": 1794835588.163762,
+      "wait_s": 648.2003490924835
+    },
+    "midpoint": 1794835264.0635877,
+    "nearby": [
+      {
+        "vehicle": "L001",
+        "part": "BMT-Q-2::part0",
+        "centre": 16114.101500391884,
+        "active": {
+          "vehicle_id": "L001",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_050000_L..N21R:0",
+          "start_s": 1794835200,
+          "motion_start_s": 1794835200,
+          "end_s": 1794835285.400743,
+          "choice": 0
+        },
+        "upcoming": {
+          "vehicle_id": "L001",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_050000_L..N21R:1",
+          "start_s": 1794835295.400743,
+          "motion_start_s": 1794835295.400743,
+          "end_s": 1794835361.6772075,
+          "choice": 0
+        }
+      },
+      {
+        "vehicle": "L023",
+        "part": "BMT-Q-1::part0",
+        "centre": 15901.290371158993,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L023",
+          "label": "initial_8av_storage_to_canarsie",
+          "start_s": 1794835282.7123413,
+          "motion_start_s": 1794835282.7123413,
+          "end_s": 1794835325.750609,
+          "choice": 0
+        }
+      }
+    ]
+  },
+  {
+    "wait": {
+      "vehicle_id": "L021",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_048400_L..N22R:4",
+      "requested_s": 1794834988.3141992,
+      "granted_s": 1794835625.9976075,
+      "wait_s": 637.6834082603455
+    },
+    "midpoint": 1794835307.1559033,
+    "nearby": [
+      {
+        "vehicle": "L001",
+        "part": "BMT-Q-2::part0",
+        "centre": 15855.310490160111,
+        "active": {
+          "vehicle_id": "L001",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_050000_L..N21R:1",
+          "start_s": 1794835295.400743,
+          "motion_start_s": 1794835295.400743,
+          "end_s": 1794835361.6772075,
+          "choice": 0
+        },
+        "upcoming": {
+          "vehicle_id": "L001",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_050000_L..N21R:2",
+          "start_s": 1794835684.5261946,
+          "motion_start_s": 1794835684.5261946,
+          "end_s": 1794835733.6125727,
+          "choice": 0
+        }
+      },
+      {
+        "vehicle": "L023",
+        "part": "BMT-Q-1::part0",
+        "centre": 16190.161611774838,
+        "active": {
+          "vehicle_id": "L023",
+          "label": "initial_8av_storage_to_canarsie",
+          "start_s": 1794835282.7123413,
+          "motion_start_s": 1794835282.7123413,
+          "end_s": 1794835325.750609,
+          "choice": 0
+        },
+        "upcoming": {
+          "vehicle_id": "L023",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_048550_L..N21R:0",
+          "start_s": 1794835792.3346128,
+          "motion_start_s": 1794835792.3346128,
+          "end_s": 1794835877.7353559,
+          "choice": 0
+        }
+      }
+    ]
+  },
+  {
+    "wait": {
+      "vehicle_id": "L016",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_047450_L..N21R:8",
+      "requested_s": 1794834932.3040717,
+      "granted_s": 1794835569.3461697,
+      "wait_s": 637.0420980453491
+    },
+    "midpoint": 1794835250.8251207,
+    "nearby": [
+      {
+        "vehicle": "L001",
+        "part": "BMT-Q-2::part0",
+        "centre": 16177.883522098078,
+        "active": {
+          "vehicle_id": "L001",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_050000_L..N21R:0",
+          "start_s": 1794835200,
+          "motion_start_s": 1794835200,
+          "end_s": 1794835285.400743,
+          "choice": 0
+        },
+        "upcoming": {
+          "vehicle_id": "L001",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_050000_L..N21R:1",
+          "start_s": 1794835295.400743,
+          "motion_start_s": 1794835295.400743,
+          "end_s": 1794835361.6772075,
+          "choice": 0
+        }
+      },
+      {
+        "vehicle": "L023",
+        "part": "BMT-Q-1::part0",
+        "centre": 15901.290371158993,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L023",
+          "label": "initial_8av_storage_to_canarsie",
+          "start_s": 1794835282.7123413,
+          "motion_start_s": 1794835282.7123413,
+          "end_s": 1794835325.750609,
+          "choice": 0
+        }
+      }
+    ]
+  },
+  {
+    "wait": {
+      "vehicle_id": "L013",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_046800_L..N21R:9",
+      "requested_s": 1794834927.0094573,
+      "granted_s": 1794835550.3407326,
+      "wait_s": 623.3312752246857
+    },
+    "midpoint": 1794835238.675095,
+    "nearby": [
+      {
+        "vehicle": "L023",
+        "part": "BMT-Q-1::part0",
+        "centre": 15901.290371158993,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L023",
+          "label": "initial_8av_storage_to_canarsie",
+          "start_s": 1794835282.7123413,
+          "motion_start_s": 1794835282.7123413,
+          "end_s": 1794835325.750609,
+          "choice": 0
+        }
+      }
+    ]
+  },
+  {
+    "wait": {
+      "vehicle_id": "L014",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_048650_L..S21R:22",
+      "requested_s": 1794836767.6145954,
+      "granted_s": 1794837366.2291837,
+      "wait_s": 598.6145882606506
+    },
+    "midpoint": 1794837066.9218895,
+    "nearby": [
+      {
+        "vehicle": "L004",
+        "part": "BMT-Q-2::part0",
+        "centre": 16399.269695560935,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L004",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_051900_L..N21R:0",
+          "start_s": 1794837398.251617,
+          "motion_start_s": 1794837398.251617,
+          "end_s": 1794837441.0858915,
+          "choice": 0
+        }
+      },
+      {
+        "vehicle": "L005",
+        "part": "BMT-Q-1::part0",
+        "centre": 16380.237541771658,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L005",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_051150_L..N21R:0",
+          "start_s": 1794837283.5168424,
+          "motion_start_s": 1794837283.5168424,
+          "end_s": 1794837368.9175854,
+          "choice": 0
+        }
+      },
+      {
+        "vehicle": "L014",
+        "part": "BMT-Q-1::part0",
+        "centre": 15901.290371158993,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L014",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_048650_L..S21R:22",
+          "start_s": 1794837366.2291837,
+          "motion_start_s": 1794837366.2291837,
+          "end_s": 1794837409.2674513,
+          "choice": 0
+        }
+      },
+      {
+        "vehicle": "L025",
+        "part": "BMT-Q-2::part0",
+        "centre": 15924.402387372404,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L025",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_052350_L..N22R:0",
+          "start_s": 1794837264.1828108,
+          "motion_start_s": 1794837264.1828108,
+          "end_s": 1794837330.4592752,
+          "choice": 0
+        }
+      }
+    ]
+  },
+  {
+    "wait": {
+      "vehicle_id": "L020",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_053800_L..N21R:1",
+      "requested_s": 1794837937.8888369,
+      "granted_s": 1794838524.1828108,
+      "wait_s": 586.2939739227295
+    },
+    "midpoint": 1794838231.0358238,
+    "nearby": [
+      {
+        "vehicle": "L018",
+        "part": "BMT-Q-1::part0",
+        "centre": 16380.237541771658,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L018",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_055100_L..N21R:0",
+          "start_s": 1794838985.9110286,
+          "motion_start_s": 1794838985.9110286,
+          "end_s": 1794839071.3117716,
+          "choice": 0
+        }
+      },
+      {
+        "vehicle": "L019",
+        "part": "BMT-Q-2::part0",
+        "centre": 16399.269695560935,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L019",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_054250_L..N21R:0",
+          "start_s": 1794838543.5168424,
+          "motion_start_s": 1794838543.5168424,
+          "end_s": 1794838586.351117,
+          "choice": 0
+        }
+      },
+      {
+        "vehicle": "L020",
+        "part": "BMT-Q-2::part0",
+        "centre": 15924.402387372404,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L020",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_053800_L..N21R:1",
+          "start_s": 1794838524.1828108,
+          "motion_start_s": 1794838524.1828108,
+          "end_s": 1794838590.4592752,
+          "choice": 0
+        }
+      }
+    ]
+  },
+  {
+    "wait": {
+      "vehicle_id": "L019",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_054250_L..N21R:0",
+      "requested_s": 1794837964.2355716,
+      "granted_s": 1794838543.5168424,
+      "wait_s": 579.2812707424164
+    },
+    "midpoint": 1794838253.8762069,
+    "nearby": [
+      {
+        "vehicle": "L018",
+        "part": "BMT-Q-1::part0",
+        "centre": 16380.237541771658,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L018",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_055100_L..N21R:0",
+          "start_s": 1794838985.9110286,
+          "motion_start_s": 1794838985.9110286,
+          "end_s": 1794839071.3117716,
+          "choice": 0
+        }
+      },
+      {
+        "vehicle": "L019",
+        "part": "BMT-Q-2::part0",
+        "centre": 16399.269695560935,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L019",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_054250_L..N21R:0",
+          "start_s": 1794838543.5168424,
+          "motion_start_s": 1794838543.5168424,
+          "end_s": 1794838586.351117,
+          "choice": 0
+        }
+      },
+      {
+        "vehicle": "L020",
+        "part": "BMT-Q-2::part0",
+        "centre": 15924.402387372404,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L020",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_053800_L..N21R:1",
+          "start_s": 1794838524.1828108,
+          "motion_start_s": 1794838524.1828108,
+          "end_s": 1794838590.4592752,
+          "choice": 0
+        }
+      }
+    ]
+  },
+  {
+    "wait": {
+      "vehicle_id": "L013",
+      "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_046800_L..N21R:8",
+      "requested_s": 1794834272.3040717,
+      "granted_s": 1794834849.3461697,
+      "wait_s": 577.0420980453491
+    },
+    "midpoint": 1794834560.8251207,
+    "nearby": [
+      {
+        "vehicle": "L003",
+        "part": "BMT-Q-1::part0",
+        "centre": 16085.148935862355,
+        "active": {
+          "vehicle_id": "L003",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_045400_L..S21R:22",
+          "start_s": 1794834540,
+          "motion_start_s": 1794834540,
+          "end_s": 1794834623.669932,
+          "choice": 1
+        },
+        "upcoming": {
+          "vehicle_id": "L003",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_049500_L..N21R:0",
+          "start_s": 1794834900,
+          "motion_start_s": 1794834900,
+          "end_s": 1794834957.0321853,
+          "choice": 0
+        }
+      },
+      {
+        "vehicle": "L007",
+        "part": "BMT-Q-1::part0",
+        "centre": 16380.237541771658,
+        "active": null,
+        "upcoming": {
+          "vehicle_id": "L007",
+          "label": "service:2026-11-16|BFA26GEN-L054-Weekday-00_049200_L..N21R:0",
+          "start_s": 1794834720,
+          "motion_start_s": 1794834720,
+          "end_s": 1794834805.400743,
+          "choice": 0
+        }
+      }
+    ]
+  }
+]

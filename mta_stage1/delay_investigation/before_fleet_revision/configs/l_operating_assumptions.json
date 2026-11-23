@@ -1,0 +1,122 @@
+{
+  "active_speed_profile": "base_10mph",
+  "calendar_rule": "November GTFS remains the requested timetable. August same-train chains are evidence for fleet development, never assignments silently applied to November.",
+  "fleet_plan": "l_fleet_plan.json",
+  "movement_rules": "../data/l_movement_rules.json",
+  "parameters": [
+    {
+      "evidence_status": "synthetic_development_assumption",
+      "high": 155,
+      "low": 145,
+      "name": "train_length",
+      "reason": "Generic L-sized development vehicle; not an R143/R160 specification.",
+      "unit": "m",
+      "value": 150
+    },
+    {
+      "evidence_status": "synthetic_development_assumption",
+      "high": 8,
+      "low": 8,
+      "name": "car_count",
+      "reason": "Eight-car development train; no physical car assignments inferred.",
+      "unit": "cars",
+      "value": 8
+    },
+    {
+      "evidence_status": "synthetic_development_assumption",
+      "high": 1600,
+      "low": 1000,
+      "name": "capacity",
+      "reason": "Sensitivity range for total train capacity, not a measured load limit.",
+      "unit": "people",
+      "value": 1200
+    },
+    {
+      "evidence_status": "synthetic_development_assumption",
+      "high": 1.2,
+      "low": 0.8,
+      "name": "acceleration",
+      "reason": "Level-track constant acceleration approximation.",
+      "unit": "m/s2",
+      "value": 1
+    },
+    {
+      "evidence_status": "synthetic_development_assumption",
+      "high": 1.3,
+      "low": 0.8,
+      "name": "braking",
+      "reason": "Service-braking approximation, not emergency braking or CBTC logic.",
+      "unit": "m/s2",
+      "value": 1.1
+    },
+    {
+      "evidence_status": "synthetic_development_assumption",
+      "high": 24,
+      "low": 15,
+      "name": "section_speed_cap",
+      "reason": "Uniform research cap on mainline sections; not posted MTA speed limits.",
+      "unit": "m/s",
+      "value": 20
+    },
+    {
+      "evidence_status": "synthetic_development_assumption",
+      "high": 50,
+      "low": 15,
+      "name": "protection_margin",
+      "reason": "Additional clearance in the research protection model; not a real signaling standard.",
+      "unit": "m",
+      "value": 25
+    },
+    {
+      "evidence_status": "synthetic_development_assumption",
+      "high": 20,
+      "low": 5,
+      "name": "minimum_station_stop",
+      "reason": "Uncalibrated minimum for an empty station; boarding/alighting extends it. A uniform 20-second floor exceeds several published intervals. Keep 20 seconds as a sensitivity case, not a measured dwell time.",
+      "unit": "s",
+      "value": 10
+    },
+    {
+      "evidence_status": "synthetic_development_assumption",
+      "high": 20,
+      "low": 8,
+      "name": "boarding_rate",
+      "reason": "Total across the train; do not multiply by car or door count again.",
+      "unit": "people/s",
+      "value": 12
+    },
+    {
+      "evidence_status": "synthetic_development_assumption",
+      "high": 24,
+      "low": 10,
+      "name": "alighting_rate",
+      "reason": "Total across the train; initially sequential alighting then boarding.",
+      "unit": "people/s",
+      "value": 16
+    },
+    {
+      "evidence_status": "synthetic_development_assumption",
+      "high": 240,
+      "low": 60,
+      "name": "terminal_preparation",
+      "reason": "Preparation after arrival; physical turnback travel and conflicts are additional.",
+      "unit": "s",
+      "value": 120
+    },
+    {
+      "evidence_status": "synthetic_development_assumption",
+      "high": 3600,
+      "low": 3600,
+      "name": "rollover_max_gap",
+      "reason": "Matching rule only: date corrections must find a unique next trip within one hour. Not a physical terminal limit.",
+      "unit": "s",
+      "value": 3600
+    }
+  ],
+  "platform_rule": "Historical lengths adopted as approximate usable lengths. Project station centre to selected track, then shift only enough to fit the full platform within that geometry. These are not surveyed edges. Saved front-stop offsets use the base 150 m train; recompute from the platform centre for each train-length sensitivity case.",
+  "protection_rule": "Use prescribed research paths in l_movement_rules.json. Reserve each local switch movement with room for the whole train to leave it; keep braking clearance on mainline runs and release occupied track only after the rear clears. These rules still require simulator checks.",
+  "readiness": "L movement and finite-fleet definitions are supplied under research assumptions. Execute Stage 2 setup, protection and timetable checks before experiments; terminal-variant timing shortfalls are explicitly retained.",
+  "scope": "L only",
+  "speed_profiles": "l_speed_profiles.json",
+  "status": "development_values_not_operating_authority"
+}
