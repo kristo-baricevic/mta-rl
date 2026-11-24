@@ -1,0 +1,7 @@
+{
+  "mode": "maximum_speed",
+  "source_profile": "calibrated_service",
+  "script_sha256": "5f9887d013d188be078dc03afa7a929b57cc972e3bacf6cc960fd964c18852c5",
+  "single_change": "maximum_speed sets pace_to_target=False for passenger service tasks; departure constraints, target-based route ordering, terminal dispatch and all physical settings retained",
+  "initialization": "Identical physical initial positions and scheduled duties; each controller runs its own Sunday warmup before scored Monday."
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "decision_timing": "native event boundaries, pending passenger movements only",
+  "steps": 242991,
+  "sha256": {
+    "rail_environment.py": "1cb49c796fa2c99033960394764b4db343429c378574dbb7922c72927552f441",
+    "controller_interface.py": "a32dae18da7aec23caca23f05b8e3de890091f6a285bf55c89e2de93b957b155"
+  }
+}

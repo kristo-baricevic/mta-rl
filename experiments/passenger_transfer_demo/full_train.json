@@ -1,0 +1,211 @@
+{
+  "inputs": {
+    "groups": [
+      {
+        "group_id": "people",
+        "count": 5,
+        "start_s": 0,
+        "walk_s": 120,
+        "platform_id": "platform_B",
+        "service_id": "B",
+        "intended_trip_id": "intended",
+        "destination_stop": "destination"
+      }
+    ],
+    "trains": [
+      {
+        "trip_id": "intended",
+        "service_id": "B",
+        "platform_id": "platform_B",
+        "open_s": 240,
+        "departure_s": 300,
+        "capacity": 2,
+        "initial_occupancy": 2,
+        "alighting_count": 0,
+        "boarding_rate": 1.0,
+        "alighting_rate": 1.0,
+        "minimum_stop_s": 0.0,
+        "stops": [
+          "destination"
+        ],
+        "arrivals": [
+          [
+            "destination",
+            600
+          ]
+        ],
+        "canceled": false,
+        "request_s": null
+      },
+      {
+        "trip_id": "next",
+        "service_id": "B",
+        "platform_id": "platform_B",
+        "open_s": 540,
+        "departure_s": 600,
+        "capacity": 10,
+        "initial_occupancy": 0,
+        "alighting_count": 0,
+        "boarding_rate": 1.0,
+        "alighting_rate": 1.0,
+        "minimum_stop_s": 0.0,
+        "stops": [
+          "destination"
+        ],
+        "arrivals": [
+          [
+            "destination",
+            900
+          ]
+        ],
+        "canceled": false,
+        "request_s": null
+      }
+    ]
+  },
+  "at_first_departure": {
+    "time_s": 300,
+    "requested_passengers": 5,
+    "accounted_passengers": 5,
+    "states": {
+      "not_started": 0,
+      "walking": 0,
+      "waiting": 5,
+      "boarding": 0,
+      "onboard": 0,
+      "alighting": 0,
+      "completed": 0
+    },
+    "successful_connections": 0,
+    "missed_connections": 5,
+    "unresolved_connections": 0,
+    "completed_passengers": 0,
+    "unfinished_passengers": 5,
+    "person_seconds": {
+      "walking": 600.0,
+      "waiting": 900.0,
+      "boarding": 0.0,
+      "onboard": 0.0,
+      "alighting": 0.0
+    }
+  },
+  "final": {
+    "time_s": 1000,
+    "requested_passengers": 5,
+    "accounted_passengers": 5,
+    "states": {
+      "not_started": 0,
+      "walking": 0,
+      "waiting": 0,
+      "boarding": 0,
+      "onboard": 0,
+      "alighting": 0,
+      "completed": 5
+    },
+    "successful_connections": 0,
+    "missed_connections": 5,
+    "unresolved_connections": 0,
+    "completed_passengers": 5,
+    "unfinished_passengers": 0,
+    "person_seconds": {
+      "walking": 600.0,
+      "waiting": 2100.0,
+      "boarding": 25.0,
+      "onboard": 1775.0,
+      "alighting": 25.0
+    }
+  },
+  "passengers": [
+    {
+      "portion_id": "people/0000",
+      "root_id": "people",
+      "count": 5,
+      "state": "completed",
+      "walk_completed_s": 120,
+      "board_started_s": 540,
+      "board_completed_s": 545.0,
+      "boarded_trip": "next",
+      "departed_s": 600,
+      "completed_s": 905.0,
+      "connection_outcome": "miss",
+      "miss_reason": "capacity"
+    }
+  ],
+  "timeline": [
+    {
+      "time_s": 0,
+      "event": "walking_started",
+      "portion_id": "people/0000",
+      "count": 5,
+      "completion_s": 120
+    },
+    {
+      "time_s": 120,
+      "event": "platform_reached",
+      "portion_id": "people/0000",
+      "count": 5
+    },
+    {
+      "time_s": 240,
+      "event": "train_arrived",
+      "trip_id": "intended"
+    },
+    {
+      "time_s": 300,
+      "event": "departure_requested",
+      "trip_id": "intended"
+    },
+    {
+      "time_s": 300,
+      "event": "connection_missed",
+      "portion_id": "people/0000",
+      "count": 5,
+      "trip_id": "intended",
+      "reason": "capacity"
+    },
+    {
+      "time_s": 300,
+      "event": "train_departed",
+      "trip_id": "intended",
+      "load": 2
+    },
+    {
+      "time_s": 540,
+      "event": "train_arrived",
+      "trip_id": "next"
+    },
+    {
+      "time_s": 540,
+      "event": "boarding_started",
+      "portion_id": "people/0000",
+      "count": 5,
+      "trip_id": "next",
+      "completion_s": 545.0
+    },
+    {
+      "time_s": 545.0,
+      "event": "boarding_finished",
+      "portion_id": "people/0000",
+      "count": 5,
+      "trip_id": "next"
+    },
+    {
+      "time_s": 600,
+      "event": "departure_requested",
+      "trip_id": "next"
+    },
+    {
+      "time_s": 600,
+      "event": "train_departed",
+      "trip_id": "next",
+      "load": 5
+    },
+    {
+      "time_s": 905.0,
+      "event": "journey_completed",
+      "portion_id": "people/0000",
+      "count": 5,
+      "trip_id": "next"
+    }
+  ]
+}

@@ -53,10 +53,11 @@ class Rolling:
         return (len(task.alternatives)==1 and len(phases)==1 and
                 len(phases[0]['segments'])==1 and phases[0]['segments'][0]['part_id'] in self.parts
                 and not any(r[0]=='switch' for r in route.resources))
-    def start(self,v,task,age,route):
+    def start(self,v,task,age,route,speed_fraction=None):
         from physical_core import Motion
         cap=route.segments[0]['speed_cap_m_s']
-        if task.pace_to_target and task.target is not None:
+        if speed_fraction is not None:cap*=speed_fraction
+        elif task.pace_to_target and task.target is not None:
             for f in [.25,.5,.75,1.]:
                 if self.e.now+Motion([dict(route.segments[0],speed_cap_m_s=cap*f)]).duration<=task.target+1e-8:
                     cap*=f;break

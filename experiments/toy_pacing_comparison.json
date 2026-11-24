@@ -1,0 +1,12 @@
+{
+  "timetable": {
+    "arrival_s": 110.0,
+    "next_departure_s": 200,
+    "station_wait_s": 90.0
+  },
+  "maximum_speed": {
+    "arrival_s": 70.0,
+    "next_departure_s": 200,
+    "station_wait_s": 130.0
+  }
+}
