@@ -20,4 +20,3 @@ Verification ledger:
 - Both runs have zero occupancy, body-protection and motion-bound errors; all 25 vehicles finish storage. Runtime and interface hashes match the saved results.
 - Frozen archive verified: 1,193 files; SHA-256 unchanged.
 - Main-agent diff/contract review completed. No unresolved blocking findings. `git diff --check` passed.
-

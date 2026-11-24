@@ -2,3 +2,5 @@
 mta_stage1/physical_results/** linguist-generated=true
 experiments/*.json linguist-generated=true
 experiments/*/*.json linguist-generated=true
+# Python's CSV writer emits CRLF; preserve those recorded output bytes.
+*.csv whitespace=cr-at-eol
