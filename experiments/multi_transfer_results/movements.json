@@ -1,0 +1,114 @@
+[
+  {
+    "vehicle_id": "in_a",
+    "label": "service:in_a:0",
+    "start_s": 30.909090909090907,
+    "motion_start_s": 30.909090909090907,
+    "end_s": 100.0,
+    "choice": 0
+  },
+  {
+    "vehicle_id": "c1",
+    "label": "service:c1:0",
+    "start_s": 130.9090909090909,
+    "motion_start_s": 130.9090909090909,
+    "end_s": 200.0,
+    "choice": 0
+  },
+  {
+    "vehicle_id": "in_b",
+    "label": "service:in_b:0",
+    "start_s": 180.9090909090909,
+    "motion_start_s": 180.9090909090909,
+    "end_s": 250.0,
+    "choice": 0
+  },
+  {
+    "vehicle_id": "in_a",
+    "label": "service:in_a:1",
+    "start_s": 200.0,
+    "motion_start_s": 200.0,
+    "end_s": 269.0909090909091,
+    "choice": 0
+  },
+  {
+    "vehicle_id": "c1",
+    "label": "service:c1:1",
+    "start_s": 240,
+    "motion_start_s": 240,
+    "end_s": 309.0909090909091,
+    "choice": 0
+  },
+  {
+    "vehicle_id": "c2",
+    "label": "service:c2:0",
+    "start_s": 330.9090909090909,
+    "motion_start_s": 330.9090909090909,
+    "end_s": 400.0,
+    "choice": 0
+  },
+  {
+    "vehicle_id": "in_b",
+    "label": "service:in_b:1",
+    "start_s": 350,
+    "motion_start_s": 350,
+    "end_s": 419.0909090909091,
+    "choice": 0
+  },
+  {
+    "vehicle_id": "c2",
+    "label": "service:c2:1",
+    "start_s": 440,
+    "motion_start_s": 440,
+    "end_s": 509.0909090909091,
+    "choice": 0
+  },
+  {
+    "vehicle_id": "c3",
+    "label": "service:c3:0",
+    "start_s": 530.9090909090909,
+    "motion_start_s": 530.9090909090909,
+    "end_s": 600.0,
+    "choice": 0
+  },
+  {
+    "vehicle_id": "in_c",
+    "label": "service:in_c:0",
+    "start_s": 540.9090909090909,
+    "motion_start_s": 540.9090909090909,
+    "end_s": 610.0,
+    "choice": 0
+  },
+  {
+    "vehicle_id": "c3",
+    "label": "service:c3:1",
+    "start_s": 640,
+    "motion_start_s": 640,
+    "end_s": 709.0909090909091,
+    "choice": 0
+  },
+  {
+    "vehicle_id": "in_c",
+    "label": "service:in_c:1",
+    "start_s": 720,
+    "motion_start_s": 720,
+    "end_s": 789.0909090909091,
+    "choice": 0
+  },
+  {
+    "vehicle_id": "c4",
+    "label": "service:c4:0",
+    "start_s": 730.9090909090909,
+    "motion_start_s": 730.9090909090909,
+    "end_s": 800.0,
+    "choice": 0
+  },
+  {
+    "vehicle_id": "c4",
+    "label": "service:c4:1",
+    "start_s": 840,
+    "motion_start_s": 840,
+    "end_s": 909.0909090909091,
+    "choice": 0
+  }
+]

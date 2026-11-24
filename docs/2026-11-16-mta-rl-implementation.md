@@ -113,6 +113,10 @@ The L-only simulator and recreation must be established before claiming the tran
 
 ### Task 2.2 — Fixed fleet and L-line baseline
 
+**23 November interface implemented:** [Common controller interface and exact reproduction checks](../experiments/CONTROLLER_INTERFACE.md). Both simple controllers use the same immutable observation/action batches and reset/step wrapper. Full-day trip, stop, movement and waiting records exactly reproduce their reference runs. Fixed 20-second in-motion decisions and learning-specific observations/rewards remain Stage 3 work.
+
+**23 November comparison:** [The two controller behaviors were checked](../experiments/CONTROLLER_COMPARISON.md). Maximum-speed travel substantially changes intermediate arrival times and station waits, but gives identical per-trip final lateness and first-departure timing on the nominal day. The behavior-distinction check is demonstrated; the common controller interface is now implemented as noted above. Keep the second option lightweight and reassess its evaluation value with passengers/disruptions.
+
 **Files:** `src/mta_rl/sim/fleet.py`, `env/{environment,observations}.py`, `control/{depart,timetable}.py`, `tests/sim/test_fleet.py`, `tests/env/test_baselines.py`, `configs/l_nominal.toml`.
 
 **Interfaces:** `assign_fleet(inputs: InputBundle, config: FleetConfig) -> FleetPlan`; `DepartWhenAllowed.act(DecisionBatch)` and `FollowTimetable.act(DecisionBatch)` implement `ControlMethod`. `FleetPlan` includes vehicles, offline assignment, starting locations, prescribed turnarounds and repositioning, and feasibility errors.
@@ -126,6 +130,12 @@ Implement the non-learning `RailEnvironment` reset/step wrapper and baseline obs
 - [ ] Run a 24-hour nominal L timetable and save feasibility/queue/trip reports. Extend through the finish period. Every nominal requested trip must have a physically realizable plan; report measured baseline completions separately from that feasibility finding.
 
 ### Task 2.3 — Passenger transfer engine
+
+**Multi-train checks:** Tested three inbound trains, four connecting trains, and three groups together, plus late arrivals, repeated full trains, boarding delays, cutoff accounting, and 12 varied scenarios. Fixed missing repeated-left-behind trace events, a departure wake-up bug, and input-order rounding differences. Full suite: 187 tests passed. See [results and fixes](../experiments/MULTI_TRANSFER_REVIEW.md). Shared-track congestion and multiple successive transfers remain outside this fixture.
+
+**Live integration, 2026-11-23:** Optional passenger events now use actual physical train arrivals and departures, and boarding/alighting can hold a train. Seven integration tests and a small actual L-timetable demonstration pass; the passenger-disabled 24-hour timetable run matches all frozen reference records exactly. See [live integration report](../experiments/LIVE_PASSENGER_TRANSFERS.md). Multiple transfer legs, expanded lines, and realistic passenger inputs remain; Task 2.3 is still partial.
+
+**2026-11-23 progress:** Standalone passenger transfers implemented in `mta_stage1/scripts/passengers.py`, with small tested examples of walking, timed boarding, missed connections, and full trains. See [implementation details and remaining work](../experiments/PASSENGER_TRANSFERS.md) and [saved timelines](../experiments/passenger_transfer_demo/README.md). Integration with the physical simulator and multiple transfer legs remain; this task is not complete. The frozen train baseline is unchanged.
 
 **Files:** `src/mta_rl/sim/passengers.py`, `data/transfers.py`, `tests/sim/test_passengers.py`, `tests/fixtures/two_services/`.
 

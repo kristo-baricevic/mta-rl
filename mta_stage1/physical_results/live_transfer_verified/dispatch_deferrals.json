@@ -1,0 +1,74 @@
+[
+  {
+    "first_s": 1794751500,
+    "label": "service:2026-11-15|BFA26GEN-L028-Sunday-00_051000_L..S21R:22",
+    "last_s": 1794751500,
+    "other": "L008",
+    "reason": "passenger_departure_before_conflicting_move",
+    "vehicle_id": "L005"
+  },
+  {
+    "first_s": 1794785353.0382676,
+    "label": "park_canarsie",
+    "last_s": 1794785400,
+    "other": "L007",
+    "reason": "passenger_departure_before_conflicting_move",
+    "vehicle_id": "L019"
+  },
+  {
+    "first_s": 1794786553.0382676,
+    "label": "park_canarsie",
+    "last_s": 1794786600,
+    "other": "L013",
+    "reason": "passenger_departure_before_conflicting_move",
+    "vehicle_id": "L020"
+  },
+  {
+    "first_s": 1794787753.0382676,
+    "label": "park_canarsie",
+    "last_s": 1794787800,
+    "other": "L021",
+    "reason": "passenger_departure_before_conflicting_move",
+    "vehicle_id": "L009"
+  },
+  {
+    "first_s": 1794794533.0382676,
+    "label": "park_canarsie",
+    "last_s": 1794794580,
+    "other": "L001",
+    "reason": "passenger_departure_before_conflicting_move",
+    "vehicle_id": "L018"
+  },
+  {
+    "first_s": 1794796333.0382676,
+    "label": "park_canarsie",
+    "last_s": 1794796380,
+    "other": "L012",
+    "reason": "passenger_departure_before_conflicting_move",
+    "vehicle_id": "L004"
+  },
+  {
+    "first_s": 1794797846.002198,
+    "label": "park_canarsie",
+    "last_s": 1794797880,
+    "other": "L016",
+    "reason": "passenger_departure_before_conflicting_move",
+    "vehicle_id": "L021"
+  },
+  {
+    "first_s": 1794799243.0382676,
+    "label": "park_canarsie",
+    "last_s": 1794799290,
+    "other": "L010",
+    "reason": "passenger_departure_before_conflicting_move",
+    "vehicle_id": "L017"
+  },
+  {
+    "first_s": 1794799860,
+    "label": "service:2026-11-15|BFA26GEN-L028-Sunday-00_131500_L..S21R:22",
+    "last_s": 1794799890,
+    "other": "L001",
+    "reason": "passenger_departure_before_conflicting_move",
+    "vehicle_id": "L011"
+  }
+]

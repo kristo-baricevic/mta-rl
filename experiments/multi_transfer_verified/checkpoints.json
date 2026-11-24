@@ -1,0 +1,132 @@
+{
+  "240": {
+    "time_s": 240,
+    "requested_passengers": 12,
+    "accounted_passengers": 12,
+    "states": {
+      "not_started": 7,
+      "walking": 0,
+      "waiting": 5,
+      "boarding": 0,
+      "onboard": 0,
+      "alighting": 0,
+      "completed": 0
+    },
+    "successful_connections": 0,
+    "missed_connections": 9,
+    "unresolved_connections": 3,
+    "completed_passengers": 0,
+    "unfinished_passengers": 12,
+    "person_seconds": {
+      "walking": 250.0,
+      "waiting": 450.0000000000002,
+      "boarding": 0.0,
+      "onboard": 0.0,
+      "alighting": 0.0
+    }
+  },
+  "440": {
+    "time_s": 440,
+    "requested_passengers": 12,
+    "accounted_passengers": 12,
+    "states": {
+      "not_started": 3,
+      "walking": 0,
+      "waiting": 9,
+      "boarding": 0,
+      "onboard": 0,
+      "alighting": 0,
+      "completed": 0
+    },
+    "successful_connections": 0,
+    "missed_connections": 9,
+    "unresolved_connections": 3,
+    "completed_passengers": 0,
+    "unfinished_passengers": 12,
+    "person_seconds": {
+      "walking": 450.0,
+      "waiting": 2010.0000000000018,
+      "boarding": 0.0,
+      "onboard": 0.0,
+      "alighting": 0.0
+    }
+  },
+  "640": {
+    "time_s": 640,
+    "requested_passengers": 12,
+    "accounted_passengers": 12,
+    "states": {
+      "not_started": 0,
+      "walking": 3,
+      "waiting": 6,
+      "boarding": 0,
+      "onboard": 3,
+      "alighting": 0,
+      "completed": 0
+    },
+    "successful_connections": 0,
+    "missed_connections": 12,
+    "unresolved_connections": 0,
+    "completed_passengers": 0,
+    "unfinished_passengers": 12,
+    "person_seconds": {
+      "walking": 540.0,
+      "waiting": 3690.000000000003,
+      "boarding": 9.0,
+      "onboard": 111.0,
+      "alighting": 0.0
+    }
+  },
+  "840": {
+    "time_s": 840,
+    "requested_passengers": 12,
+    "accounted_passengers": 12,
+    "states": {
+      "not_started": 0,
+      "walking": 0,
+      "waiting": 0,
+      "boarding": 0,
+      "onboard": 9,
+      "alighting": 0,
+      "completed": 3
+    },
+    "successful_connections": 0,
+    "missed_connections": 12,
+    "unresolved_connections": 0,
+    "completed_passengers": 3,
+    "unfinished_passengers": 9,
+    "person_seconds": {
+      "walking": 570.0,
+      "waiting": 5126.000000000007,
+      "boarding": 38.0,
+      "onboard": 623.2727272727274,
+      "alighting": 9.0
+    }
+  },
+  "1000": {
+    "time_s": 1000,
+    "requested_passengers": 12,
+    "accounted_passengers": 12,
+    "states": {
+      "not_started": 0,
+      "walking": 0,
+      "waiting": 0,
+      "boarding": 0,
+      "onboard": 0,
+      "alighting": 0,
+      "completed": 12
+    },
+    "successful_connections": 0,
+    "missed_connections": 12,
+    "unresolved_connections": 0,
+    "completed_passengers": 12,
+    "unfinished_passengers": 0,
+    "person_seconds": {
+      "walking": 570.0,
+      "waiting": 5126.000000000007,
+      "boarding": 38.0,
+      "onboard": 1271.09090909091,
+      "alighting": 38.0
+    }
+  }
+}

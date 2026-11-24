@@ -1,0 +1,282 @@
+{
+  "summary": {
+    "time_s": 1794816000,
+    "requested_passengers": 5,
+    "accounted_passengers": 5,
+    "states": {
+      "not_started": 0,
+      "walking": 0,
+      "waiting": 0,
+      "boarding": 0,
+      "onboard": 0,
+      "alighting": 0,
+      "completed": 5
+    },
+    "successful_connections": 2,
+    "missed_connections": 3,
+    "unresolved_connections": 0,
+    "completed_passengers": 5,
+    "unfinished_passengers": 0,
+    "person_seconds": {
+      "walking": 600.0,
+      "waiting": 4175.050572156906,
+      "boarding": 13.0,
+      "onboard": 321.1281187534332,
+      "alighting": 13.0
+    }
+  },
+  "passengers": [
+    {
+      "portion_id": "five_people/0000",
+      "root_id": "five_people",
+      "count": 3,
+      "state": "completed",
+      "walk_completed_s": 1794805483.0090284,
+      "board_started_s": 1794806558.0258858,
+      "board_completed_s": 1794806561.0258858,
+      "boarded_trip": "2026-11-15|BFA26GEN-L028-Sunday-00_146000_L..S21R",
+      "departed_s": 1794806580,
+      "completed_s": 1794806627.8447666,
+      "connection_outcome": "miss",
+      "miss_reason": "capacity"
+    },
+    {
+      "portion_id": "five_people/0001",
+      "root_id": "five_people",
+      "count": 2,
+      "state": "completed",
+      "walk_completed_s": 1794805483.0090284,
+      "board_started_s": 1794805958.0090284,
+      "board_completed_s": 1794805960.0090284,
+      "boarded_trip": "2026-11-15|BFA26GEN-L028-Sunday-00_145000_L..S21R",
+      "departed_s": 1794805980,
+      "completed_s": 1794806026.8447666,
+      "connection_outcome": "success",
+      "miss_reason": null
+    }
+  ],
+  "groups": [
+    {
+      "group_id": "five_people",
+      "count": 5,
+      "start_s": 1794805363.0090284,
+      "walk_s": 120,
+      "platform_id": "L03S",
+      "service_id": "L",
+      "intended_trip_id": "2026-11-15|BFA26GEN-L028-Sunday-00_145000_L..S21R",
+      "destination_stop": "L05S"
+    }
+  ],
+  "visits": [
+    {
+      "trip_id": "2026-11-15|BFA26GEN-L028-Sunday-00_145000_L..S21R",
+      "service_id": "L",
+      "platform_id": "L03S",
+      "open_s": 0,
+      "departure_s": 1794805980,
+      "capacity": 2,
+      "initial_occupancy": 0,
+      "alighting_count": 0,
+      "boarding_rate": 1.0,
+      "alighting_rate": 1.0,
+      "minimum_stop_s": 0.0,
+      "stops": [
+        "L05S"
+      ],
+      "arrivals": [],
+      "canceled": false,
+      "request_s": null
+    },
+    {
+      "trip_id": "2026-11-15|BFA26GEN-L028-Sunday-00_146000_L..S21R",
+      "service_id": "L",
+      "platform_id": "L03S",
+      "open_s": 0,
+      "departure_s": 1794806580,
+      "capacity": 10,
+      "initial_occupancy": 0,
+      "alighting_count": 0,
+      "boarding_rate": 1.0,
+      "alighting_rate": 1.0,
+      "minimum_stop_s": 0.0,
+      "stops": [
+        "L05S"
+      ],
+      "arrivals": [],
+      "canceled": false,
+      "request_s": null
+    }
+  ],
+  "incoming": [
+    {
+      "trip_id": "2026-11-15|BFA26GEN-L028-Sunday-00_144000_L..S21R",
+      "stop_id": "L03S",
+      "group": {
+        "group_id": "five_people",
+        "count": 5,
+        "start_s": 0,
+        "walk_s": 120,
+        "platform_id": "L03S",
+        "service_id": "L",
+        "intended_trip_id": "2026-11-15|BFA26GEN-L028-Sunday-00_145000_L..S21R",
+        "destination_stop": "L05S"
+      },
+      "alighting_s": 5
+    }
+  ],
+  "timeline": [
+    {
+      "time_s": 1794805363.0090284,
+      "event": "walking_started",
+      "portion_id": "five_people/0000",
+      "count": 5,
+      "completion_s": 1794805483.0090284
+    },
+    {
+      "time_s": 1794805483.0090284,
+      "event": "platform_reached",
+      "portion_id": "five_people/0000",
+      "count": 5
+    },
+    {
+      "time_s": 1794805958.0090284,
+      "event": "train_arrived",
+      "trip_id": "2026-11-15|BFA26GEN-L028-Sunday-00_145000_L..S21R"
+    },
+    {
+      "time_s": 1794805958.0090284,
+      "event": "group_split",
+      "root_id": "five_people",
+      "boarding_count": 2,
+      "remaining_count": 3
+    },
+    {
+      "time_s": 1794805958.0090284,
+      "event": "boarding_started",
+      "portion_id": "five_people/0001",
+      "count": 2,
+      "trip_id": "2026-11-15|BFA26GEN-L028-Sunday-00_145000_L..S21R",
+      "completion_s": 1794805960.0090284
+    },
+    {
+      "time_s": 1794805960.0090284,
+      "event": "boarding_finished",
+      "portion_id": "five_people/0001",
+      "count": 2,
+      "trip_id": "2026-11-15|BFA26GEN-L028-Sunday-00_145000_L..S21R"
+    },
+    {
+      "time_s": 1794805980,
+      "event": "departure_requested",
+      "trip_id": "2026-11-15|BFA26GEN-L028-Sunday-00_145000_L..S21R"
+    },
+    {
+      "time_s": 1794805980,
+      "event": "connection_missed",
+      "portion_id": "five_people/0000",
+      "count": 3,
+      "trip_id": "2026-11-15|BFA26GEN-L028-Sunday-00_145000_L..S21R",
+      "reason": "capacity"
+    },
+    {
+      "time_s": 1794805980,
+      "event": "train_departed",
+      "trip_id": "2026-11-15|BFA26GEN-L028-Sunday-00_145000_L..S21R",
+      "load": 2
+    },
+    {
+      "time_s": 1794806026.8447666,
+      "event": "journey_completed",
+      "portion_id": "five_people/0001",
+      "count": 2,
+      "trip_id": "2026-11-15|BFA26GEN-L028-Sunday-00_145000_L..S21R"
+    },
+    {
+      "time_s": 1794806558.0258858,
+      "event": "train_arrived",
+      "trip_id": "2026-11-15|BFA26GEN-L028-Sunday-00_146000_L..S21R"
+    },
+    {
+      "time_s": 1794806558.0258858,
+      "event": "boarding_started",
+      "portion_id": "five_people/0000",
+      "count": 3,
+      "trip_id": "2026-11-15|BFA26GEN-L028-Sunday-00_146000_L..S21R",
+      "completion_s": 1794806561.0258858
+    },
+    {
+      "time_s": 1794806561.0258858,
+      "event": "boarding_finished",
+      "portion_id": "five_people/0000",
+      "count": 3,
+      "trip_id": "2026-11-15|BFA26GEN-L028-Sunday-00_146000_L..S21R"
+    },
+    {
+      "time_s": 1794806580,
+      "event": "departure_requested",
+      "trip_id": "2026-11-15|BFA26GEN-L028-Sunday-00_146000_L..S21R"
+    },
+    {
+      "time_s": 1794806580,
+      "event": "train_departed",
+      "trip_id": "2026-11-15|BFA26GEN-L028-Sunday-00_146000_L..S21R",
+      "load": 3
+    },
+    {
+      "time_s": 1794806627.8447666,
+      "event": "journey_completed",
+      "portion_id": "five_people/0000",
+      "count": 3,
+      "trip_id": "2026-11-15|BFA26GEN-L028-Sunday-00_146000_L..S21R"
+    }
+  ],
+  "physical_links": [
+    {
+      "event": "physical_inbound_arrival",
+      "trip_id": "2026-11-15|BFA26GEN-L028-Sunday-00_144000_L..S21R",
+      "stop_id": "L03S",
+      "time_s": 1794805358.0090284,
+      "group_id": "five_people",
+      "walking_start_s": 1794805363.0090284
+    },
+    {
+      "event": "physical_stop",
+      "trip_id": "2026-11-15|BFA26GEN-L028-Sunday-00_145000_L..S21R",
+      "stop_id": "L03S",
+      "time_s": 1794805958.0090284,
+      "departure_request_s": 1794805980
+    },
+    {
+      "event": "physical_departure",
+      "trip_id": "2026-11-15|BFA26GEN-L028-Sunday-00_145000_L..S21R",
+      "time_s": 1794805980
+    },
+    {
+      "event": "physical_destination_arrival",
+      "trip_id": "2026-11-15|BFA26GEN-L028-Sunday-00_145000_L..S21R",
+      "stop_id": "L05S",
+      "time_s": 1794806024.8447666,
+      "portion_id": "five_people/0001"
+    },
+    {
+      "event": "physical_stop",
+      "trip_id": "2026-11-15|BFA26GEN-L028-Sunday-00_146000_L..S21R",
+      "stop_id": "L03S",
+      "time_s": 1794806558.0258858,
+      "departure_request_s": 1794806580
+    },
+    {
+      "event": "physical_departure",
+      "trip_id": "2026-11-15|BFA26GEN-L028-Sunday-00_146000_L..S21R",
+      "time_s": 1794806580
+    },
+    {
+      "event": "physical_destination_arrival",
+      "trip_id": "2026-11-15|BFA26GEN-L028-Sunday-00_146000_L..S21R",
+      "stop_id": "L05S",
+      "time_s": 1794806624.8447666,
+      "portion_id": "five_people/0000"
+    }
+  ],
+  "scope": "One transfer location and one onward ride per group; supplied demand, walking times and capacities."
+}

@@ -196,7 +196,7 @@ class Engine:
                         if v==owner and kind=='release' and payload==resource]
                     if not releases or min(releases)>self.now+60:return False
         return True
-    def dispatch(self):
+    def dispatch(self,speed_requests=None):
         order=sorted(self.pending,key=lambda v:(self.pending[v][1],v<=self.cursor,v))
         for v in order:
             task,age=self.pending[v]
@@ -224,7 +224,10 @@ class Engine:
                 for a,b in zip(routes,routes[1:]):assert a.end[0]==b.start[0] and abs(a.end[1]-b.start[1])<1e-5
                 if self.coordinator and not self.coordinator.permits(v,task,routes):continue
                 if self.rolling and self.rolling.eligible(task,phases,routes[0]):
-                    self.rolling.start(v,task,age,routes[0]);del self.pending[v];self.cursor=v
+                    if speed_requests is not None and v in speed_requests:
+                        self.rolling.start(v,task,age,routes[0],speed_fraction=speed_requests[v][choice])
+                    else:self.rolling.start(v,task,age,routes[0])
+                    del self.pending[v];self.cursor=v
                     break
                 needed=set().union(*(r.resources for r in routes))
                 if not self.p.can_acquire(v,needed):continue
@@ -236,7 +239,9 @@ class Engine:
                     time+=phase.get('pause_before_s',0)
                     if first_motion is None:first_motion=time
                     fraction=1.
-                    if task.pace_to_target and task.target is not None and len(phases)==1:
+                    if speed_requests is not None and v in speed_requests:
+                        fraction=speed_requests[v][choice]
+                    elif task.pace_to_target and task.target is not None and len(phases)==1:
                         for f in [.25,.5,.75,1.]:
                             trial=Motion([dict(s,speed_cap_m_s=s['speed_cap_m_s']*f) for s in route.segments])
                             if time+trial.duration<=task.target+1e-8:fraction=f;break
@@ -262,26 +267,32 @@ class Engine:
                     if owners and all(o and o<=self.completed for o in owners):
                         del self.pending[v]
                         self.next(v,None)
+    def advance_once(self,until):
+        """Advance one native event/motion interval, without dispatching new moves."""
+        assert until>=self.now
+        self.started=True
+        if self.now>=until:return
+        time=min(until,self.events[0][0] if self.events else until)
+        active=self.rolling and self.rolling.states
+        if active:time=min(time,self.now+self.step_s)
+        updates=self.rolling.advance(time-self.now) if active and time>self.now else []
+        self.now=time;self.p.now=time
+        if updates:self.rolling.finish_step(updates)
+        batch=[]
+        while self.events and self.events[0][0]<=time+1e-8:batch.append(heapq.heappop(self.events))
+        for _,_,v,_,kind,payload in batch:
+            if kind=='release':self.p.release_except(v,self.p.held[v]-{payload})
+            elif kind=='finish':
+                endpoint,record=payload;self.positions[v]=endpoint;self.p.park(v,*endpoint);self.next(v,record)
+            elif kind=='emergency_stop':
+                assert self.rolling
+                self.rolling.stop(v,**payload)
     def run(self,until):
         assert until>=self.now
         self.started=True
         self.dispatch()
         while self.now<until:
-            time=min(until,self.events[0][0] if self.events else until)
-            active=self.rolling and self.rolling.states
-            if active:time=min(time,self.now+self.step_s)
-            updates=self.rolling.advance(time-self.now) if active and time>self.now else []
-            self.now=time;self.p.now=time
-            if updates:self.rolling.finish_step(updates)
-            batch=[]
-            while self.events and self.events[0][0]<=time+1e-8:batch.append(heapq.heappop(self.events))
-            for _,_,v,_,kind,payload in batch:
-                if kind=='release':self.p.release_except(v,self.p.held[v]-{payload})
-                elif kind=='finish':
-                    endpoint,record=payload;self.positions[v]=endpoint;self.p.park(v,*endpoint);self.next(v,record)
-                elif kind=='emergency_stop':
-                    assert self.rolling
-                    self.rolling.stop(v,**payload)
+            self.advance_once(until)
             self.dispatch()
         self.now=until;self.p.now=until
     def audit(self):

@@ -1,0 +1,69 @@
+{
+  "all_requested_trips_completed": true,
+  "all_requested_trips_retained": true,
+  "arrivals_within_five_minutes": 554,
+  "audit": {
+    "body_samples": 343331,
+    "emergency_events": [],
+    "finished_programs": 25,
+    "minimum_stopping_slack_m": -3.3524294451581227e-12,
+    "motion_bounds_errors": [],
+    "occupancy_errors": [],
+    "reservation_intervals": 668791,
+    "rolling_stopped_seconds": 15807.803768396378,
+    "sample_step_s": 5,
+    "stopping_envelope_checks": 1578126,
+    "unprotected_body_samples": [],
+    "vehicles": 25
+  },
+  "calibrated_assumptions": {
+    "clear_terminal_promptly": true,
+    "crossover_speed_mph": 20,
+    "evidence_status": "timetable_calibrated_research_assumption",
+    "flexible_empty_canarsie_arrival": true,
+    "local_terminal_conflicts": true,
+    "protect_service": true,
+    "scope": "20 mph at 8 Av Q11/Q13 and Canarsie Q841/Q843; 150 m full-train speed clearance; other crossovers 10 mph; yard 5 m/s. Junction contacts have 10 m extra clearance plus full train and protection margin. Imminent yard-return platform priority looks ahead 120 s. Terminal preparation 60 s; yard reversal 60 s and Myrtle reversal 120 s unchanged.",
+    "terminal_preparation_s": 60,
+    "train_length_m": 150
+  },
+  "completed_trips": 554,
+  "eight_av_platform_plan": {
+    "planned_stays": 495,
+    "unsupported_groups": 0
+  },
+  "final_storage_complete": true,
+  "fleet_size": 25,
+  "hours": 24,
+  "limitations": "Synthetic operating permissions and speeds; no actual CBTC, passengers, gradients or disruptions. Long empty movements stop at intermediate station positions. No claim of real MTA capacity.",
+  "mainline_step_s": 1.0,
+  "max_completed_arrival_delay_s": 49.43372821807861,
+  "mean_completed_arrival_delay_s": 0.41580267116050856,
+  "moves_started": 22945,
+  "pending_at_cutoff": 0,
+  "physical_model": "150 m trains; mainline 25 m cells and 25 m total same-track margin; yard 5 m cells and 10 m total margin, track-specific terminal locks and geometry-scoped connector conflicts, endpoint-derived yard ladder conflicts; analytical acceleration/braking; rolling mainline braking envelopes with progressive rear clearance; exclusive local switch/reversal reservations.",
+  "profile": "controller_comparison_maximum_speed",
+  "protection_wait_s": 16776.39268898964,
+  "requested_trips": 554,
+  "storage_audit": {
+    "active_terminal_waits_over_30_minutes": 0,
+    "active_terminal_waits_over_one_hour": 0,
+    "boundary_terminal_holds_over_30_minutes": 4,
+    "long_canarsie_gaps_checked": 22,
+    "long_canarsie_gaps_with_observed_yard_storage": 22,
+    "max_active_terminal_wait_s": {
+      "8av": 823.0249707698822,
+      "canarsie": 856.9617323875427
+    },
+    "scope": "Full wait durations overlapping the scored day, while a later passenger duty remains in the run. Setup/warm-up-only and after-final-trip holds are reported separately, not counted as normal between-trip waits."
+  },
+  "terminal_coordination": {
+    "completed_exits": 35,
+    "open_claims": [],
+    "pending_exit_requests": [],
+    "staged_exits": 35,
+    "staged_while_platform_occupied": 2
+  },
+  "unfinished_trips": 0,
+  "unstarted_trips": 0
+}

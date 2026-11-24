@@ -1,0 +1,26 @@
+{
+  "requested": 554,
+  "completed": 554,
+  "departures_within_one_minute": 554,
+  "departures_within_five_minutes": 554,
+  "mean_departure_delay_s": 0,
+  "max_departure_delay_s": 0,
+  "no_positive_delay": 420,
+  "within_30_seconds": 552,
+  "within_one_minute": 554,
+  "within_five_minutes": 554,
+  "mean_delay_s": 0.41580267116050856,
+  "median_delay_s": 0.0,
+  "p95_delay_s": 0.18765735626220703,
+  "max_delay_s": 49.43372821807861,
+  "scored_legs": 12509,
+  "moving_hours": 193.28369825614823,
+  "intermediate_station_wait_hours": 144.2689912494686,
+  "stop_arrivals_within_30s": 12500,
+  "stop_departures_within_30s": 12493,
+  "max_stop_arrival_lateness_s": 92.54574227333069,
+  "max_stop_departure_lateness_s": 72.3407814502716,
+  "rolling_speed_cap_counts": {
+    "20": 10635
+  }
+}

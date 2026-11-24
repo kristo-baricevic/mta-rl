@@ -194,6 +194,8 @@ class LBaseline:
                     alternatives=[copy.deepcopy(self.paths[name]['phases']) for name in p['arrival_movement_choices']]
                 else:alternatives=[[dict(segments=[self.normal(p['normal_platform_ids'][i],p['normal_platform_ids'][i+1])],pause_before_s=0)]]
                 departure=max(ready,epoch+rows[i]['departure_s'])
+                if getattr(self,'passenger_bridge',None):
+                    self.passenger_bridge.stop(d['instance_id'],rows[i]['stop_id'],self.engine.now,departure)
                 target=epoch+rows[i+1]['arrival_s'] if final else min(epoch+rows[i+1]['arrival_s'],epoch+rows[i+1]['departure_s']-10)
                 result=yield Task(f"service:{d['instance_id']}:{i}",alternatives,departure,target,
                     preferred_choice=self.eight_av_choices.get(d['instance_id']) if final and d['destination']=='L01' else None,
@@ -201,6 +203,8 @@ class LBaseline:
                     pace_to_target=not (self.calibration and self.calibration.get('clear_terminal_promptly') and ((final and p['arrival_movement_choices']) or (i==0 and p['departure_movement_choices']))))
                 if i==0:self.records[d['instance_id']]['departure_s']=result['motion_start_s']
                 self.stops.append(dict(instance_id=d['instance_id'],stop_id=rows[i+1]['stop_id'],arrival_s=self.engine.now,leg_departure_s=result['motion_start_s'],scheduled_departure_s=epoch+rows[i]['departure_s']))
+                if getattr(self,'passenger_bridge',None):
+                    self.passenger_bridge.arrive(d['instance_id'],rows[i+1]['stop_id'],self.engine.now)
                 ready=self.engine.now+10
                 if final and p['arrival_movement_choices']:berth=result['choice']+1
             self.records[d['instance_id']]['arrival_s']=self.engine.now
@@ -253,9 +257,17 @@ class LBaseline:
         if destination=='L29' or vehicle not in self.final_8av_keep:
             if self.can_park(vehicle):yield from self.park(berth,final=True)
 
-    def run(self):
+    def initialize(self):
+        if self.engine.programs or self.engine.started:raise RuntimeError('Simulator already initialized; construct a new instance to reset.')
         for vehicle,r in sorted(self.initial.items()):self.engine.add(vehicle,self.program(vehicle),r['part_id'],r['centre_m'])
+
+    def run(self):
+        self.initialize()
         self.engine.run(self.cutoff)
+        return self.save_results()
+
+    def save_results(self,output_dir=None):
+        if self.engine.now!=self.cutoff:raise RuntimeError('Run to cutoff before saving final results.')
         # A first leg may still be moving at cutoff; departure already happened.
         for move in self.engine.moves:
             if move['label'].startswith('service:') and move['label'].endswith(':0') and move['motion_start_s']<=self.cutoff:
@@ -283,7 +295,7 @@ class LBaseline:
         summary['calibrated_assumptions']=self.calibration
         from storage_audit import audit_storage
         summary['storage_audit'],stationary,storage=audit_storage(self)
-        out=ROOT/'physical_results'/f'{self.profile}_{self.hours}h{suffix}';out.mkdir(parents=True,exist_ok=True)
+        out=Path(output_dir) if output_dir is not None else ROOT/'physical_results'/f'{self.profile}_{self.hours}h{suffix}';out.mkdir(parents=True,exist_ok=True)
         save(out,'trips',output,True);save(out,'stops',self.stops);save(out,'movements',self.engine.moves);save(out,'protection_waits',self.engine.waits)
         dump(out/'pending.json',pending);dump(out/'summary.json',summary)
         dump(out/'blocked_details.json',self.engine.blocked_details)

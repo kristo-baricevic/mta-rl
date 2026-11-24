@@ -1,0 +1,14 @@
+[
+  {
+    "blocked_by": [
+      "L025"
+    ],
+    "label": "final_myrtle_storage",
+    "position": [
+      "BMT-Q-1::part0",
+      9754.463845336082
+    ],
+    "vehicle_id": "L003",
+    "waiting_since_s": 1794809852.369077
+  }
+]

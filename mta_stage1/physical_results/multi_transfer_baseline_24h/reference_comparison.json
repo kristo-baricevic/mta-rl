@@ -1,0 +1,63 @@
+{
+  "controller": "FollowTimetable",
+  "reference": "mta_stage1/physical_results/calibrated_service_24h",
+  "wall_seconds": 89.68887662503403,
+  "metrics": {
+    "requested": 554,
+    "completed": 554,
+    "departures_within_one_minute": 554,
+    "departures_within_five_minutes": 554,
+    "mean_departure_delay_s": 0,
+    "max_departure_delay_s": 0,
+    "no_positive_delay": 420,
+    "within_30_seconds": 552,
+    "within_one_minute": 554,
+    "within_five_minutes": 554,
+    "mean_delay_s": 0.41580267116050856,
+    "median_delay_s": 0.0,
+    "p95_delay_s": 0.18765735626220703,
+    "max_delay_s": 49.43372821807861
+  },
+  "comparisons": {
+    "trips": {
+      "rows": 554,
+      "exact_match": true
+    },
+    "stops": {
+      "rows": 22645,
+      "exact_match": true
+    },
+    "movements": {
+      "rows": 22945,
+      "exact_match": true
+    },
+    "protection_waits": {
+      "rows": 22945,
+      "exact_match": true
+    },
+    "resolved_duties": {
+      "rows": 995,
+      "exact_match": true
+    },
+    "terminal_and_yard_waits": {
+      "rows": 1097,
+      "exact_match": true
+    },
+    "final_positions.json": {
+      "exact_match": true
+    },
+    "terminal_claims.json": {
+      "exact_match": true
+    },
+    "dispatch_deferrals.json": {
+      "exact_match": true
+    },
+    "protection_rules.json": {
+      "exact_match": true
+    },
+    "resolved_movements.json": {
+      "exact_match": true
+    }
+  },
+  "all_exact": true
+}

@@ -1,0 +1,30 @@
+{
+  "all_passed": true,
+  "physical_timestamps_match": true,
+  "summary": {
+    "time_s": 1794816000,
+    "requested_passengers": 5,
+    "accounted_passengers": 5,
+    "states": {
+      "not_started": 0,
+      "walking": 0,
+      "waiting": 0,
+      "boarding": 0,
+      "onboard": 0,
+      "alighting": 0,
+      "completed": 5
+    },
+    "successful_connections": 2,
+    "missed_connections": 3,
+    "unresolved_connections": 0,
+    "completed_passengers": 5,
+    "unfinished_passengers": 0,
+    "person_seconds": {
+      "walking": 600.0,
+      "waiting": 4175.050572156906,
+      "boarding": 13.0,
+      "onboard": 321.1281187534332,
+      "alighting": 13.0
+    }
+  }
+}
