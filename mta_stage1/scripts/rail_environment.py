@@ -39,9 +39,10 @@ class RailEnvironment:
                 paths=[]
                 for phases in task.alternatives:
                     key=tuple((p.get('pause_before_s',0),tuple((s['part_id'],s['from_m'],s['to_m'],s['length_m'],s['speed_cap_m_s']) for s in p['segments'])) for p in phases)
+                    key=(engine.kinematics(vehicle),key)
                     if key not in self._durations:
                         fractions=(.25,.5,.75,1.) if len(phases)==1 else (1.,)
-                        self._durations[key]=tuple(SpeedOption(f,sum(p.get('pause_before_s',0)+Motion([dict(s,speed_cap_m_s=s['speed_cap_m_s']*f) for s in p['segments']]).duration for p in phases)) for f in fractions)
+                        self._durations[key]=tuple(SpeedOption(f,sum(p.get('pause_before_s',0)+engine.motion_for(vehicle,[dict(s,speed_cap_m_s=s['speed_cap_m_s']*f) for s in p['segments']]).duration for p in phases)) for f in fractions)
                     paths.append(PathObservation(self._durations[key],bool(task.pace_to_target and len(phases)==1)))
                 part,position=engine.positions[vehicle]
                 trains.append(TrainObservation(vehicle,task.label,part,position,task.earliest,task.target,tuple(paths)))

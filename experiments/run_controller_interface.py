@@ -8,7 +8,7 @@ from rail_environment import RailEnvironment
 from controller_interface import FollowTimetable,DepartWhenAllowed
 from summarize_punctuality import summarize
 
-def main(mode,output_dir=None):
+def main(mode,output_dir=None,serializable_programs=False):
     out=ROOT/'physical_results'/f'interface_{mode}_24h'
     if output_dir is not None:out=Path(output_dir)
     if out.exists():raise FileExistsError(out)
@@ -20,7 +20,14 @@ def main(mode,output_dir=None):
             if row['path'].startswith('physical_results/calibrated_service_24h/'):
                 assert hashlib.sha256((ROOT/row['path']).read_bytes()).hexdigest()==row['sha256'],row['path'];verified+=1
         assert verified>0
-    env=RailEnvironment();batch=env.reset();controller=FollowTimetable() if mode=='timetable' else DepartWhenAllowed()
+    factory=None
+    if serializable_programs:
+        from run_physical_baseline import LBaseline
+        def factory():
+            sim=LBaseline('calibrated_service',24)
+            sim.engine.serializable_programs=True
+            return sim
+    env=RailEnvironment(simulator_factory=factory);batch=env.reset();controller=FollowTimetable() if mode=='timetable' else DepartWhenAllowed()
     started=time.monotonic();last=started
     while not env.done:
         batch=env.step(controller.act(batch)).decisions
@@ -33,11 +40,13 @@ def main(mode,output_dir=None):
         comparisons[name]=dict(rows=len(a),exact_match=a==b)
     for name in ['final_positions.json','terminal_claims.json','dispatch_deferrals.json','protection_rules.json','resolved_movements.json']:
         comparisons[name]=dict(exact_match=json.loads((out/name).read_text())==json.loads((reference/name).read_text()))
-    result=dict(controller=type(controller).__name__,reference=str(reference.relative_to(REPO)),wall_seconds=time.monotonic()-started,
+    result=dict(controller=type(controller).__name__,serializable_programs=serializable_programs,reference=str(reference.relative_to(REPO)),wall_seconds=time.monotonic()-started,
         metrics=summarize(out),comparisons=comparisons,all_exact=all(r['exact_match'] for r in comparisons.values()))
     (out/'reference_comparison.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result,indent=2),flush=True)
     assert result['all_exact'], 'Records differ; see reference_comparison.json'
     assert summary['all_requested_trips_completed'] and summary['final_storage_complete']
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('mode',choices=['timetable','maximum_speed']);p.add_argument('--output-dir');args=p.parse_args();main(args.mode,args.output_dir)
+    p=argparse.ArgumentParser();p.add_argument('mode',choices=['timetable','maximum_speed']);p.add_argument('--output-dir')
+    p.add_argument('--serializable-programs',action='store_true')
+    args=p.parse_args();main(args.mode,args.output_dir,args.serializable_programs)

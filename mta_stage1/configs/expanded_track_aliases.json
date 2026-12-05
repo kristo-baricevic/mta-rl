@@ -1,0 +1,363 @@
+{
+  "status": "historical_source_crosswalk_not_operating_permission",
+  "aliases": [
+    {
+      "service": "G",
+      "station_id": "G22",
+      "source_track": "D1",
+      "physical_route_id": "IND-E-1",
+      "evidence": "Court Square G22: August working-schedule D1 label; archived Station 281 platform plan transcription assigns E1 SB, E2 NB, length 658 ft. Nearby GIS contains IND-E-1/2. See runs/expanded_setup_20261203/operating_evidence/secondary_platforms.json; source https://map.subs.nyc/data.js. This reconciles names, not operating permission."
+    },
+    {
+      "service": "G",
+      "station_id": "G22",
+      "source_track": "D2",
+      "physical_route_id": "IND-E-2",
+      "evidence": "Court Square G22: August working-schedule D2 label; archived Station 281 platform plan transcription assigns E1 SB, E2 NB, length 658 ft. Nearby GIS contains IND-E-1/2. See runs/expanded_setup_20261203/operating_evidence/secondary_platforms.json; source https://map.subs.nyc/data.js. This reconciles names, not operating permission."
+    },
+    {
+      "service": "A",
+      "station_id": "H06",
+      "source_track": "F3",
+      "physical_route_id": "IND-F-3A",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "A",
+      "station_id": "H06",
+      "source_track": "F4",
+      "physical_route_id": "IND-F-4A",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "A",
+      "station_id": "H07",
+      "source_track": "F3",
+      "physical_route_id": "IND-F-3A",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "A",
+      "station_id": "H07",
+      "source_track": "F4",
+      "physical_route_id": "IND-F-4A",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "A",
+      "station_id": "H08",
+      "source_track": "F3",
+      "physical_route_id": "IND-F-3A",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "A",
+      "station_id": "H08",
+      "source_track": "F4",
+      "physical_route_id": "IND-F-4A",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "A",
+      "station_id": "H09",
+      "source_track": "F3",
+      "physical_route_id": "IND-F-3A",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "A",
+      "station_id": "H09",
+      "source_track": "F4",
+      "physical_route_id": "IND-F-4A",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "A",
+      "station_id": "H10",
+      "source_track": "F3",
+      "physical_route_id": "IND-F-3A",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "A",
+      "station_id": "H10",
+      "source_track": "F4",
+      "physical_route_id": "IND-F-4A",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "A",
+      "station_id": "H11",
+      "source_track": "F3",
+      "physical_route_id": "IND-F-3A",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "A",
+      "station_id": "H11",
+      "source_track": "F4",
+      "physical_route_id": "IND-F-4A",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "E",
+      "station_id": "G05",
+      "source_track": "A1",
+      "physical_route_id": "IND-D-1A",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "E",
+      "station_id": "G05",
+      "source_track": "A2",
+      "physical_route_id": "IND-D-2A",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "E",
+      "station_id": "G06",
+      "source_track": "A1",
+      "physical_route_id": "IND-D-1A",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "E",
+      "station_id": "G06",
+      "source_track": "A2",
+      "physical_route_id": "IND-D-2A",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "E",
+      "station_id": "G07",
+      "source_track": "A1",
+      "physical_route_id": "IND-D-1A",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "E",
+      "station_id": "G07",
+      "source_track": "A2",
+      "physical_route_id": "IND-D-2A",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "F",
+      "station_id": "D43",
+      "source_track": "0E",
+      "physical_route_id": "BMT-E-E",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "F",
+      "station_id": "D43",
+      "source_track": "0F",
+      "physical_route_id": "BMT-E-F",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "N",
+      "station_id": "D43",
+      "source_track": "0A",
+      "physical_route_id": "BMT-E-A",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "N",
+      "station_id": "D43",
+      "source_track": "0B",
+      "physical_route_id": "BMT-E-B",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "Q",
+      "station_id": "D43",
+      "source_track": "0C",
+      "physical_route_id": "BMT-E-C",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "Q",
+      "station_id": "D43",
+      "source_track": "0D",
+      "physical_route_id": "BMT-E-D",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "J",
+      "station_id": "M11",
+      "source_track": "JM",
+      "physical_route_id": "BMT-J-3/4",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "J",
+      "station_id": "M18",
+      "source_track": "JM",
+      "physical_route_id": "BMT-J-4",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "M",
+      "station_id": "M11",
+      "source_track": "JM",
+      "physical_route_id": "BMT-J-3/4",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "M",
+      "station_id": "M18",
+      "source_track": "JM",
+      "physical_route_id": "BMT-J-4",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "Z",
+      "station_id": "M11",
+      "source_track": "JM",
+      "physical_route_id": "BMT-J-3/4",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "Z",
+      "station_id": "M18",
+      "source_track": "JM",
+      "physical_route_id": "BMT-J-4",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "J",
+      "station_id": "M21",
+      "source_track": "J1",
+      "physical_route_id": "BMT-J-H1",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "Z",
+      "station_id": "M21",
+      "source_track": "J1",
+      "physical_route_id": "BMT-J-H1",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "R",
+      "station_id": "B12",
+      "source_track": "DM",
+      "physical_route_id": "BMT-D-3/4",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "R",
+      "station_id": "B16",
+      "source_track": "DM",
+      "physical_route_id": "BMT-D-3/4",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "R",
+      "station_id": "B21",
+      "source_track": "DM",
+      "physical_route_id": "BMT-D-3/4",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "R",
+      "station_id": "R27",
+      "source_track": "BM",
+      "physical_route_id": "BMT-B-3/4",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "W",
+      "station_id": "B12",
+      "source_track": "DM",
+      "physical_route_id": "BMT-D-3/4",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "W",
+      "station_id": "B16",
+      "source_track": "DM",
+      "physical_route_id": "BMT-D-3/4",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "W",
+      "station_id": "B21",
+      "source_track": "DM",
+      "physical_route_id": "BMT-D-3/4",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "W",
+      "station_id": "R27",
+      "source_track": "BM",
+      "physical_route_id": "BMT-B-3/4",
+      "evidence": "December 3 approved physical-gap crosswalk: historical working-schedule label and nearby GIS track at this station. Station-specific suffix/chain/middle-track naming interpretation; accept only after full prescribed path continuity and fit checks. Original labels retained. See docs/2026-12-03-expanded-physical-gap-assumptions.md",
+      "status": "approved_model_crosswalk"
+    },
+    {
+      "service": "A",
+      "station_id": "H05",
+      "source_track": "A3",
+      "physical_route_id": "IND-F-3A",
+      "status": "approved_model_crosswalk",
+      "evidence": "Far Rockaway branch between H04 and H06; source A3 maps to continuous GIS F3A, not distant IND-A-3."
+    },
+    {
+      "service": "A",
+      "station_id": "H05",
+      "source_track": "A4",
+      "physical_route_id": "IND-F-4A",
+      "status": "approved_model_crosswalk",
+      "evidence": "Far Rockaway branch between H06 and H04; source A4 maps to continuous GIS F4A, not distant IND-A-4."
+    },
+    {
+      "service": "2",
+      "station_id": "261",
+      "source_track": "YB",
+      "physical_route_id": "IRT-W-2",
+      "status": "approved_model_crosswalk",
+      "evidence": "Unlocated working point between 212S and 213S; both observed stops use W2 and the GIS has one continuous W2 through this interval. YB has no literal GIS counterpart; this is the approved shortest compatible path assumption, not a verified MTA label equivalence."
+    }
+  ]
+}

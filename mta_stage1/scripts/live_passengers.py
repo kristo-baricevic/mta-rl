@@ -23,9 +23,11 @@ class ExternalPassengers(PassengerEngine):
 
 
 class LiveTransfers:
+    passenger_engine_class = ExternalPassengers
+
     def __init__(self,incoming,visits):
         self.incoming=tuple(incoming);self.visits=tuple(visits)
-        self.engine=ExternalPassengers();self.links=[];self.opened=set();self.started_groups=set()
+        self.engine=self.passenger_engine_class();self.links=[];self.opened=set();self.started_groups=set()
         self.inbound_ready={}
         for item in self.incoming:
             from passengers import finite
