@@ -140,7 +140,7 @@ class LBaseline:
                           allow_terminal_storage_fallback=final)
         return None if result is None else self.slots[result['choice']]
     def can_park(self,vehicle):
-        return any(self.engine.p.can_acquire(vehicle,self.engine.p.parked(s['part_id'],s['centre_m'])) for s in self.slots)
+        return any(self.engine.p.can_acquire(vehicle,self.engine.p.parked(s['part_id'],s['centre_m'],vehicle=vehicle)) for s in self.slots)
     def go_from_8av(self,berth,destination):
         yield from self.move(f'8av_depart_berth{berth}')
         # Departure path ended at 6 Av on Q1. Continue to the selected destination.

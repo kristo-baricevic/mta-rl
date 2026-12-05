@@ -1,5 +1,18 @@
 **Frozen reference:** [L-only nominal baseline v1](../baselines/l-only-nominal-v1-2026-11-22/README.md) is the fixed comparison for subsequent experiments. Its read-only archive preserves code, processed inputs, settings and the three accepted runs. Do not overwrite v1; use a new version for future baseline revisions.
 
+**Latest diagnostic:** Corrected merge ordering and overly broad crossover locks. The new six-train blockage clears in a local replay, the original seven blocking pairs pass, and 571 automated tests pass. See [repair evidence](../runs/blocking_repairs_20261204/MERGE_LOCK_REPAIR.md). The previous full-day attempt stopped during warm-up; full-network punctuality after these changes remains unmeasured. Timetable, fleet and frozen L reference are unchanged.
+
+**December 4 status:** The user accepted the subsecond differences in the two-trip correction. The attempted full-day run exposed a large backlog and was stopped at the user’s request before finishing. No full-day pass or completion rate is claimed. A bounded diagnostic is now tracing the earliest sustained blocking chains and saving snapshots during execution. The real timetable, finite fleet and frozen L reference remain unchanged.
+
+**December 4 Task 2.4 two-trip follow-up:** [Candidate and regression checks](../runs/one_line_timing_20261204/REPORT.md). Earlier empty departures and coordinated storage exits bring both 1-line trips in on time. All 184 due trips finish; no final-arrival delay worsens. Subsecond departure/intermediate differences remain, so strict no-regression acceptance is still open. The real timetable, finite fleet and frozen L reference remain unchanged. This does not complete Stage 2.
+
+**December 4 Task 2.4 yard/terminal follow-up:** [Accepted rerun and remaining work](../runs/yard_timing_20261204/REPORT.md). All 184 trips due by the 4.5-hour cutoff finish, with no circular waits or detected protection violations. The real timetable, finite fleet and passenger-trip assignments remain fixed. Selected initial empty departures use measured travel allowances; storage prefers clear access; local exits release behind the train and protect their clearance platform. 543 tests pass and frozen L detailed replay is exact. Two 1 trips remain over five minutes late, and full-day, background-service and passenger validation still prevent Stage 2 completion.
+
+**December 4 Task 2.4 validation:** [Overdue-trip investigation](../runs/expanded_fleet_20261203/OVERDUE_REPORT.md). Corrected opposing-track shortcuts, initial parking obstructions and local reversal coordination while preserving real stop times, the finite fleet and all vehicle-trip links. At the matched four-hour cutoff, 128/129 due trips finish instead of 91/129; all original 38 overdue trips finish during the continuation. Yard departure timing, later terminal queues, full-day validation and passenger/background-service integration remain unfinished. This does not complete Stage 2. 535 tests pass and the frozen L replay is exact.
+
+**December 3 demand-scope correction:** The user approved matching demand to the same 19 services. Prepare a fixed population using nominal scheduled journeys of at most two hours, including waiting, walking and riding; retain unsupported/longer journeys in an exclusion report. Never remove included passengers because of simulated delays or unfinished journeys. Input errors still block validation. See [the rule and first-day results](2026-12-03-passenger-demand-scope.md). Expanded track and finite-fleet work remain unfinished; this does not complete Stage 1 or the expanded Stage 2 simulator.
+
+
 **22 November implemented update:** [Calibrated L-only nominal baseline](../mta_stage1/CALIBRATED_BASELINE.md) meets the predeclared near-perfect timing target: all 554 first departures exactly on time, 552 final arrivals within 30 seconds, all within one minute. Confirmed over 48 continuous hours and with half-second steps; 124 tests pass. Stage 2.2 nominal calibration is complete under labeled assumptions; the rest of Stage 2 remains scoped below. Earlier assessment/status entries are historical.
 
 **22 November strategy assessment (proposed, not implemented):** [L-only baseline reset](2026-11-22-mta-baseline-reset.md). Stop adding platform exceptions. First separate clear-track timing assumptions from queueing, then replace independent trip/platform/yard rules with one terminal dispatcher and automatic per-trip regression traces. Keep the existing physical engine, real timetable and 25 trains. This supplements Stage 2.2; current run results below remain the latest executed baseline.
@@ -49,6 +62,8 @@ The L-only simulator and recreation must be established before claiming the tran
 
 ## Stage 1 — Validate maps, schedules, walking links, and passenger assumptions
 
+**December 3 connecting-line physical inputs:** [Current build and checks](../runs/expanded_physical_approved_20261203/REPORT.md). The user approved the physical-gap rules and requested reuse of saved measurements. All 219 stopping patterns now have continuous prescribed paths, independently checked against all 36,688 connecting trips in the seven-day timetable. The selected paths use 1,373 measured platform/vehicle/track records, 13 shortest-fitting conflicting measurements and 268 labeled nominal lengths. Historical track order and train direction are preserved; exact locations of unlocated operating points are not invented. Actual parking slots, terminal/storage movements and November vehicle assignments remain unfinished. All 27 frozen L reference hashes are unchanged. This is progress on Tasks 1.1/1.2, not Stage 1 completion.
+
 **Purpose:** Turn the saved research data into inputs the simulator can use, without inventing track connections, train assignments, or measured walking times.
 
 **Prerequisites:** Read the repository instructions and preserve the archived source files. The earlier integrity check passed for 289 archived files; rerun it if the archive changes.
@@ -68,6 +83,8 @@ The L-only simulator and recreation must be established before claiming the tran
 - [ ] Run `rtk proxy python -m pytest tests/data/test_inputs.py -q`; all cases pass. Build inputs with `rtk proxy python -m mta_rl.cli build-data --config configs/smoke.toml`; all required L routes resolved or a blocking report produced. A blocking report is not milestone completion.
 
 ### Task 1.2 — Document the full study coverage and passenger assumptions
+
+**December 3 expanded-input continuation:** [Source build and remaining checks](../runs/expanded_setup_20261203/REPORT.md). The complete October OD extract (10,671,532 rows) is saved with per-partition count/sum checks; records outside the selected station set remain explicit. Whole weekday/weekend working schedules preserve all 19 study services, background-service evidence, and non-revenue movements. Pattern-specific mapping produces 775 geometry-backed connecting-service sections, with shared resources represented once. These are input-preparation results, not completion of expanded physical paths, operating assumptions, November fleet assignments, or passenger generation. The user approved multiple transfers within the same 19 services, and later approved the expanded operating settings. See [active continuation](../runs/expanded_setup_20261203/CONTINUATION.md) for implementation and current verification. All 398 tests pass; a new frozen L comparison is exact.
 
 **Files:** `data/derived/{l,expanded}/coverage.json`, `configs/assumptions.toml`, `data/derived/transfer_links.parquet`, `tests/data/test_coverage.py`.
 
@@ -92,6 +109,8 @@ The L-only simulator and recreation must be established before claiming the tran
 - [ ] Inputs distinguish verified data from assumptions and are reproducible from preserved sources.
 
 ## Stage 2 — Build and check the simulator and simple train-control methods
+
+**December 3 resumption:** Per-vehicle boarding/alighting rates now govern passenger service and incoming-transfer estimates, and the waiting comparison accepts per-vehicle rates. Frozen L results reproduce exactly. See [verification and remaining setup](../runs/setup_resumption_20261203/REPORT.md). This does not complete expanded physical inputs or the full expanded simulator.
 
 **Started:** [Provisional speeds and first timetable timing baseline](../mta_stage1/TIMETABLE_BASELINE.md). Four 24-hour no-conflict timing runs are available. These earlier runs are superseded by the [L-only physical baseline](../mta_stage1/PHYSICAL_BASELINE.md): 57 tests pass; both profiles complete 554 trips with 25 reused vehicles and no reservation conflicts. Substantial delays remain. Tasks 2.1 and 2.2 remain partially open for the shared action interface, mid-motion events, the second baseline and capacity review. Implementation currently lives in the isolated input package rather than the planned src layout.
 
@@ -150,6 +169,13 @@ Implement the non-learning `RailEnvironment` reset/step wrapper and baseline obs
 
 ### Task 2.4 — Connect the full set of subway services
 
+**2026-12-02 L–G demonstration:** The existing L fleet now runs alongside full scheduled G routes in a bounded two-hour overnight window, including prior-service-day carry-in trips. Both services use the same physical clock, timetable controller, and passenger bridge. Eight end-to-end cases cover three walking times, a late inbound G, full G/L trains, group splitting, slow boarding, and trains without passengers. All 14 test passengers finish in every passenger case; all 17 scored L departures and 17 overlapping G trips complete. Slow boarding physically delays a G departure by 47 seconds. **308 tests pass**, and a fresh 24-hour L-only run exactly reproduces the frozen baseline. See [results, source hashes, assumptions, and route map](../runs/lg_transfer/REPORT.md).
+
+- [x] Demonstrate L plus one connecting service with live transfers in both directions, actual train timestamps, capacity limits, and passenger accounting.
+- [ ] Replace the demonstration's simplified G directional tracks/staging and one-vehicle-per-trip assignment with reviewed G operating inputs before claiming a validated G or expanded-network model. Include shared F operations where required.
+
+The demonstration uses canonical GTFS shape distances, assumed G speeds/station times, and abstract staging extensions. It does not complete the full-service expansion, G terminal reuse, rush-hour capacity validation, transfer-aware RL, or long-horizon transfer studies. The combined full-expansion task below remains open.
+
 **Files:** `src/mta_rl/data/{geometry,schedules,transfers}.py`, `src/mta_rl/sim/{engine,protection,fleet,passengers}.py`, `configs/expanded_baseline.toml`, `tests/data/test_expanded_routes.py`.
 
 **Interfaces:** Reuse `build_inputs(DataConfig) -> InputBundle`, `assign_fleet(...) -> FleetPlan`, and the non-learning `RailEnvironment` from Tasks 1.1 and 2.2. Build the selected 19-service simulation with the same physical and passenger engines; do not require reward computation or trained models here.
@@ -186,6 +212,16 @@ Implement the non-learning `RailEnvironment` reset/step wrapper and baseline obs
 
 ### Task 3.1 — RL environment and one-process learner
 
+**2026-12-02 repeated training:** Three new models, using seeds 7, 19, and 43, each received exactly 100,000 training examples. Each completed all 554 scored trips without further learning; 553 were within one minute, with mean final lateness from 0.91 to 2.29 seconds. These bounded runs establish repeatability of completion, not convergence or superiority to timetable control. Current full suite: **295 tests passed**. See [reproduction instructions](../experiments/L_ONLY_RELIABILITY.md) and [saved evidence](../runs/l_reliability/consistency/). Earlier dated progress notes below describe their then-current scope.
+
+**2026-12-01 observation review:** Added current and upcoming speed limits, departure/arrival-target timing, station/terminal state, physical clearance for the preferred and any alternative route, and protected distance ahead. The v3 learner uses a versioned 36-input schema with fresh three-pass training; dynamics/reward remain v2. See [information audit and current comparison](../experiments/OBSERVATIONS_V3.md). Multi-seed generalization and distributed collection remain incomplete.
+
+**2026-12-01 control extension:** Added optional departure holding and online terminal-approach speeds, retaining physical protection and the unchanged legacy runner. The v2 reward penalizes ongoing arrival/departure lateness in addition to stop completion. Fresh three-pass training and a full-day comparison use the same extended physical model for timetable and RL policies. See [control/reward definition and saved results](../experiments/PUNCTUALITY_V2.md). This is a punctuality extension rather than the original German stop-only reward; it does not complete the multi-worker or transfer studies.
+
+**2026-12-01 progress:** Implemented single-worker dueling Double DQN, prioritized replay, trip-separated three-step returns, masks, and learner checkpoints. The simple signal task learned both correct actions with two seeds; a bounded L-line run collected 10,495 examples and made 2,607 updates. Full suite: 213 tests passed. See [results, settings, and remaining work](../experiments/SINGLE_WORKER_DQN.md). The bounded L run used warmup trips, not the scored day; distributed collection and end-to-end simulator restart remain incomplete.
+
+**2026-11-24 progress:** Added the L-only 20-second environment and per-trip transition collector, in-motion mainline speed requests, ordered +1 stop rewards, trip completion, cutoff handling, and vehicle reuse tests. See [code, decisions, and reproduction commands](../experiments/L_ONLY_RL_LOOP.md). Replay, neural learner/optimizer, Double DQN targets, and the learning-curve demonstration remain unimplemented in this loop; Task 3.1 is partial.
+
 **Files:** `src/mta_rl/env/{environment,observations,rewards}.py`, `learning/{model,returns,replay,learner}.py`, `tests/env/test_observations.py`, `tests/learning/test_targets.py`, `tests/learning/test_replay.py`.
 
 **Interfaces:** implement `RailEnvironment`, `Replay`, and `Learner` from the technical reference, “Files and interfaces”. Input dimensions are generated from and hashed with the observation schema; no hidden variable-sized features.
@@ -200,6 +236,17 @@ Implement the non-learning `RailEnvironment` reset/step wrapper and baseline obs
 
 ### Task 3.2 — Disruptions and long-running state
 
+**2026-12-02 implemented and checked:** `mta_stage1/scripts/random_disruptions.py` generates random entry restrictions and per-vehicle distance-based breakdowns, including empty-train distance and recovery. Tests cover repeatability, event statistics, overlapping restrictions, movement-step failures, and incident cutoff. A matched zero-event/random-event day completed all 554 trips in both cases. The random run had four breakdowns (including warm-up) and three entry restrictions under explicitly assumed rates. A separate seven-day nominal timetable run completed **3,714/3,714** trips with the same 25 trains and no overnight resets. Entry restrictions let already committed movements clear; they are not sudden obstacles under moving trains. Failure-enabled empty movements are interruptible, so their zero-event comparison uses that same optional mode. **Delayed incident announcements remain unfinished.** See [scope and commands](../experiments/L_ONLY_RELIABILITY.md).
+
+- [x] Verify distance accounting for physical trains, including empty movements and trip reuse.
+- [x] Check random event statistics and repeatability, zero rates, overlapping restrictions, and failure/recovery while moving.
+- [x] Save a seven-day timetable run with one continuous physical state and retained pending departures.
+- [ ] Add delayed announcements and test that information stays hidden until announced.
+
+The original combined checks below remain open where they include delayed announcements or the earlier proposed file layout.
+
+**2026-12-01 controlled tests:** Added optional temporary passenger-train stop orders with physical braking, overlapping-order handling, recovery, and hidden future times. A short real L-line training/evaluation experiment includes the East 105 St missed-departure case and separately declared disruption timings. See [scope, commands, and results](../experiments/CONTROLLED_DISRUPTIONS.md). This is a deterministic development check; random failures, mileage accounting, delayed announcements, and seven-day continuity remain incomplete.
+
 **Files:** `src/mta_rl/sim/disruptions.py`, `tests/sim/test_disruptions.py`, `configs/l_disrupted.toml`.
 
 **Interfaces:** `make_disruptions(config: DisruptionConfig, streams: RandomStreams) -> list[Disruption]`; `advance_vehicle_hazard(vehicle, travelled_m: float) -> FailureEvent | None`. `RandomStreams` holds independent generators keyed by demand, infrastructure, vehicle failure index, exploration, and replay sampling.
@@ -210,6 +257,16 @@ Implement the non-learning `RailEnvironment` reset/step wrapper and baseline obs
 - [ ] Run `rtk proxy python -m pytest tests/sim/test_disruptions.py -q`; save one seven-day baseline run with no midnight resets and retained backlog. No need to implement alternative generators.
 
 ### Task 3.3 — Parallel collection, restart, and profiling
+
+**2026-12-02 asynchronous follow-up:** `AsyncTrainer` now accepts whichever worker finishes first and assigns its next batch before learning, with one outstanding batch per worker and exact reserved budgets. A save request drains outstanding work before atomically saving worker states, unsent buffers, and the accepted ledger. Sending and receiving both have time limits; worker failure prevents continuation or a new checkpoint. All **301 tests pass**. Actual four-worker L-line restoration retained state and accounting through a partial final budget. The sequential 100,000-example development comparison took 51.39 seconds with rounds and 46.75 seconds asynchronously; this single short comparison is not a general speedup guarantee. See [implementation and scope](../experiments/ASYNC_COLLECTION.md) and [full-day results](../runs/async_collection/REPORT.md). The earlier synchronous limitation below is superseded by this follow-up.
+
+**2026-12-02 implementation:** `parallel_collection.py` runs one central learner with actual spawned collectors. It enforces exact accepted-example budgets, bounded batches, duplicate rejection, weight refresh, and fail-closed handling of worker crashes. `training_restart.py` saves the learner and action history atomically; restoration replays train actions to rebuild the simulator, then verifies state. Actual L-line checks reproduced subsequent rewards/model updates across midnight and across a two-worker restart, including an incomplete final batch. The tested single-worker and two-worker checkpoints together occupied 17.95 MB; single-worker reconstruction took 36.90 seconds. **Collection currently uses synchronous rounds; fully asynchronous APEX remains unfinished.** The measured 1/2/4-process results and chosen development setting are recorded in the [reliability report](../runs/l_reliability/REPORT.md). Expanded/passenger-heavy measurements remain required.
+
+- [x] Exercise two and four actual processes, exact budgets, duplicate/conflicting IDs, worker crashes, and clean shutdown.
+- [x] Verify atomic round-boundary checkpoints, corruption rejection, pending buffers, and identical next accepted work after restart.
+- [x] Verify actual L-line state and next learning updates after replay-based restart, including an interruption spanning midnight.
+- [x] Complete asynchronous collection with bounded outstanding work, exact budgets, and verified checkpoint accounting; other German-experiment fidelity choices remain separate.
+- [ ] Repeat compute/storage measurements with the passenger extension before fixing final study budgets.
 
 **Files:** `src/mta_rl/learning/{workers,checkpoint}.py`, `tests/learning/test_workers.py`, `tests/learning/test_restart.py`.
 
@@ -223,6 +280,10 @@ Implement the non-learning `RailEnvironment` reset/step wrapper and baseline obs
 - [ ] Profile 1/2/4 workers for 15 wall-clock minutes after warm-up, record total and per-process memory, transitions/sec, simulated time/sec, update cost, queue stalls, CPU thread count, and storage/day. Repeat after the passenger extension; L-only timing cannot predict systemwide cost.
 
 ### Task 3.4 — Add transfer observations, rewards, and a simple connection-holding comparison
+
+**2026-12-03 correction:** The previous one-decision pilot was a deviation from this plan, not completion of Task 3.4. Its artifacts remain historical and its scores are excluded from the planned experiment. The [conformance record](2026-12-03-plan-conformance.md) maps the original requirements to corrected code and outstanding checks. New code uses the three speed actions, 20-second physical-vehicle episodes, complete passenger journeys, the shared reward formula, and the existing APEX collector/learner pipeline with the written settings. The known-action learning check, passenger holding checks, and an exact frozen-baseline reproduction have passed. Training starts after timetable warm-up. Full-day scenario coverage, passenger-heavy profiling and direct state restoration still block completion; the seven-/28-day studies remain required.
+
+**2026-12-02 bounded implementation:** `experiments/lg_passenger_rl.py` adds transfer observations and a separate passenger-time reward to the existing DQN learner. One physical L–G connection chooses a 0/20/40/60/80-second hold; the original riders' time through the next station is included. Both transfer directions, high and low loads, full trains, and missed connections are included in the [pilot plan](2026-12-02-lg-passenger-reward-plan.md). This is a one-decision learning test, not completion of the full-network or continuing-vehicle tasks below. The comparison rule uses the same observations and waits only when estimated saved waiting time exceeds the time added for people aboard, including boarding duration. Full-network and continuing-vehicle checks below remain unfinished.
 
 **Files:** `src/mta_rl/env/{observations,rewards}.py`, `control/transfer_rule.py`, `configs/{expanded_stop,expanded_transfer}.toml`, `tests/env/test_transfer_reward.py`, `tests/data/test_expanded_routes.py`.
 

@@ -25,6 +25,19 @@ def prefix(speed,cap,distance,dt,braking=1.1,acceleration=1.):
     if t<dt-1e-10:pieces.append((t,dt,x,0.,0.));v=0.
     return x,v,pieces
 
+def controlled_prefix(speed,cap,distance,dt,braking=1.1,acceleration=1.):
+    """Lower a requested speed with physical braking, never an instant jump."""
+    if speed<=cap:return prefix(speed,cap,distance,dt,braking,acceleration)
+    duration=min(dt,(speed-cap)/braking)
+    dx=speed*duration-(braking/2)*duration*duration
+    velocity=max(cap,speed-braking*duration)
+    pieces=[(0.,duration,0.,speed,-braking)]
+    if duration<dt:
+        rest,v,tail=prefix(velocity,cap,max(0.,distance-dx),dt-duration,braking,acceleration)
+        pieces.extend((a+duration,b+duration,x+dx,u,acc) for a,b,x,u,acc in tail)
+        return dx+rest,v,pieces
+    return dx,velocity,pieces
+
 class Trace:
     def __init__(self):
         self.pieces=[];self.starts=[];self.duration=0.;self.distance=0.;self.speed=0.
@@ -59,7 +72,7 @@ class Rolling:
         if speed_fraction is not None:cap*=speed_fraction
         elif task.pace_to_target and task.target is not None:
             for f in [.25,.5,.75,1.]:
-                if self.e.now+Motion([dict(route.segments[0],speed_cap_m_s=cap*f)]).duration<=task.target+1e-8:
+                if self.e.now+self.e.motion_for(v,[dict(route.segments[0],speed_cap_m_s=cap*f)]).duration<=task.target+1e-8:
                     cap*=f;break
         self.states[v]=dict(task=task,age=age,route=route,x=0.,speed=0.,cap=cap,
                             halted=False,trace=None,record=None,trajectory=None)
@@ -73,24 +86,27 @@ class Rolling:
         # Reservations may only add protection until every proposal is ready.
         for v,s in sorted(self.states.items()):
             route=s['route'];x=s['x'];speed=s['speed']
+            acceleration,braking=e.kinematics(v)
             limit=route.distance
             for resource,(enter,leave) in route.spans.items():
                 if leave>x-1e-7 and p.owner.get(resource,v)!=v:
                     limit=min(limit,enter-1e-5)
-            slack=limit-x-speed*speed/2.2
+            slack=limit-x-speed*speed/(2*braking)
             self.checks+=1;self.minimum_slack=min(self.minimum_slack,slack)
             assert slack>=-1e-4,(v,x,speed,limit,slack)
-            if s['halted']:
-                duration=min(dt,speed/1.1);dx=speed*duration-.55*duration*duration
-                velocity=max(0.,speed-1.1*duration)
-                pieces=[(0.,duration,0.,speed,-1.1)] if duration>1e-10 else []
+            if s['halted'] or (getattr(e,'controlled_stops',None) and e.controlled_stops.blocked(v)):
+                duration=min(dt,speed/braking);dx=speed*duration-(braking/2)*duration*duration
+                velocity=max(0.,speed-braking*duration)
+                pieces=[(0.,duration,0.,speed,-braking)] if duration>1e-10 else []
                 if duration<dt:pieces.append((duration,dt,dx,0.,0.))
             else:
-                dx,velocity,pieces=prefix(speed,s['cap'],max(0.,limit-x),dt)
-            newx=x+dx;stopx=newx+velocity*velocity/2.2
+                motion=controlled_prefix if s.get('dynamic_cap',False) else prefix
+                dx,velocity,pieces=motion(speed,s['cap'],max(0.,limit-x),dt,braking,acceleration)
+            newx=x+dx;stopx=newx+velocity*velocity/(2*braking)
+            if getattr(e,'disruptions',None):e.disruptions.travel(v,dx)
             assert stopx<=limit+1e-4,(v,stopx,limit)
             part,a=route.point_at(x);_,b=route.point_at(min(route.distance,stopx))
-            h=p.length/2
+            h=route.length/2
             resources=p.interval_resources(part,min(a,b)-h,max(a,b)+h)
             p.acquire(v,resources)
             if dx<1e-7:self.blocked_seconds+=dt
@@ -109,11 +125,13 @@ class Rolling:
         e=self.e;p=e.p;done=[]
         for v,x,speed in updates:
             s=self.states[v];route=s['route'];s['x']=x;s['speed']=speed
+            _,braking=e.kinematics(v)
             part,centre=route.point_at(x);e.positions[v]=(part,centre)
-            _,stop=route.point_at(min(route.distance,x+speed*speed/2.2));h=p.length/2
+            _,stop=route.point_at(min(route.distance,x+speed*speed/(2*braking)));h=route.length/2
             keep=p.interval_resources(part,min(centre,stop)-h,max(centre,stop)+h)
             p.release_except(v,keep)
-            if route.distance-x<1e-6 and speed<1e-6 and not s['halted']:
+            if (route.distance-x<1e-6 and speed<1e-6 and not s['halted']
+                    and not (getattr(e,'controlled_stops',None) and e.controlled_stops.blocked(v))):
                 e.positions[v]=route.end;p.park(v,*route.end)
                 s['record']['end_s']=e.now;done.append((v,s['record']))
         for v,record in done:del self.states[v];e.next(v,record)

@@ -1,0 +1,22 @@
+{
+  "status": "geometry_crosswalk_under_approved_physical_rules",
+  "basis": "Saved GIS track groups crosschecked by their geographic positions against named yards in the saved secondary yard inventory. These are model storage areas, not verified MTA parking assignments.",
+  "areas": [
+    {"name":"240 St","prefixes":["IRT-BV-"],"classes":["A_10"]},
+    {"name":"148 St","prefixes":["IRT-FL-"],"classes":["A_10"]},
+    {"name":"180 St/Unionport","prefixes":["IRT-WE-","IRT-UN-"],"classes":["A_10"]},
+    {"name":"239 St","prefixes":["IRT-WT-"],"classes":["A_10"]},
+    {"name":"Jerome","prefixes":["IRT-JM-"],"classes":["A_10"]},
+    {"name":"Livonia","prefixes":["IRT-EL-"],"classes":["A_10"]},
+    {"name":"Westchester","prefixes":["IRT-PW-"],"classes":["A_10"]},
+    {"name":"207 St","prefixes":["IND-AT-"],"classes":["B_10","B_8"]},
+    {"name":"Pitkin","prefixes":["IND-AP-"],"classes":["B_10","B_8"]},
+    {"name":"Av X","prefixes":["IND-BX-"],"classes":["B_10"]},
+    {"name":"Coney Island","prefixes":["BMT-CI-"],"classes":["B_10","B_5"]},
+    {"name":"Stillwell","prefixes":["BMT-ST-"],"classes":["B_10","B_5"]},
+    {"name":"Jamaica","prefixes":["IND-DJ-"],"classes":["B_10","B_8"]},
+    {"name":"Rockaway Park","prefixes":["IND-FR-"],"classes":["B_10","B_8"]},
+    {"name":"East New York","prefixes":["BMT-DO-"],"classes":["B_8"]},
+    {"name":"Fresh Pond","prefixes":["BMT-FP-"],"classes":["B_8"]}
+  ]
+}

@@ -2,6 +2,13 @@
 
 Read this alongside the [six-stage implementation plan](2026-11-16-mta-rl-implementation.md). The plan is the work sequence; this document defines the common rules and interfaces used by its tasks. Proposed values remain proposed, not verified MTA settings.
 
+**December 3 passenger selection:** Match demand to the same 19 services using
+the [fixed nominal two-hour journey rule](2026-12-03-passenger-demand-scope.md).
+Keep excluded source records separate; do not count overnight waits as valid
+input journeys. Once selected, passengers remain counted regardless of actual
+delays, full trains or unfinished journeys. Earlier all-source-demand blocking
+language is superseded by this rule; malformed inputs still block validation.
+
 ## What is ready, and what must be built
 
 The repository at `/Users/kristo/Repos/MTA_RL` is a research archive. On 16 November 2026 its read-only verifier passed: 289 listed files, 77,172,647 bytes, no changed files or additions. That establishes archive integrity, not simulator validity.
@@ -118,7 +125,7 @@ Create passenger arrivals and itineraries before a paired test. For each group, 
 
 A successful connection means boarding the intended onward trip after completing the previous leg and walk. Count it once; late trips, capacity denial, and canceled intended trips can cause misses. Deliberately holding the arriving train to make a later departure look like the original target cannot redefine the intended trip.
 
-Start with synthetic origin/destination flows on served routes. Use per-service hourly departure capacity to define reproducible low/medium/high demand scales (initial proposed 20%, 50%, 80% of nominal seats at origin), then check actual load by segment. These are stress settings, not estimated NYC demand. Sample fixed feasible itineraries with zero or one L-related transfer initially, in both directions. Record and vary transfer share independently; do not infer it from station entrance totals.
+The empirical base uses the saved October 2026 origin/destination averages. On December 3 the user approved multiple transfers within the same 19 services. Select the earliest scheduled arrival, breaking ties by fewer transfers and then service/trip identifiers; keep intended journeys fixed across comparisons. See `2026-12-03-passenger-route-choice-decision.md`. Capacity-scaled synthetic flows (20%, 50%, 80% of nominal seats at origin) remain optional stress settings, not estimated NYC demand. Do not infer routes or transfer share from station entrance totals, and do not reduce generated demand to fit available seats.
 
 Walking and train-boarding parameters live in one assumptions file, with low/base/high alternatives. Trains already holding continue boarding as new passengers arrive, up to capacity. Bound intentional extra holding at a station by a proposed 120 seconds, available to every method, and test 60/180-second alternatives during development. Mandatory blockage time is not an intentional-holding violation.
 

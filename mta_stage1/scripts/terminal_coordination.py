@@ -15,17 +15,17 @@ class TerminalCoordinator:
     def exit(self,vehicle,name,phases,earliest):
         assert vehicle not in self.requests and len(phases)==2
         first,second=copy.deepcopy(phases)
-        routes=[Route(p['segments'],self.e.p) for p in [first,second]]
+        routes=[Route(p['segments'],self.e.p,vehicle) for p in [first,second]]
         assert routes[0].end==routes[1].start or (
             routes[0].end[0]==routes[1].start[0] and abs(routes[0].end[1]-routes[1].start[1])<1e-5)
         # The waiting position must fit the whole train and be clear of the
         # terminal junction. It remains an exclusively occupied yard position.
-        parked=self.e.p.parked(*routes[0].end)
+        parked=self.e.p.parked(*routes[0].end,vehicle=vehicle)
         assert not any(r[0]=='switch' and r[1].startswith('canarsie_throat') for r in parked)
         request=dict(name=name,target=routes[1].end,earliest=earliest,
-            target_cells={r for r in self.e.p.parked(*routes[1].end) if r[0]=='cell'},
+            target_cells={r for r in self.e.p.parked(*routes[1].end,vehicle=vehicle) if r[0]=='cell'},
             stage_resources=routes[0].resources,
-            horizon=sum(Motion(p['segments']).duration for p in [first,second])+second.get('pause_before_s',0))
+            horizon=sum(self.e.motion_for(vehicle,p['segments']).duration for p in [first,second])+second.get('pause_before_s',0))
         self.requests[vehicle]=request
         stage=yield Task(name+':stage',[[first]],earliest)
         result=yield Task(name+':platform',[[second]],self.e.now)
@@ -38,7 +38,7 @@ class TerminalCoordinator:
         e=self.e;p=e.p
         # A competing arrival cannot take a promised stopping position. The
         # occupant may depart, and independent movements are still permitted.
-        endpoint_cells={r for r in p.parked(*routes[-1].end) if r[0]=='cell'}
+        endpoint_cells={r for r in p.parked(*routes[-1].end,vehicle=vehicle) if r[0]=='cell'}
         for owner in self.claims:
             if owner!=vehicle and endpoint_cells & self.requests[owner]['target_cells']:
                 return False
@@ -62,10 +62,13 @@ class TerminalCoordinator:
                     dep_routes=e.pending_routes[other]
                     if len(dep_routes)!=1:continue
                     needed=set().union(*(r.resources for r in dep_routes[0]))
+                    # With no shared track/switch resource, clear stays zero.
+                    # Avoid rebuilding motion profiles for unrelated services.
+                    if not any(needed & route.resources for route in routes):continue
                     if not p.can_acquire(other,needed):continue
                     elapsed=0.;clear=0.
                     for phase,route in zip(task.alternatives[e.pending_routes[vehicle].index(routes)],routes):
-                        elapsed+=phase.get('pause_before_s',0);motion=Motion(phase['segments'])
+                        elapsed+=phase.get('pause_before_s',0);motion=e.motion_for(vehicle,phase['segments'])
                         for resource in needed & route.resources:
                             leave=route.spans.get(resource,(0,route.distance))[1]
                             clear=max(clear,elapsed+motion.time_at(min(route.distance,max(0,leave))))

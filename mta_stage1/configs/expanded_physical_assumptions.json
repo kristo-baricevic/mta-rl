@@ -1,0 +1,25 @@
+{
+  "status": "approved_research_assumptions",
+  "approved_by_user": "2026-12-03",
+  "decision": "docs/2026-12-03-expanded-physical-gap-assumptions.md",
+  "platform_fallback_m": {
+    "IRT": {"low": 155, "base": 160, "high": 170},
+    "BMT": {"low": 180, "base": 185, "high": 200},
+    "IND": {"low": 180, "base": 185, "high": 200}
+  },
+  "conflicting_lengths": "shortest_reported_when_all_fit_otherwise_labeled_fallback",
+  "path_rule": "shortest_continuous_compatible_geometry_through_prescribed_waypoints",
+  "reversal_rule": "only_documented_terminal_relay_or_storage_with_full_train_clearance",
+  "storage_rule": "finite_nonoverlapping_positions_on_connected_storage_tracks",
+  "vehicle_rule": "earliest_available_compatible_vehicle_fixed_before_run",
+  "terminal_departure_rule": {
+    "rule": "depart_from_arrival_berth_then_join_prescribed_outbound_track",
+    "approved_by_user": "2026-12-03",
+    "decision": "docs/2026-12-03-terminal-berth-correction.md",
+    "preserve_outside_terminal_path": true,
+    "preparation_s": 120,
+    "passenger_walking_estimates": "Keep the approved fixed GTFS-platform estimates; they do not describe each train berth"
+  },
+  "operating_parameters": "reuse expanded_operating_assumptions.json",
+  "frozen_l": "unchanged_and_separate"
+}
