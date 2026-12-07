@@ -515,3 +515,220 @@ def test_middle_of_long_empty_route_cannot_admit_opposing_traffic(service_ready,
     assert e.completed=={'empty','service'}
     assert not e.audit()['occupancy_errors']
     assert not e.check_body_coverage()['unprotected_body_samples']
+
+
+def test_oneway_mainline_followers_share_a_leg_via_rolling_protection():
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'main':4000,'out':1000},{},length=100)
+    e=Engine(p,0,rolling_parts={'main','out'})
+    e.rolling=ExpandedRolling(e,{'main','out'},{'lead','follow'})
+    e.coordinator=ExpandedCoordinator(e,{'lead','follow'},directions={'main':{1},'out':{1}})
+    def lead():
+        yield Task('service:lead:0',[[dict(segments=[seg('main',500,3500)])]],0)
+        yield Task('service:lead:1',[[dict(segments=[seg('main',3500,4000),seg('out',0,900)])]],e.now+10)
+    def follow():
+        yield Task('service:follow:0',[[dict(segments=[seg('main',100,3500)])]],0)
+        yield Task('service:follow:1',[[dict(segments=[seg('main',3500,4000),seg('out',0,500)])]],e.now+10)
+    e.add('lead',lead(),'main',500);e.add('follow',follow(),'main',100)
+    e.run(40)
+    # Follower must start moving while leader is still traveling to the same next station.
+    assert e.positions['lead'][1]<3500 and e.positions['follow'][1]>150
+    e.run(1000)
+    assert e.completed=={'lead','follow'}
+    assert not e.audit()['occupancy_errors']
+    assert not e.check_body_coverage()['unprotected_body_samples']
+
+
+def test_empty_move_still_waits_for_opposing_moving_oneway_service():
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'main':3000,'yard':1000,'out':1000},{},length=100)
+    e=Engine(p,0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'svc','empty'})
+    e.coordinator=ExpandedCoordinator(e,{'svc','empty'},directions={'main':{1},'out':{1}})
+    def svc():
+        yield Task('service:svc:0',[[dict(segments=[seg('main',100,2900)])]],0)
+        yield Task('service:svc:1',[[dict(segments=[seg('main',2900,3000),seg('out',0,900)])]],e.now+10)
+    def empty():
+        yield Task('expanded_empty:back',[[dict(segments=[seg('yard',100,1000),seg('main',2500,200)])]],30)
+    e.add('svc',svc(),'main',100);e.add('empty',empty(),'yard',100)
+    e.run(100)
+    assert e.positions['empty']==('yard',100)
+    e.run(1200)
+    assert e.completed=={'svc','empty'}
+    assert not e.audit()['occupancy_errors']
+    assert not e.check_body_coverage()['unprotected_body_samples']
+
+
+def test_upstream_blocked_turnaround_does_not_freeze_unrelated_opposite_platform():
+    from expanded_coordination import ExpandedCoordinator
+    from physical_core import Route
+    p=Protection({'south':2000,'loop':1000,'north':2000},{},length=100)
+    e=Engine(p,0,rolling_parts=set(p.lengths))
+    e.coordinator=ExpandedCoordinator(e,{'south_turn','north_thru','blocker'})
+    p.park('blocker','south',1500)
+    phases=[
+        dict(segments=[seg('south',100,1500)]),
+        dict(segments=[seg('south',1500,2000),seg('loop',0,1000),seg('north',0,500)]),
+    ]
+    e.coordinator.begin('south_turn',phases)
+    t_south=Task('service:south:0',[[phases[0]]],0)
+    r_south=Route(phases[0]['segments'],p,'south_turn')
+    e.pending['south_turn']=(t_south,0)
+    e.pending_routes['south_turn']=[[r_south]]
+    assert not e.coordinator.grant('south_turn',t_south,r_south)
+    # Southbound train is blocked at its own intermediate stop ('blocker' at south@1500);
+    # it must not freeze a northbound train from using empty north@500.
+    t_north=Task('service:north:0',[[dict(segments=[seg('north',1500,500)])]],10)
+    r_north=Route([seg('north',1500,500)],p,'north_thru')
+    e.pending['north_thru']=(t_north,10)
+    e.pending_routes['north_thru']=[[r_north]]
+    assert e.coordinator.grant('north_thru',t_north,r_north)
+
+
+def test_oneway_follower_waits_for_pending_backward_reversal_ahead():
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'main':3000,'yard':1000},{},length=100)
+    e=Engine(p,0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'leader','follower'})
+    e.coordinator=ExpandedCoordinator(e,{'leader','follower'},directions={'main':{1}})
+    # Leader is parked at main@1500 with a future maneuver going to main@2500
+    # then reversing back through main@1500..1000 into yard.
+    rev_phases=[
+        dict(segments=[seg('main',1500,2500)]),
+        dict(segments=[seg('main',2500,1000),seg('yard',0,900)],pause_before_s=60),
+    ]
+    def leader():
+        e.coordinator.begin('leader',rev_phases)
+        for i,ph in enumerate(rev_phases):
+            e.coordinator.phase('leader',i)
+            yield Task('service:lead:0' if i==0 else 'expanded_empty:rev',[[dict(ph,pause_before_s=0)]],
+                       200 if i==0 else e.now+ph.get('pause_before_s',0))
+        e.coordinator.end('leader')
+    def follower():
+        yield Task('service:fol:0',[[dict(segments=[seg('main',100,1500)])]],0)
+    e.add('leader',leader(),'main',1500);e.add('follower',follower(),'main',100)
+    e.run(100)
+    # Follower must stay at main@100 clear of leader's reversal path until leader clears.
+    assert e.positions['follower']==('main',100)
+    e.run(1200)
+    assert e.completed=={'leader','follower'}
+    assert not e.audit()['occupancy_errors']
+    assert not e.check_body_coverage()['unprotected_body_samples']
+
+
+def test_converging_maneuver_waits_for_moving_oneway_train_targeting_same_berth():
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'main':3000,'loop':1000,'out':1000},{},length=100)
+    e=Engine(p,0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'thru','turn'})
+    e.coordinator=ExpandedCoordinator(e,{'thru','turn'},directions={'main':{1},'out':{1}})
+    def thru():
+        yield Task('service:thru:0',[[dict(segments=[seg('main',100,2000)])]],0)
+        yield Task('service:thru:1',[[dict(segments=[seg('main',2000,3000),seg('out',0,900)])]],e.now+10)
+    def turn():
+        yield Task('expanded_empty:loop',[[dict(segments=[seg('loop',100,1000),seg('main',1800,2000)])]],20)
+    e.add('thru',thru(),'main',100);e.add('turn',turn(),'loop',100)
+    e.run(100)
+    # While 'thru' is actively moving toward main@2000, 'turn' must wait instead of colliding at park().
+    assert e.positions['turn']==('loop',100)
+    e.run(1000)
+    assert e.completed=={'thru','turn'}
+    assert not e.audit()['occupancy_errors']
+    assert not e.check_body_coverage()['unprotected_body_samples']
+
+
+def test_distant_future_yard_maneuver_does_not_block_oneway_departure():
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'main':3000,'yard':1000},{},length=100)
+    e=Engine(p,0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'departing','yard_later'})
+    e.coordinator=ExpandedCoordinator(e,{'departing','yard_later'},directions={'main':{1}})
+    yard_phases=[dict(segments=[seg('yard',100,1000),seg('main',2500,500)])]
+    def yard_later():
+        e.coordinator.begin('yard_later',yard_phases)
+        e.coordinator.phase('yard_later',0)
+        yield Task('expanded_empty:later',[[yard_phases[0]]],5000)
+        e.coordinator.end('yard_later')
+    def departing():
+        yield Task('service:dep:0',[[dict(segments=[seg('main',500,2900)])]],0)
+    e.add('yard_later',yard_later(),'yard',100);e.add('departing',departing(),'main',500)
+    e.run(400)
+    assert 'departing' in e.completed
+    assert not e.audit()['occupancy_errors']
+
+
+def test_direct_berth_reversal_zone_holds_following_arrival_clear_of_departure():
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'main':5000,'out':1000},{},length=100)
+    e=Engine(p,0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'turning','follower'})
+    e.coordinator=ExpandedCoordinator(e,{'turning','follower'},directions={'main':{1}},
+                                      reversal_spans={'main':[(4700,5000)]})
+    def turning():
+        yield Task('service:out:0',[[dict(segments=[seg('main',4900,4750),seg('out',0,900)])]],120)
+    def follower():
+        yield Task('service:in:0',[[dict(segments=[seg('main',4200,4900)])]],0)
+    e.add('turning',turning(),'main',4900);e.add('follower',follower(),'main',4200)
+    e.run(100)
+    assert e.positions['follower']==('main',4200)
+    e.run(600)
+    assert e.completed=={'turning','follower'}
+    assert not e.audit()['occupancy_errors']
+    assert not e.check_body_coverage()['unprotected_body_samples']
+
+
+def test_forward_storage_entry_stays_coupled_so_arriving_train_waits_for_slot_exit():
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'main':3000,'yard':1000,'out':1000},{},length=100)
+    e=Engine(p,0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'arriving','parked'})
+    e.coordinator=ExpandedCoordinator(e,{'arriving','parked'},directions={'main':{1}})
+    # 'arriving' enters main@2500 going +1 then continues forward (+1) into yard@500.
+    # 'parked' sits in yard@500 and must exit backward (-1) through main@2500 to out.
+    arr_phases=[
+        dict(segments=[seg('main',1500,2500)]),
+        dict(segments=[seg('main',2500,3000),seg('yard',0,500)],pause_before_s=10),
+    ]
+    def arriving():
+        e.coordinator.begin('arriving',arr_phases)
+        for i,ph in enumerate(arr_phases):
+            e.coordinator.phase('arriving',i)
+            yield Task('service:arr:0' if i==0 else 'expanded_empty:storage',[[dict(ph,pause_before_s=0)]],
+                       0 if i==0 else e.now+ph.get('pause_before_s',0))
+        e.coordinator.end('arriving')
+    def parked():
+        yield Task('expanded_empty:exit',[[dict(segments=[seg('yard',500,0),seg('main',3000,2000),seg('out',0,900)])]],120)
+    e.add('parked',parked(),'yard',500);e.add('arriving',arriving(),'main',1500)
+    e.run(100)
+    assert e.positions['arriving']==('main',1500)
+    e.run(1000)
+    assert e.completed=={'arriving','parked'}
+    assert not e.audit()['occupancy_errors']
+    assert not e.check_body_coverage()['unprotected_body_samples']
+
+
+def test_empty_putin_does_not_stage_on_counterflow_departure_track_against_parked_train():
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'approach':1000,'south_track':1200,'out':1000},{},length=100)
+    e=Engine(p,0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'departing','putin'})
+    e.coordinator=ExpandedCoordinator(
+        e,{'departing','putin'},
+        platforms={'south_track':[400,1000]},
+        directions={'south_track':{-1}},
+    )
+    # 'departing' sits at south_track@1000 and will depart southbound (-1) through 400 to out.
+    # 'putin' enters south_track going counterflow (+1) from approach to south_track@1000.
+    # It must wait on approach rather than staging at counterflow platform south_track@400.
+    def departing():
+        yield Task('service:dep:0',[[dict(segments=[seg('south_track',1000,0),seg('out',0,900)])]],150)
+    def putin():
+        yield Task('expanded_empty:putin',[[dict(segments=[seg('approach',100,1000),seg('south_track',0,1000)])]],0)
+    e.add('departing',departing(),'south_track',1000)
+    e.add('putin',putin(),'approach',100)
+    e.run(120)
+    assert e.positions['putin'][0]=='approach'
+    e.run(1000)
+    assert e.completed=={'departing','putin'}
+    assert not e.audit()['occupancy_errors']
+    assert not e.check_body_coverage()['unprotected_body_samples']

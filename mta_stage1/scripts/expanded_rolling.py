@@ -42,13 +42,29 @@ def junction_windows(route,start,end):
     return [(a,b) for a,b in route.junction_windows if a<=end+1e-7 and b>=start-1e-7]
 
 
+def end_berth_window(route,protection):
+    """Any parked-end cells outside route.spans (e.g. behind a converging merge)."""
+    if not hasattr(route,'end_berth_extra'):
+        extra=protection.parked(*route.end,vehicle=route.vehicle)-set(route.spans)
+        if not extra:
+            route.end_berth_extra=(None,frozenset())
+        else:
+            pad=route.length/2+protection.margin_for(route.end[0])/2
+            enter=max(0.,route.distance-pad)
+            juncs=junction_windows(route,enter,route.distance)
+            if juncs:
+                enter=min(enter,juncs[0][0])
+            route.end_berth_extra=(enter,frozenset(extra))
+    return route.end_berth_extra
+
+
 class ExpandedRolling(Rolling):
     def __init__(self,engine,parts,vehicles):
         super().__init__(engine,parts);self.expanded_vehicles=set(vehicles);self.speed_errors=[]
 
     def eligible(self,task,phases,route):
         if route.vehicle not in self.expanded_vehicles:return super().eligible(task,phases,route)
-        return len(task.alternatives)==1 and len(phases)==1 and bool(phases[0]['segments'])
+        return len(phases)==1 and bool(phases[0]['segments'])
 
     def completion_interval(self,dt):
         """End the engine interval at an expanded train's physical arrival.
@@ -70,7 +86,7 @@ class ExpandedRolling(Rolling):
                 if moving:dt=min(dt,max(1e-6,max(moving)))
         return dt
 
-    def start(self,v,task,age,route,speed_fraction=None):
+    def start(self,v,task,age,route,speed_fraction=None,choice=0):
         if v not in self.expanded_vehicles:return super().start(v,task,age,route,speed_fraction)
         fraction=1. if speed_fraction is None else speed_fraction
         if speed_fraction is None and task.pace_to_target and task.target is not None:
@@ -78,7 +94,7 @@ class ExpandedRolling(Rolling):
                 if self.e.now+self.e.motion_for(v,[dict(s,speed_cap_m_s=s['speed_cap_m_s']*f) for s in route.segments]).duration<=task.target:
                     fraction=f;break
         self.states[v]=dict(task=task,age=age,route=route,x=0.,speed=0.,fraction=fraction,
-            halted=False,trace=None,record=None,trajectory=None,expanded=True)
+            halted=False,trace=None,record=None,trajectory=None,expanded=True,choice=choice)
 
     def advance(self,dt):
         all_states=self.states;self.states={v:s for v,s in all_states.items() if not s.get('expanded')}
@@ -104,6 +120,11 @@ class ExpandedRolling(Rolling):
                         # junction envelope. Keep its existing body protection
                         # until the full exit is free, before starting motion.
                         limit=0.
+            berth_enter,berth_extra=end_berth_window(route,p)
+            if berth_extra and reach>=berth_enter-1e-7:
+                if any(p.owner.get(r,v)!=v for r in berth_extra):
+                    if berth_enter>=x-1e-7:limit=min(limit,berth_enter-1e-5)
+                    elif x==0 and speed==0 and s['record'] is None:limit=0.
             slack=limit-x-speed*speed/(2*brake)
             self.checks+=1;self.minimum_slack=min(self.minimum_slack,slack)
             assert slack>=-1e-4,dict(vehicle=v,x=x,speed=speed,limit=limit,slack=slack,
@@ -111,10 +132,10 @@ class ExpandedRolling(Rolling):
                 blockers=[dict(resource=r,enter=a,leave=b,owner=p.owner.get(r),
                     owner_position=e.positions.get(p.owner.get(r))) for a,b,r in nearby if p.owner.get(r,v)!=v][:8])
             if x==0 and speed==0 and s['record'] is None and limit<=1e-7:
-                # At an exact parking boundary the two safety buffers may
-                # touch. Keep the existing parked protection while waiting;
-                # do not claim the occupied cell on the far side of that edge.
-                assert route.body_resources(0)<=p.held[v],('Unprotected starting position',v)
+                # At an exact parking boundary or before an occupied crossover
+                # within half a train length, keep the existing parked
+                # protection while stationary; do not claim the occupied track.
+                assert p.parked(*route.start,vehicle=v)<=p.held[v],('Unprotected starting position',v)
                 self.blocked_seconds+=dt
                 continue
             blocked=s['halted'] or (getattr(e,'controlled_stops',None) and e.controlled_stops.blocked(v))
@@ -125,6 +146,8 @@ class ExpandedRolling(Rolling):
             resources={r for _,_,r in window(route,x,stopx)}
             for enter,leave in junctions:
                 if enter<=stopx+1e-7:resources.update(r for _,_,r in window(route,enter,leave))
+            if berth_extra and berth_enter<=stopx+1e-7:
+                resources.update(berth_extra)
             assert p.can_acquire(v,resources),dict(vehicle=v,label=s['task'].label,x=x,newx=newx,speed=speed,
                 stopx=stopx,limit=limit,start=route.start,end=route.end,junctions=junctions,
                 blockers=[dict(resource=r,span=route.spans.get(r),owner=p.owner.get(r),
@@ -135,7 +158,7 @@ class ExpandedRolling(Rolling):
             if getattr(e,'disruptions',None):e.disruptions.travel(v,dx)
             if dx<1e-7:self.blocked_seconds+=dt
             if s['trace'] is None and dx>1e-8:
-                s['trace']=Trace();s['record']=dict(vehicle_id=v,label=s['task'].label,start_s=e.now,motion_start_s=e.now,end_s=None,choice=0)
+                s['trace']=Trace();s['record']=dict(vehicle_id=v,label=s['task'].label,start_s=e.now,motion_start_s=e.now,end_s=None,choice=s.get('choice',0))
                 e.moves.append(s['record']);e.waits.append(dict(vehicle_id=v,label=s['task'].label,requested_s=s['age'],granted_s=e.now,wait_s=e.now-s['age']))
                 s['trajectory']=[v,e.now,e.now,route,s['trace']];e.trajectories.append(s['trajectory'])
             if s['trace'] is not None:s['trace'].append(pieces,dx,velocity);s['trajectory'][2]=e.now+dt
@@ -162,6 +185,9 @@ class ExpandedRolling(Rolling):
             keep={r for _,_,r in nearby}
             for enter,leave in junction_windows(route,x,stopx):
                 keep.update(r for _,_,r in window(route,enter,leave))
+            berth_enter,berth_extra=end_berth_window(route,p)
+            if berth_extra and berth_enter<=stopx+1e-7:
+                keep.update(berth_extra)
             e.positions[v]=route.point_at(x);p.release_except(v,keep)
             if route.distance-x<1e-6 and speed<1e-6 and not s['halted']:
                 if getattr(e,'controlled_stops',None) and e.controlled_stops.blocked(v):continue

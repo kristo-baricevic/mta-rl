@@ -23,8 +23,10 @@ from run_physical_baseline import LBaseline
 from rail_environment import RailEnvironment
 from controller_interface import FollowTimetable
 from expanded_diagnostics import WaitTrace,snapshot
-from expanded_coordination import ExpandedCoordinator
+from expanded_coordination import ExpandedCoordinator,directed_pieces,opposing
+from physical_core import Route
 from terminal_control import advance_route
+from background_services import BackgroundBoundaryManager
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -73,7 +75,7 @@ class MovementLibrary:
 
 
 class ExpandedBaseline:
-    def __init__(self,fleet,paths,timings,departures,storage,diagnostic_seconds=None):
+    def __init__(self,fleet,paths,timings,departures,storage,diagnostic_seconds=None,arrivals=None,background=None):
         self.plan=json.loads((fleet/'fleet_plan.json').read_text());self.start=self.plan['scoring_start_s']
         self.end=self.plan['service_end_s'];self.cutoff=self.plan['finish_cutoff_s'];self.diagnostic_seconds=diagnostic_seconds
         if diagnostic_seconds is not None:self.cutoff=self.plan['setup_s']+diagnostic_seconds
@@ -87,6 +89,16 @@ class ExpandedBaseline:
         self.slots={s['id']:s for s in json.loads((fleet/'initial_position_candidates.json').read_text())}
         self.initial={v['vehicle_id']:v for v in self.plan['initial_vehicles']}
         self.departures={r['id']:r for r in json.loads((departures/'candidates.json').read_text())}
+        self.arrival_variants={}
+        if arrivals is not None:
+            for r in json.loads((Path(arrivals)/'arrivals.json').read_text()):
+                self.arrival_variants[(r['arrival_pattern'],r['departure_movement_id'])]=r
+        self.background_patterns={};self.background_trips=[];self.background_vehicles=set()
+        if background is not None:
+            bg_dir=Path(background)
+            self.background_patterns=json.loads((bg_dir/'patterns.json').read_text())
+            self.background_trips=json.loads((bg_dir/'trips.json').read_text())
+            self.background_vehicles={r['vehicle_id'] for r in self.background_trips}
         self.between={r['next_trip_id']:r for r in json.loads((storage/'between_trips.json').read_text())}
         self.final={r['vehicle_id']:r for r in json.loads((storage/'final_storage.json').read_text())}
         if any(r['mode']!='storage' for r in self.final.values()):raise ValueError('Unresolved final parking')
@@ -103,13 +115,16 @@ class ExpandedBaseline:
         groups.update(old.groups)
         vehicle_lengths={v:old.length for v in self.base.initial}
         vehicle_lengths.update({v:self.classes[row['vehicle_class']]['length'] for v,row in self.initial.items()})
+        vehicle_lengths.update({r['vehicle_id']:self.classes[r['vehicle_class']]['length'] for r in self.background_trips})
+        expanded_all=set(self.initial)|self.background_vehicles
         self.engine.p=Protection(lengths,groups,length=old.length,margin=old.margin,cell=old.cell,vehicle_lengths=vehicle_lengths,
             cell_boundaries=parking_boundaries(lengths,list(self.slots.values()),self.op['protection_margin'],
-                junctions={p:cuts for p,cuts in graph.cuts.items() if p not in l_parts}),path_local_margin=set(self.initial))
+                junctions={p:cuts for p,cuts in graph.cuts.items() if p not in l_parts}),path_local_margin=expanded_all)
         self.engine.p.now=self.engine.now
         self.engine.vehicle_kinematics={v:dict(acceleration=1.,braking=1.1) for v in self.base.initial}
         self.engine.vehicle_kinematics.update({v:{k:self.classes[row['vehicle_class']][k] for k in ('acceleration','braking')} for v,row in self.initial.items()})
-        self.engine.rolling=ExpandedRolling(self.engine,self.engine.rolling.parts,set(self.initial))
+        self.engine.vehicle_kinematics.update({r['vehicle_id']:{k:self.classes[r['vehicle_class']][k] for k in ('acceleration','braking')} for r in self.background_trips})
+        self.engine.rolling=ExpandedRolling(self.engine,self.engine.rolling.parts,expanded_all)
         platforms=defaultdict(set);directions=defaultdict(set);traffic_directions=defaultdict(set)
         for pattern in self.patterns.values():
             for point in pattern['chosen']['points']:
@@ -117,11 +132,54 @@ class ExpandedBaseline:
             for leg in pattern['chosen']['legs']:
                 for segment in leg['segments']:
                     traffic_directions[segment['part_id']].add(1 if segment['to_m']>segment['from_m'] else -1)
-        self.engine.coordinator=ExpandedCoordinator(self.engine,set(self.initial),self.engine.coordinator,platforms,directions,traffic_directions)
+        for bg_pat in self.background_patterns.values():
+            if bg_pat['variant']=='H_roundtrip':
+                for leg in bg_pat['outbound_legs']+bg_pat['return_legs']:
+                    for segment in leg['segments']:
+                        traffic_directions[segment['part_id']].add(1 if segment['to_m']>segment['from_m'] else -1)
+            else:
+                for leg in bg_pat['legs']:
+                    for segment in leg['segments']:
+                        traffic_directions[segment['part_id']].add(1 if segment['to_m']>segment['from_m'] else -1)
+        reversal_spans=defaultdict(list)
+        max_len=max((c['length'] for c in self.classes.values()),default=self.engine.p.length)
+        rev_pad=max_len/2+self.op['protection_margin']/2
+        for dep in self.departures.values():
+            for phase in dep['first_leg']['phases']:
+                for segment in phase['segments']:
+                    sign=1 if segment['to_m']>segment['from_m'] else -1
+                    allowed=traffic_directions.get(segment['part_id'])
+                    if allowed and sign not in allowed:
+                        lo,hi=sorted((segment['from_m'],segment['to_m']))
+                        reversal_spans[segment['part_id']].append((lo-rev_pad,hi+rev_pad))
+        for arr in self.arrival_variants.values():
+            for phase in arr['final_leg']['phases']:
+                for segment in phase['segments']:
+                    sign=1 if segment['to_m']>segment['from_m'] else -1
+                    allowed=traffic_directions.get(segment['part_id'])
+                    if allowed and sign not in allowed:
+                        lo,hi=sorted((segment['from_m'],segment['to_m']))
+                        reversal_spans[segment['part_id']].append((lo-rev_pad,hi+rev_pad))
+        if 'H_roundtrip' in self.background_patterns:
+            h_pat=self.background_patterns['H_roundtrip']
+            for phase in (h_pat['pull_out'],h_pat['return_direct_first_leg'],h_pat['outbound_alt_final_leg']):
+                for segment in phase['segments']:
+                    sign=1 if segment['to_m']>segment['from_m'] else -1
+                    allowed=traffic_directions.get(segment['part_id'])
+                    if allowed and sign not in allowed:
+                        lo,hi=sorted((segment['from_m'],segment['to_m']))
+                        reversal_spans[segment['part_id']].append((lo-rev_pad,hi+rev_pad))
+        self.engine.coordinator=ExpandedCoordinator(self.engine,expanded_all,self.engine.coordinator,platforms,directions,traffic_directions,reversal_spans=dict(reversal_spans))
+        self.boundary_manager=None
+        if self.background_trips:
+            self.boundary_manager=BackgroundBoundaryManager(self.engine,self.background_patterns,self.background_trips,
+                minimum_stop_s=self.op['minimum_station_stop'],terminal_prep_s=self.op['terminal_preparation'])
+            self.engine.boundary_manager=self.boundary_manager
         self.records=self.base.records;self.stops=self.base.stops;self.empty=self.base.empty
         self.passenger_bridge=None
         self.prepared_movements={}
         self.inwood_turns=[]
+        self.second_berth_arrivals=0
         self.inwood_requests=[]
         self.wait_trace=WaitTrace()
         for tid,trip in self.trips.items():
@@ -219,8 +277,42 @@ class ExpandedBaseline:
         e.coordinator.inwood_exits.pop(vehicle, None)
         return ready
 
+    def terminal_prepare_at(self, vehicle, trip, legs, next_key, is_storage=False):
+        """Choose when a terminal arrival must be coupled with its next empty move.
+
+        Storage entries and backward-reversing turnarounds must stay coupled so
+        an arriving train cannot block a parked occupant's exit out of the same
+        dead-end yard slot or reversal track. Direct forward-exit loops/relays
+        and pause-only turns do not need premature multi-stop coupling. When
+        coupled, hold two stops back only if the turnaround actually overlaps
+        the penultimate stop berth.
+        """
+        if not next_key or not legs:
+            return None
+        rows = trip['stops']
+        if len(rows) >= 2 and (trip['service'], rows[-2]['platform'], rows[-1]['platform']) == ('A', 'A03N', 'A02N'):
+            return max(0, len(legs) - 2)
+        mv_phases = [ph for ph in self.library.get(next_key)['phases'] if ph['segments']]
+        if not mv_phases:
+            return None
+        p = self.engine.p
+        arrival_route = Route(legs[-1]['segments'], p, vehicle)
+        mv_routes = [Route(ph['segments'], p, vehicle) for ph in mv_phases]
+        end_seg = legs[-1]['segments'][-1]
+        end_sign = 1 if end_seg['to_m'] > end_seg['from_m'] else -1
+        end_oneway = self.engine.coordinator.direction_protection.directions.get(end_seg['part_id']) == {end_sign}
+        if not is_storage and end_oneway and not opposing(directed_pieces([arrival_route]), directed_pieces(mv_routes)):
+            return None
+        if len(legs) >= 2:
+            penult_end = Route(legs[-2]['segments'], p, vehicle).end
+            penult_berth = p.parked(*penult_end, vehicle=vehicle)
+            mv_res = set().union(*(r.resources for r in mv_routes))
+            if penult_berth & mv_res:
+                return len(legs) - 2
+        return len(legs) - 1
+
     def program(self,vehicle):
-        e=self.engine;ready=e.now;duties=self.duties[vehicle];turn_reason=None
+        e=self.engine;ready=e.now;duties=self.duties[vehicle];turn_reason=None;on_departure_berth=False
         for number,assignment in enumerate(duties):
             tid=assignment['trip_id'];trip=self.trips[tid];rows=trip['stops'];first=rows[0]['departure_s'];override=None
             inwood_departure = trip['service']=='A' and rows[0]['platform']=='A02S'
@@ -230,7 +322,15 @@ class ExpandedBaseline:
                 else:ready=yield from self.move(vehicle,key,initial_put_in_start(e.now,first,self.library.index[key]['planning_seconds'],self.op['minimum_station_stop'],assignment.get('initial_dispatch_advance_s',0.)),inwood_yard_exit=inwood_departure)
             else:
                 parking=self.between[tid]
-                if turn_reason:
+                if on_departure_berth:
+                    prep=self.departures[assignment['movement_id']]['preparation_seconds']
+                    ready=e.now+prep
+                    if turn_reason:
+                        self.inwood_turns.append(dict(vehicle=vehicle,incoming=duties[number-1]['trip_id'],
+                            outgoing=tid,arrival_s=e.now,scheduled_departure_s=first,berth='departure_berth',**turn_reason))
+                        turn_reason=None
+                    on_departure_berth=False
+                elif turn_reason:
                     override=self.departures[assignment['movement_id']]
                     ready=e.now+override['preparation_seconds']
                     self.inwood_turns.append(dict(vehicle=vehicle,incoming=duties[number-1]['trip_id'],
@@ -246,13 +346,16 @@ class ExpandedBaseline:
                 else:ready=yield from self.move(vehicle,assignment['movement_id'])
             legs=self.service_legs[trip['pattern_id']]
             approach = (trip['service'], rows[-2]['platform'], rows[-1]['platform'])
-            # At Inwood start with the full turnaround checked. The coordinator
-            # can release just the Dyckman leg after observing a yard exit clear.
-            staged = approach == ('1', '103N', '101N')
-            prepare_at = max(0, len(legs) - (1 if staged else 2))
+            next_key=None;is_storage=False
+            if number+1==len(duties):next_key=self.final[vehicle]['entry_id'];is_storage=True
+            else:
+                following=duties[number+1];parking=self.between[following['trip_id']]
+                if parking['mode']=='via_storage':next_key=parking['entry_id'];is_storage=True
+                elif following['movement_id'] not in self.departures:next_key=following['movement_id']
+            prepare_at = self.terminal_prepare_at(vehicle, trip, legs, next_key, is_storage=is_storage)
             for i,phase in enumerate(legs):
                 if i==0 and override is not None:phase=override['first_leg']['phases'][0]
-                if approach==('A','A03N','A02N') and number+1<len(duties) and i>=prepare_at and not turn_reason:
+                if approach==('A','A03N','A02N') and number+1<len(duties) and prepare_at is not None and i>=prepare_at and not turn_reason:
                     # Reconsider at each stopped position. No physical track
                     # is released when a future yard reservation is cancelled.
                     earliest=ready
@@ -262,28 +365,31 @@ class ExpandedBaseline:
                     turn_reason=self.inwood_turn(trip,duties[number+1],earliest)
                     if turn_reason and self.prepared_movements.pop(vehicle,None):
                         e.coordinator.end(vehicle)
-                if i==prepare_at:
+                if prepare_at is not None and i==prepare_at and next_key and not turn_reason:
                     # Check the terminal arrival together with its next empty
                     # exit, before another arrival can occupy the reversal path.
-                    next_key=None
-                    if number+1==len(duties):next_key=self.final[vehicle]['entry_id']
-                    else:
-                        following=duties[number+1];parking=self.between[following['trip_id']]
-                        if parking['mode']=='via_storage' and not turn_reason:next_key=parking['entry_id']
-                        elif following['movement_id'] not in self.departures:next_key=following['movement_id']
-                    if next_key:
-                        e.coordinator.begin(vehicle,[phase,*legs[i+1:],*self.library.get(next_key)['phases']])
-                        self.prepared_movements[vehicle]=(next_key,len(legs)-i)
+                    e.coordinator.begin(vehicle,[phase,*legs[i+1:],*self.library.get(next_key)['phases']])
+                    self.prepared_movements[vehicle]=(next_key,len(legs)-i)
                 if vehicle in self.prepared_movements:
                     e.coordinator.phase(vehicle,i-prepare_at)
                 departure=max(ready,rows[i]['departure_s'])
                 bridge=self.passenger_bridge
                 if bridge:bridge.stop(tid,rows[i]['platform'],e.now,departure)
-                task=Task(f'service:{tid}:{i}',[[phase]],departure,
+                alternatives=[[phase]]
+                if i==len(legs)-1 and number+1<len(duties) and vehicle not in self.prepared_movements:
+                    following=duties[number+1];next_park=self.between[following['trip_id']]
+                    direct_turn=(next_park['mode']=='direct' and following['movement_id'] in self.departures) or bool(turn_reason)
+                    alt=self.arrival_variants.get((trip['pattern_id'],following['movement_id'])) if direct_turn else None
+                    if alt is not None:
+                        alternatives.append([alt['final_leg']['phases'][0]])
+                task=Task(f'service:{tid}:{i}',alternatives,departure,
                     rows[i+1]['arrival_s']-(self.op['minimum_station_stop'] if i<len(legs)-1 else 0))
                 if approach == ('A', 'A03N', 'A02N') and i == len(legs)-2:
                     e.coordinator.dyckman_approaches[vehicle] = task.label
                 result=yield task
+                if len(alternatives)>1 and result.get('choice',0)==1:
+                    on_departure_berth=True
+                    self.second_berth_arrivals+=1
                 e.coordinator.dyckman_approaches.pop(vehicle, None)
                 e.coordinator.dyckman_waited.discard(vehicle)
                 if i==0:self.records[tid]['departure_s']=result['motion_start_s']
@@ -318,20 +424,28 @@ class ExpandedBaseline:
         due=[r for r in observed if r['requested_arrival_s']<=self.engine.now]
         for name,rows in [('trips',observed),('stops',self.stops),('movements',self.engine.moves),('protection_waits',self.engine.waits)]:
             if rows:pq.write_table(pa.Table.from_pylist(rows),out/(name+'.parquet'),compression='zstd')
+        controlled_fleet=len(self.base.initial)+len(self.initial)
+        bg_report=self.boundary_manager.report() if self.boundary_manager is not None else None
+        if self.boundary_manager is not None:
+            due_bg=[r for r in self.boundary_manager.records.values() if r['scheduled_entry_s']<=self.engine.now+1e-8]
+            (out/'background_trips.json').write_text(json.dumps(due_bg,indent=2))
         report=dict(diagnostic=self.diagnostic_seconds is not None,clock_s=self.engine.now,
-            physical_vehicles=len(self.engine.positions),requested_by_cutoff=len(observed),completed=len(completed),
+            physical_vehicles=controlled_fleet,requested_by_cutoff=len(observed),completed=len(completed),
             scheduled_to_finish_by_cutoff=len(due),overdue_unfinished=sum(r['arrival_s'] is None for r in due),
             maximum_arrival_delay_s=max((r['arrival_s']-r['requested_arrival_s'] for r in completed),default=None),
             occupancy=self.engine.audit(),body_coverage=self.engine.check_body_coverage(),
             rolling=self.engine.rolling.report(),speed_errors=self.engine.rolling.speed_errors,
             pending=len(self.engine.pending),moving=len(self.engine.rolling.states),finished_programs=len(self.engine.completed),
-            simulation_setup_complete=False,background_services_included=False)
+            second_berth_arrivals=self.second_berth_arrivals,
+            simulation_setup_complete=False,background_services_included=self.boundary_manager is not None)
+        if bg_report is not None:
+            report['background']=bg_report
         (out/'report.json').write_text(json.dumps(report,indent=2));(out/'blocked_details.json').write_text(json.dumps(self.engine.blocked_details,indent=2))
         return report
 
 
 def main(args):
-    env=RailEnvironment(simulator_factory=lambda:ExpandedBaseline(args.fleet,args.paths,args.timings,args.departures,args.storage,args.diagnostic_seconds))
+    env=RailEnvironment(simulator_factory=lambda:ExpandedBaseline(args.fleet,args.paths,args.timings,args.departures,args.storage,args.diagnostic_seconds,arrivals=args.arrivals,background=args.background))
     controller=FollowTimetable();batch=env.reset();last=time.monotonic()
     while not env.done:
         try:batch=env.step(controller.act(batch)).decisions
@@ -349,4 +463,6 @@ if __name__=='__main__':
     p=argparse.ArgumentParser()
     for arg in ('fleet','paths','timings','departures','storage','output-dir'):p.add_argument('--'+arg,required=True,type=Path)
     p.add_argument('--diagnostic-seconds',type=float)
+    p.add_argument('--arrivals',type=Path)
+    p.add_argument('--background',type=Path)
     main(p.parse_args())

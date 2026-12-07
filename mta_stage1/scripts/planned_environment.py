@@ -65,7 +65,8 @@ class PlannedEnvironment:
         self.motion.reset();self.sim=self.motion.sim;self.done=False
         from plan_warmup import warmup
         warmup(self.motion)
-        self.fleet=tuple(sorted(self.sim.engine.initial_positions))
+        bg=getattr(self.sim,'background_vehicles',())
+        self.fleet=tuple(sorted(v for v in self.sim.engine.initial_positions if v not in bg))
         self.reward=SharedReward(self.fleet,self.reward_mode)
         self.holding={};self._passenger_totals=(0,0.)
         self.omitted_transfer_slots=0

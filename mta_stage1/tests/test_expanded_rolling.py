@@ -117,3 +117,46 @@ def test_stationary_reversal_at_edge_of_junction_waits_for_clear_exit():
     p.remove('other');e.run(300)
     assert 'train' in e.completed
     assert not e.check_body_coverage()['unprotected_body_samples']
+
+
+def test_stationary_train_before_occupied_nearby_crossover_keeps_parked_protection():
+    groups={'xover':dict(parts=['xover'],mainline_intervals_m={'a':[530,550],'b':[530,550]},
+                         separate_parallel_tracks=True,connector_lanes={'xover':['a','b']})}
+    p=Protection({'a':1000,'b':1000,'xover':80},groups,length=180,margin=25,path_local_margin={'train'})
+    p.park('other','b',540)
+    e=Engine(p,0,rolling_parts={'a','b','xover'})
+    e.rolling=ExpandedRolling(e,{'a','b','xover'},{'train'})
+    # Train is parked at a@460 (half_len=90m), only 70m before crossover at a@530.
+    def program():
+        yield Task('service:t:0',[[dict(segments=[
+            segment('a',460,530,4),segment('xover',0,80,4),segment('b',550,900,10)
+        ])]],0)
+    e.add('train',program(),'a',460)
+    held=set(p.held['train'])
+    e.run(20)
+    assert e.positions['train']==('a',460)
+    assert p.held['train']==held
+    p.remove('other');e.run(300)
+    assert 'train' in e.completed
+    assert not e.audit()['occupancy_errors']
+    assert not e.check_body_coverage()['unprotected_body_samples']
+
+
+def test_converging_arrival_waits_for_parked_end_cells_behind_merge_switch():
+    groups={'merge':dict(parts=['branch'],mainline_intervals_m={'main':[500,520]})}
+    p=Protection({'main':1200,'branch':400},groups,length=180,margin=25,path_local_margin={'branch_train','main_train'})
+    e=Engine(p,0,rolling_parts={'main','branch'})
+    e.rolling=ExpandedRolling(e,{'main','branch'},{'branch_train','main_train'})
+    # branch_train merges onto main at 500 and stops at 550 (so parked end extends back to ~447 on main),
+    # then continues to 1100. main_train rolls past 447->850 on main. Neither may collide on park().
+    def branch_train():
+        yield Task('service:b:0',[[dict(segments=[segment('branch',100,400,10),segment('main',500,550,10)])]],0)
+        yield Task('service:b:1',[[dict(segments=[segment('main',550,1100,10)])]],e.now+10)
+    def main_train():
+        yield Task('service:m:0',[[dict(segments=[segment('main',200,850,10)])]],0)
+    e.add('branch_train',branch_train(),'branch',100)
+    e.add('main_train',main_train(),'main',200)
+    e.run(300)
+    assert e.completed=={'branch_train','main_train'}
+    assert not e.audit()['occupancy_errors']
+    assert not e.check_body_coverage()['unprotected_body_samples']

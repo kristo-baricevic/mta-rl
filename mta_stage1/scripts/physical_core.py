@@ -182,6 +182,8 @@ class Engine:
         self.moves=[];self.trajectories=[];self.completed=set();self.waits=[];self.cursor='';self.motion_checks=0;self.pending_routes={};self.initial_positions={}
         self.blocked_details=[];self.logged_blocks=set();self.started=False
         self.coordinator=None
+        self.background_vehicles=set()
+        self.boundary_manager=None
         self.service_motion=None # Opt-in online terminal control; legacy default unchanged.
         self.pending_durations={}
         self.preferred_wait_until={}
@@ -208,9 +210,38 @@ class Engine:
             program=Continuation.from_generator(program)
         self.initial_positions[vehicle]=(part,centre)
         self.p.park(vehicle,part,centre);self.positions[vehicle]=(part,centre);self.programs[vehicle]=program;self.next(vehicle,None)
+    def enter_background(self,vehicle,program,part,centre):
+        """Admit a fixed prescribed background trip at an external boundary."""
+        assert vehicle not in self.programs,'A background vehicle may enter only once'
+        self.kinematics(vehicle)
+        needed=self.p.parked(part,centre,vehicle=vehicle)
+        if not self.p.can_acquire(vehicle,needed):
+            return False
+        if getattr(self,'serializable_programs',False):
+            from task_continuation import Continuation
+            program=Continuation.from_generator(program)
+        self.background_vehicles.add(vehicle)
+        self.initial_positions[vehicle]=(part,centre)
+        self.p.park(vehicle,part,centre);self.positions[vehicle]=(part,centre);self.programs[vehicle]=program;self.next(vehicle,None)
+        return True
+    def exit_background(self,vehicle):
+        """Release resources cleanly after a background train clears the exit boundary."""
+        assert vehicle in self.background_vehicles
+        self.p.release_except(vehicle,set())
+        self.positions.pop(vehicle,None)
+        self.pending.pop(vehicle,None)
+        self.pending_routes.pop(vehicle,None)
+        self.pending_durations.pop(vehicle,None)
+        self.preferred_wait_until.pop(vehicle,None)
+        self.completed.add(vehicle)
     def next(self,vehicle,value):
         try:task=self.programs[vehicle].send(value)
-        except StopIteration:self.completed.add(vehicle);return
+        except StopIteration:
+            if vehicle in self.background_vehicles:
+                self.exit_background(vehicle)
+            else:
+                self.completed.add(vehicle)
+            return
         assert task.alternatives
         task=copy.deepcopy(task)
         preparation=max(phases[0].get('pause_before_s',0) for phases in task.alternatives)
@@ -248,6 +279,8 @@ class Engine:
                     if not releases or min(releases)>self.now+60:return False
         return True
     def dispatch(self,speed_requests=None,service_actions=None):
+        if self.boundary_manager is not None:
+            self.boundary_manager.try_admit()
         order=sorted(self.pending,key=lambda v:(self.pending[v][1],v<=self.cursor,v))
         for v in order:
             task,age=self.pending[v]
@@ -278,9 +311,10 @@ class Engine:
                 for a,b in zip(routes,routes[1:]):assert a.end[0]==b.start[0] and abs(a.end[1]-b.start[1])<1e-5
                 if self.coordinator and not self.coordinator.permits(v,task,routes):continue
                 if self.rolling and self.rolling.eligible(task,phases,routes[0]):
+                    kwargs={'choice':choice} if choice else {}
                     if speed_requests is not None and v in speed_requests:
-                        self.rolling.start(v,task,age,routes[0],speed_fraction=speed_requests[v][choice])
-                    else:self.rolling.start(v,task,age,routes[0])
+                        self.rolling.start(v,task,age,routes[0],speed_fraction=speed_requests[v][choice],**kwargs)
+                    else:self.rolling.start(v,task,age,routes[0],**kwargs)
                     del self.pending[v];self.cursor=v
                     break
                 needed=set().union(*(r.resources for r in routes))
@@ -331,6 +365,8 @@ class Engine:
         self.started=True
         if self.now>=until:return
         time=min(until,self.events[0][0] if self.events else until)
+        if self.boundary_manager is not None:
+            time=min(time,self.boundary_manager.next_time(until))
         active=self.rolling and self.rolling.states
         service_active=self.service_motion and self.service_motion.states
         if active or service_active:time=min(time,self.now+self.step_s)
@@ -398,6 +434,8 @@ class Engine:
                 t=a+dt;x,speed=motion.at(dt);samples+=1
                 for resource in route.body_resources(x):
                     rows=histories[resource];index=bisect.bisect_right(starts[resource],t+1e-7)-1
+                    if index>0 and rows[index][2]!=v and rows[index-1][2]==v and rows[index-1][1]>=t-1e-6:
+                        index-=1
                     if index<0 or rows[index][2]!=v or rows[index][1]<t-1e-6:
                         if len(errors)<10:errors.append((v,t,resource))
                 if speed<0 or x<0 or x>route.distance+1e-6:speed_errors.append((v,t,x,speed))

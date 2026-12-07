@@ -25,12 +25,13 @@ def test_selects_the_choice_that_lets_the_next_train_enter_first():
 def test_keep_storage_when_it_does_not_delay_the_next_train():
     storage = [dict(pause_before_s=0, motion_seconds=10)]
     direct = [dict(pause_before_s=0, motion_seconds=20)]
-    assert compare_inwood_entry_times(100, storage, 0, direct, 0) is None
+    assert compare_inwood_entry_times(0, storage, 0, direct, 0) is None
+    assert compare_inwood_entry_times(0, direct, 0, direct, 0) is None
 
 
 def test_keep_storage_if_the_next_train_will_not_reach_inwood_until_both_moves_finish():
-    storage = [dict(pause_before_s=0, motion_seconds=10)]
-    direct = [dict(pause_before_s=0, motion_seconds=20)]
+    storage = [dict(pause_before_s=0, motion_seconds=30)]
+    direct = [dict(pause_before_s=0, motion_seconds=10)]
     assert compare_inwood_entry_times(100, storage, 0, direct, 0) is None
 
 
