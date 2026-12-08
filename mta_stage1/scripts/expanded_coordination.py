@@ -274,14 +274,15 @@ class ExpandedCoordinator:
         for _ in range(8):
             if not cur or cur in seen:return False
             seen.add(cur)
+            st=rolling.states.get(cur) if rolling else None
+            if st is not None and st['speed']>1e-6:return False
             nxt=None
             row=self.last_denial.get(cur)
             if row and (self.e.now-row['last_s'])<=60.0 and row.get('other') and row['other']!=cur:
                 if row['other']==vehicle:return True
                 nxt=row['other']
-            st=rolling.states.get(cur) if rolling else None
             if nxt is None:
-                if st is None or st['speed']>1e-6:return False
+                if st is None:return False
                 route=st['route'];x=st['x']
                 reach=min(route.distance,x+p.cell+1.0)
                 for _,_,r in window(route,x,reach):
@@ -419,7 +420,7 @@ class ExpandedCoordinator:
             if other==vehicle or self._physically_blocks(vehicle,other):
                 continue
             route=state['route'];task=state['task']
-            if routes and self.ahead_of_claim(vehicle,[routes[0]],other,[route]):
+            if routes and self.e.positions.get(vehicle,(None,))[0]==self.e.positions.get(other,(None,))[0] and self.ahead_of_claim(vehicle,[routes[0]],other,[route]):
                 continue
             if self.is_oneway_mainline(other,task,route):
                 end=route.distance

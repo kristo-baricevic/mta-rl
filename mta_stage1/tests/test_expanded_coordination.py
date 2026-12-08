@@ -1990,3 +1990,42 @@ def test_direction_protection_does_not_claim_section_in_front_of_oncoming_moving
     t_emp=Task('expanded_empty:empty_v',[[dict(segments=r_emp.segments)]],0)
     e.coordinator.direction_protection.limit('empty_v',t_emp,r_emp,0.0,600.0)
     assert not e.coordinator.direction_protection.claims
+
+
+def test_branch_train_does_not_claim_reversal_in_front_of_oncoming_mainline_train_via_ahead_of_claim():
+    """A train on a side branch must not treat itself as ahead_of_claim of a 20 m/s train already on the mainline."""
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'branch':2000,'main':2000,'pocket':400},{},length=100)
+    e=Engine(p,0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'branch_v','main_v'})
+    e.coordinator=ExpandedCoordinator(
+        e,{'branch_v','main_v'},
+        directions={'branch':{-1},'main':{-1},'pocket':{-1,1}},
+        traffic_directions={'branch':{-1},'main':{-1},'pocket':{-1,1}},
+    )
+    # main_v is already moving -1 along main (1300 -> 400), currently at pos=900
+    p.park('main_v','main',900);e.positions['main_v']=('main',900)
+    r_main=Route([seg('main',1300,400)],p,'main_v')
+    t_main=Task('service:2:0',[[dict(segments=r_main.segments)]],0)
+    e.rolling.states['main_v']=dict(task=t_main,age=0,route=r_main,x=400.0,speed=20.0,fraction=1.0,halted=False,expanded=True)
+    # branch_v is still on branch (pos=1500), planning to merge onto main at 660->590->pocket, then reverse +1 onto main 590->620
+    p.park('branch_v','branch',1500);e.positions['branch_v']=('branch',1500)
+    r_b0=Route([seg('branch',1500,0),seg('main',660,590),seg('pocket',200,100)],p,'branch_v')
+    r_b1=Route([seg('pocket',100,200),seg('main',590,620)],p,'branch_v')
+    e.coordinator.begin('branch_v',[dict(segments=r_b0.segments),dict(segments=r_b1.segments)])
+    t_b=Task('expanded_empty:branch_v',[[dict(segments=r_b0.segments)]],0)
+    assert e.coordinator.grant('branch_v',t_b,r_b0) is False
+
+
+def test_physically_blocks_is_false_for_moving_train_with_recent_last_denial():
+    """A train currently moving at 20 m/s is never physically blocked, even if it has a recent last_denial."""
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'main':2000},{},length=100)
+    e=Engine(p,100.0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'v1','v2'})
+    e.coordinator=ExpandedCoordinator(e,{'v1','v2'},directions={'main':{-1}},traffic_directions={'main':{-1}})
+    r=Route([seg('main',1500,300)],p,'v2')
+    t=Task('service:2:0',[[dict(segments=r.segments)]],0)
+    e.rolling.states['v2']=dict(task=t,age=0,route=r,x=400.0,speed=20.0,fraction=1.0,halted=False,expanded=True)
+    e.coordinator.last_denial['v2']=dict(vehicle_id='v2',label='old',reason='opposing_approach',other='v1',first_s=80.0,last_s=95.0)
+    assert e.coordinator._physically_blocks('v1','v2') is False
