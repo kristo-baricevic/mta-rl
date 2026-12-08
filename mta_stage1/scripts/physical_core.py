@@ -90,16 +90,28 @@ class Protection:
         h=self.length_for(vehicle)/2
         assert centre-h>=-1e-6 and centre+h<=self.lengths[part]+1e-6,(part,centre)
         return self.interval_resources(part,centre-h,centre+h)
-    def can_acquire(self,vehicle,resources):return all(self.owner.get(r,vehicle)==vehicle for r in resources)
-    def acquire(self,vehicle,resources):
-        assert self.can_acquire(vehicle,resources),(vehicle,[(r,self.owner[r]) for r in resources if r in self.owner and self.owner[r]!=vehicle][:3])
+    def can_acquire(self,vehicle,resources):
+        owner=self.owner
         for r in resources:
-            if r not in self.owner:self.opened[r]=(self.now,vehicle)
-            self.owner[r]=vehicle;self.held[vehicle].add(r)
+            o=owner.get(r)
+            if o is not None and o!=vehicle:return False
+        return True
+    def acquire(self,vehicle,resources):
+        owner=self.owner;opened=self.opened;held=self.held[vehicle];now=self.now
+        for r in resources:
+            o=owner.get(r)
+            if o is None:
+                opened[r]=(now,vehicle);owner[r]=vehicle;held.add(r)
+            elif o!=vehicle:
+                raise AssertionError((vehicle,[(x,owner[x]) for x in resources if x in owner and owner[x]!=vehicle][:3]))
     def release_except(self,vehicle,keep):
-        for r in self.held[vehicle]-set(keep):
-            start,v=self.opened.pop(r);self.intervals.append((r,start,self.now,v));del self.owner[r]
-        self.held[vehicle].intersection_update(keep)
+        held=self.held[vehicle]
+        keep_set=keep if isinstance(keep,(set,frozenset)) else set(keep)
+        if len(held)==len(keep_set) and held==keep_set:return
+        owner=self.owner;opened=self.opened;intervals=self.intervals;now=self.now
+        for r in held-keep_set:
+            start,v=opened.pop(r);intervals.append((r,start,now,v));del owner[r]
+        held.intersection_update(keep_set)
     def park(self,vehicle,part,centre):
         keep=self.parked(part,centre,vehicle);self.acquire(vehicle,keep);self.release_except(vehicle,keep)
     def remove(self,vehicle):self.release_except(vehicle,set())

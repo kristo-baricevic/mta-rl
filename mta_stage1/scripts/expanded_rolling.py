@@ -42,6 +42,16 @@ def junction_windows(route,start,end):
     return [(a,b) for a,b in route.junction_windows if a<=end+1e-7 and b>=start-1e-7]
 
 
+def junction_window_resources(route,start,end):
+    """Cached (enter, leave, frozenset_resources) tuples for junction windows overlapping [start, end]."""
+    res=getattr(route,'_junction_window_res',None)
+    if res is None:
+        res=[(a,b,frozenset(r for _,_,r in window(route,a,b))) for a,b in junction_windows(route,0.,route.distance)]
+        route._junction_window_res=res
+    if not res:return ()
+    return [(a,b,rs) for a,b,rs in res if a<=end+1e-7 and b>=start-1e-7]
+
+
 def end_berth_window(route,protection):
     """Any parked-end cells outside route.spans (e.g. behind a converging merge)."""
     if not hasattr(route,'end_berth_extra'):
@@ -97,81 +107,110 @@ class ExpandedRolling(Rolling):
             halted=False,trace=None,record=None,trajectory=None,expanded=True,choice=choice)
 
     def advance(self,dt):
-        all_states=self.states;self.states={v:s for v,s in all_states.items() if not s.get('expanded')}
-        try:updates=super().advance(dt)
-        finally:self.states=all_states
-        e=self.e;p=e.p
-        for v,s in sorted(self.states.items()):
-            if not s.get('expanded'):continue
-            route=s['route'];x=s['x'];speed=s['speed'];accel,brake=e.kinematics(v)
-            reach=min(route.distance,x+speed*dt+.5*accel*dt*dt+(speed+accel*dt)**2/(2*brake))
-            nearby=window(route,x,reach);limit=route.distance
-            if hasattr(e.coordinator,'approach_limit'):
-                limit=min(limit,e.coordinator.approach_limit(v,s['task'],route,x,reach))
-            for enter,leave,resource in nearby:
-                if p.owner.get(resource,v)!=v:limit=min(limit,enter-1e-5)
-            junctions=junction_windows(route,x,reach)
-            for enter,leave in junctions:
-                # Claim the exit while still able to stop before entering.
-                if any(p.owner.get(r,v)!=v for _,_,r in window(route,enter,leave)):
-                    if enter>=x-1e-7:limit=min(limit,enter-1e-5)
-                    elif x==0 and speed==0 and s['record'] is None:
-                        # A valid reversal position can touch the conservative
-                        # junction envelope. Keep its existing body protection
-                        # until the full exit is free, before starting motion.
-                        limit=0.
-            berth_enter,berth_extra=end_berth_window(route,p)
-            if berth_extra and reach>=berth_enter-1e-7:
-                if any(p.owner.get(r,v)!=v for r in berth_extra):
-                    if berth_enter>=x-1e-7:limit=min(limit,berth_enter-1e-5)
-                    elif x==0 and speed==0 and s['record'] is None:limit=0.
-            slack=limit-x-speed*speed/(2*brake)
-            self.checks+=1;self.minimum_slack=min(self.minimum_slack,slack)
-            assert slack>=-1e-4,dict(vehicle=v,x=x,speed=speed,limit=limit,slack=slack,
-                label=s['task'].label,start=route.start,end=route.end,
-                blockers=[dict(resource=r,enter=a,leave=b,owner=p.owner.get(r),
-                    owner_position=e.positions.get(p.owner.get(r))) for a,b,r in nearby if p.owner.get(r,v)!=v][:8])
-            if x==0 and speed==0 and s['record'] is None and limit<=1e-7:
-                # At an exact parking boundary or before an occupied crossover
-                # within half a train length, keep the existing parked
-                # protection while stationary; do not claim the occupied track.
-                assert p.parked(*route.start,vehicle=v)<=p.held[v],('Unprotected starting position',v)
-                self.blocked_seconds+=dt
-                continue
-            blocked=s['halted'] or (getattr(e,'controlled_stops',None) and e.controlled_stops.blocked(v))
-            dx,velocity,pieces=advance_route(clipped(route.segments,max(x,limit)),x,speed,
-                0. if blocked else s['fraction'],dt,accel,brake)
-            newx=x+dx;stopx=newx+velocity*velocity/(2*brake)
-            assert stopx<=limit+1e-4,(v,stopx,limit)
-            resources={r for _,_,r in window(route,x,stopx)}
-            for enter,leave in junctions:
-                if enter<=stopx+1e-7:resources.update(r for _,_,r in window(route,enter,leave))
-            if berth_extra and berth_enter<=stopx+1e-7:
-                resources.update(berth_extra)
-            assert p.can_acquire(v,resources),dict(vehicle=v,label=s['task'].label,x=x,newx=newx,speed=speed,
-                stopx=stopx,limit=limit,start=route.start,end=route.end,junctions=junctions,
-                blockers=[dict(resource=r,span=route.spans.get(r),owner=p.owner.get(r),
-                    position=e.positions.get(p.owner.get(r)),owner_x=self.states.get(p.owner.get(r),{}).get('x'),
-                    owner_label=getattr(self.states.get(p.owner.get(r),{}).get('task'),'label',None))
-                    for r in sorted(resources) if p.owner.get(r,v)!=v])
-            p.acquire(v,resources)
-            if getattr(e,'disruptions',None):e.disruptions.travel(v,dx)
-            if dx<1e-7:self.blocked_seconds+=dt
-            if s['trace'] is None and dx>1e-8:
-                s['trace']=Trace();s['record']=dict(vehicle_id=v,label=s['task'].label,start_s=e.now,motion_start_s=e.now,end_s=None,choice=s.get('choice',0))
-                e.moves.append(s['record']);e.waits.append(dict(vehicle_id=v,label=s['task'].label,requested_s=s['age'],granted_s=e.now,wait_s=e.now-s['age']))
-                s['trajectory']=[v,e.now,e.now,route,s['trace']];e.trajectories.append(s['trajectory'])
-            if s['trace'] is not None:s['trace'].append(pieces,dx,velocity);s['trajectory'][2]=e.now+dt
-            # Independently check speed at every acceleration boundary.
-            for a,b,offset,u,acc in pieces:
-                for t in (a,b):
-                    pos=x+offset+u*(t-a)+.5*acc*(t-a)**2;speed_at=max(0.,u+acc*(t-a));cursor=0.
-                    for segment in route.segments:
-                        if cursor-1e-7<=pos<=cursor+segment['length_m']+1e-7 and speed_at>segment['speed_cap_m_s']+1e-5:
-                            self.speed_errors.append((v,e.now+t,pos,speed_at,segment['speed_cap_m_s']))
-                        cursor+=segment['length_m']
-            assert not self.speed_errors,'Expanded physical speed limit exceeded'
-            updates.append((v,newx,velocity))
+        if any(not s.get('expanded') for s in self.states.values()):
+            all_states=self.states;self.states={v:s for v,s in all_states.items() if not s.get('expanded')}
+            try:updates=super().advance(dt)
+            finally:self.states=all_states
+        else:
+            updates=[]
+        e=self.e;p=e.p;owner=p.owner
+        coord=e.coordinator
+        has_tick_cache=coord is not None and hasattr(coord,'begin_advance_tick')
+        has_approach=coord is not None and hasattr(coord,'approach_limit')
+        if has_tick_cache:coord.begin_advance_tick()
+        try:
+            for v,s in sorted(self.states.items()):
+                if not s.get('expanded'):continue
+                route=s['route'];x=s['x'];speed=s['speed'];accel,brake=e.kinematics(v)
+                reach=min(route.distance,x+speed*dt+.5*accel*dt*dt+(speed+accel*dt)**2/(2*brake))
+                nearby=window(route,x,reach);limit=route.distance
+                if has_approach:
+                    limit=min(limit,coord.approach_limit(v,s['task'],route,x,reach))
+                for enter,leave,resource in nearby:
+                    o=owner.get(resource)
+                    if o is not None and o!=v:
+                        b=enter-1e-5
+                        if b<limit:limit=b
+                junctions=junction_window_resources(route,x,reach)
+                for enter,leave,jres in junctions:
+                    # Claim the exit while still able to stop before entering.
+                    for r in jres:
+                        o=owner.get(r)
+                        if o is not None and o!=v:
+                            if enter>=x-1e-7:
+                                b=enter-1e-5
+                                if b<limit:limit=b
+                            elif x==0 and speed==0 and s['record'] is None:
+                                # A valid reversal position can touch the conservative
+                                # junction envelope. Keep its existing body protection
+                                # until the full exit is free, before starting motion.
+                                limit=0.
+                            break
+                berth_enter,berth_extra=end_berth_window(route,p)
+                if berth_extra and reach>=berth_enter-1e-7:
+                    for r in berth_extra:
+                        o=owner.get(r)
+                        if o is not None and o!=v:
+                            if berth_enter>=x-1e-7:
+                                b=berth_enter-1e-5
+                                if b<limit:limit=b
+                            elif x==0 and speed==0 and s['record'] is None:limit=0.
+                            break
+                slack=limit-x-speed*speed/(2*brake)
+                self.checks+=1;self.minimum_slack=min(self.minimum_slack,slack)
+                assert slack>=-1e-4,dict(vehicle=v,x=x,speed=speed,limit=limit,slack=slack,
+                    label=s['task'].label,start=route.start,end=route.end,
+                    blockers=[dict(resource=r,enter=a,leave=b,owner=owner.get(r),
+                        owner_position=e.positions.get(owner.get(r))) for a,b,r in nearby if owner.get(r,v)!=v][:8])
+                if x==0 and speed==0 and s['record'] is None and limit<=1e-7:
+                    # At an exact parking boundary or before an occupied crossover
+                    # within half a train length, keep the existing parked
+                    # protection while stationary; do not claim the occupied track.
+                    assert p.parked(*route.start,vehicle=v)<=p.held[v],('Unprotected starting position',v)
+                    self.blocked_seconds+=dt
+                    continue
+                blocked=s['halted'] or (getattr(e,'controlled_stops',None) and e.controlled_stops.blocked(v))
+                dx,velocity,pieces=advance_route(clipped(route.segments,max(x,limit)),x,speed,
+                    0. if blocked else s['fraction'],dt,accel,brake)
+                newx=x+dx;stopx=newx+velocity*velocity/(2*brake)
+                assert stopx<=limit+1e-4,(v,stopx,limit)
+                resources={r for _,_,r in window(route,x,stopx)}
+                for enter,leave,jres in junctions:
+                    if enter<=stopx+1e-7:resources.update(jres)
+                if berth_extra and berth_enter<=stopx+1e-7:
+                    resources.update(berth_extra)
+                assert p.can_acquire(v,resources),dict(vehicle=v,label=s['task'].label,x=x,newx=newx,speed=speed,
+                    stopx=stopx,limit=limit,start=route.start,end=route.end,junctions=[(a,b) for a,b,_ in junctions],
+                    blockers=[dict(resource=r,span=route.spans.get(r),owner=owner.get(r),
+                        position=e.positions.get(owner.get(r)),owner_x=self.states.get(owner.get(r),{}).get('x'),
+                        owner_label=getattr(self.states.get(owner.get(r),{}).get('task'),'label',None))
+                        for r in sorted(resources) if owner.get(r,v)!=v])
+                p.acquire(v,resources)
+                if getattr(e,'disruptions',None):e.disruptions.travel(v,dx)
+                if dx<1e-7:self.blocked_seconds+=dt
+                if s['trace'] is None and dx>1e-8:
+                    s['trace']=Trace();s['record']=dict(vehicle_id=v,label=s['task'].label,start_s=e.now,motion_start_s=e.now,end_s=None,choice=s.get('choice',0))
+                    e.moves.append(s['record']);e.waits.append(dict(vehicle_id=v,label=s['task'].label,requested_s=s['age'],granted_s=e.now,wait_s=e.now-s['age']))
+                    s['trajectory']=[v,e.now,e.now,route,s['trace']];e.trajectories.append(s['trajectory'])
+                if s['trace'] is not None:s['trace'].append(pieces,dx,velocity);s['trajectory'][2]=e.now+dt
+                # Independently check speed at every acceleration boundary.
+                min_cap=getattr(route,'_min_speed_cap',None)
+                if min_cap is None:
+                    min_cap=min(seg['speed_cap_m_s'] for seg in route.segments)
+                    route._min_speed_cap=min_cap
+                for a,b,offset,u,acc in pieces:
+                    for t in (a,b):
+                        dt_p=t-a;speed_at=u+acc*dt_p
+                        if speed_at<=min_cap+1e-5:continue
+                        pos=x+offset+u*dt_p+.5*acc*dt_p*dt_p;cursor=0.
+                        for segment in route.segments:
+                            if cursor-1e-7<=pos<=cursor+segment['length_m']+1e-7 and speed_at>segment['speed_cap_m_s']+1e-5:
+                                self.speed_errors.append((v,e.now+t,pos,speed_at,segment['speed_cap_m_s']))
+                            cursor+=segment['length_m']
+                assert not self.speed_errors,'Expanded physical speed limit exceeded'
+                updates.append((v,newx,velocity))
+        finally:
+            if has_tick_cache:coord.end_advance_tick()
         return updates
 
     def finish_step(self,updates):
@@ -183,8 +222,8 @@ class ExpandedRolling(Rolling):
             s=self.states[v];route=s['route'];s['x']=x;s['speed']=speed;_,brake=e.kinematics(v)
             stopx=min(route.distance,x+speed*speed/(2*brake));nearby=window(route,x,stopx)
             keep={r for _,_,r in nearby}
-            for enter,leave in junction_windows(route,x,stopx):
-                keep.update(r for _,_,r in window(route,enter,leave))
+            for enter,leave,jres in junction_window_resources(route,x,stopx):
+                keep.update(jres)
             berth_enter,berth_extra=end_berth_window(route,p)
             if berth_extra and berth_enter<=stopx+1e-7:
                 keep.update(berth_extra)

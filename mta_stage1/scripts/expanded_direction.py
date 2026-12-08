@@ -3,13 +3,36 @@
 These are direction reservations, not whole-route occupancy locks. Normal
 following remains governed by the existing braking and spacing protection.
 """
-from expanded_rolling import window,junction_windows
+from expanded_rolling import window,junction_windows,junction_window_resources
 from types import SimpleNamespace
 
 
 class DirectionProtection:
     def __init__(self,engine,directions):
         self.e=engine;self.directions=directions;self.claims=[];self.last_denial={}
+        self._tick_active=False;self._tick_dir_res={};self._tick_dir_active=[]
+
+    def _tick_add_claim(self,claim):
+        cres,cpieces=self.active_claim(claim)
+        idx=len(self._tick_dir_active)
+        self._tick_dir_active.append((claim,cres,cpieces))
+        dres=self._tick_dir_res
+        for r in cres:
+            bucket=dres.get(r)
+            if bucket is None:dres[r]=[idx]
+            else:bucket.append(idx)
+
+    def _begin_tick(self):
+        self._tick_active=True
+        self._tick_dir_res={}
+        self._tick_dir_active=[]
+        for claim in self.claims:
+            self._tick_add_claim(claim)
+
+    def _end_tick(self):
+        self._tick_active=False
+        self._tick_dir_res={}
+        self._tick_dir_active=[]
 
     def sections(self,route,task):
         from expanded_coordination import slice_segments,directed_pieces
@@ -84,65 +107,141 @@ class DirectionProtection:
                 res=held&sec['resources']
                 pieces=directed_pieces([SimpleNamespace(segments=slice_segments(route.segments,max(0.,x-1e-3),min(route.distance,x+1e-3)),length=route.length)])
             return res,pieces
+        if claim['entered'] and not (state and state['task'] is claim['task']):
+            return self.e.p.held.get(v,set())&sec['resources'],sec['pieces']
         return sec['resources'],sec['pieces']
 
-    def conflicting_claim(self,vehicle,routes):
+    def conflicting_claim(self,vehicle,routes,check_target=False):
         from expanded_coordination import directed_pieces,opposing
         self.cleanup();resources=set().union(*(r.resources for r in routes));pieces=directed_pieces(routes)
+        target=self.e.p.parked(*routes[-1].end,vehicle=vehicle) if (check_target and routes) else None
         for claim in self.claims:
             if claim['vehicle']!=vehicle:
                 cres,cpieces=self.active_claim(claim)
-                if resources & cres and opposing(pieces,cpieces):
+                if resources & cres and opposing(pieces,cpieces) and not self.e.coordinator._physically_blocks(vehicle,claim['vehicle']):
                     return claim['vehicle']
+                if target and claim['section'].get('twoway') and (target & cres):
+                    st=self.e.rolling.states.get(claim['vehicle'])
+                    if st is None or not self.e.coordinator.ahead_of_claim(vehicle,routes,claim['vehicle'],[st['route']]):
+                        return claim['vehicle']
         return None
 
     def limit(self,vehicle,task,route,x,reach):
         from expanded_coordination import directed_pieces,opposing,slice_segments
-        self.cleanup();self.last_denial.pop(vehicle,None);e=self.e;p=e.p;limit=route.distance
+        tick=self._tick_active
+        if not tick:self.cleanup()
+        self.last_denial.pop(vehicle,None);e=self.e;p=e.p;limit=route.distance
         nearby=window(route,x,reach);pieces=None
-        junc_entries=[(ja,r) for ja,jb in junction_windows(route,x,reach) if ja>=x-1e-7 for _,_,r in window(route,ja,jb)]
+        junc_res=junction_window_resources(route,x,reach)
+        junc_entries=[(ja,r) for ja,jb,jrs in junc_res if ja>=x-1e-7 for r in jrs] if junc_res else ()
         # Every train must respect a counterflow move that has already entered
         # or been authorized to enter. Test the remaining path only.
-        for claim in self.claims:
-            if claim['vehicle']==vehicle:continue
-            cres,cpieces=self.active_claim(claim)
-            if not cres:continue
-            overlaps=[a for a,_,r in nearby if r in cres]
-            overlaps.extend(ja for ja,r in junc_entries if r in cres)
-            if not overlaps:continue
-            if pieces is None:pieces=directed_pieces([SimpleNamespace(segments=slice_segments(route.segments,x,route.distance),length=route.length)])
-            if opposing(pieces,cpieces):
-                boundary=min(overlaps)-1e-5
-                if boundary<limit:
-                    limit=boundary;self.last_denial[vehicle]=('opposing_direction_reserved',claim['vehicle'])
-        # Also stop clear of an opposing coordinator reservation (such as a
-        # train reversing out of a mainline track ahead) during a long leg.
-        e.coordinator.cleanup()
-        if vehicle not in e.coordinator.claims:
-            for other,(_,other_routes,_) in e.coordinator.claims.items():
-                if other==vehicle:continue
-                other_res=e.coordinator.active_claim_resources(other,other_routes)
-                overlaps=[a for a,_,r in nearby if r in other_res and a>=x-1e-7]
-                overlaps.extend(ja for ja,r in junc_entries if r in other_res)
+        if tick:
+            dres=self._tick_dir_res
+            if dres:
+                hit_idxs=set()
+                for _,_,r in nearby:
+                    b=dres.get(r)
+                    if b is not None:hit_idxs.update(b)
+                for _,r in junc_entries:
+                    b=dres.get(r)
+                    if b is not None:hit_idxs.update(b)
+                for idx in sorted(hit_idxs):
+                    claim,cres,cpieces=self._tick_dir_active[idx]
+                    if claim['vehicle']==vehicle or not cres:continue
+                    overlaps=[a for a,_,r in nearby if r in cres]
+                    if junc_entries:overlaps.extend(ja for ja,r in junc_entries if r in cres)
+                    if not overlaps:continue
+                    if pieces is None:pieces=directed_pieces([SimpleNamespace(segments=slice_segments(route.segments,x,route.distance),length=route.length)])
+                    if opposing(pieces,cpieces) and not e.coordinator._physically_blocks(vehicle,claim['vehicle']):
+                        boundary=min(overlaps)-1e-5
+                        if boundary<limit:
+                            limit=boundary;self.last_denial[vehicle]=('opposing_direction_reserved',claim['vehicle'])
+        else:
+            for claim in self.claims:
+                if claim['vehicle']==vehicle:continue
+                cres,cpieces=self.active_claim(claim)
+                if not cres:continue
+                overlaps=[a for a,_,r in nearby if r in cres]
+                if junc_entries:overlaps.extend(ja for ja,r in junc_entries if r in cres)
                 if not overlaps:continue
                 if pieces is None:pieces=directed_pieces([SimpleNamespace(segments=slice_segments(route.segments,x,route.distance),length=route.length)])
-                if opposing(pieces,e.coordinator.claim_pieces(other,other_routes)) and not e.coordinator.ahead_of_claim(vehicle,[route],other,other_routes):
+                if opposing(pieces,cpieces) and not e.coordinator._physically_blocks(vehicle,claim['vehicle']):
                     boundary=min(overlaps)-1e-5
                     if boundary<limit:
-                        limit=boundary;self.last_denial[vehicle]=('opposing_approach',other)
+                        limit=boundary;self.last_denial[vehicle]=('opposing_direction_reserved',claim['vehicle'])
+        # Also stop clear of an opposing coordinator reservation (such as a
+        # train reversing out of a mainline track ahead) during a long leg.
+        coord=e.coordinator
+        if not tick:coord.cleanup()
+        if vehicle not in coord.claims:
+            if tick:
+                cres_idx=coord._tick_coord_res
+                if cres_idx:
+                    hit_others=set()
+                    for a,_,r in nearby:
+                        if a>=x-1e-7:
+                            b=cres_idx.get(r)
+                            if b is not None:hit_others.update(b)
+                    for _,r in junc_entries:
+                        b=cres_idx.get(r)
+                        if b is not None:hit_others.update(b)
+                    if hit_others:
+                        csets=coord._tick_coord_sets
+                        for other in coord.claims:
+                            if other==vehicle or other not in hit_others:continue
+                            other_res=csets[other]
+                            overlaps=[a for a,_,r in nearby if r in other_res and a>=x-1e-7]
+                            if junc_entries:overlaps.extend(ja for ja,r in junc_entries if r in other_res)
+                            if not overlaps:continue
+                            if pieces is None:pieces=directed_pieces([SimpleNamespace(segments=slice_segments(route.segments,x,route.distance),length=route.length)])
+                            _,other_routes,_=coord.claims[other]
+                            if opposing(pieces,coord.claim_pieces(other,other_routes)) and not coord.ahead_of_claim(vehicle,[route],other,other_routes):
+                                boundary=min(overlaps)-1e-5
+                                if boundary<limit:
+                                    limit=boundary;self.last_denial[vehicle]=('opposing_approach',other)
+            else:
+                for other,(_,other_routes,_) in coord.claims.items():
+                    if other==vehicle:continue
+                    other_res=coord.active_claim_resources(other,other_routes)
+                    overlaps=[a for a,_,r in nearby if r in other_res and a>=x-1e-7]
+                    if junc_entries:overlaps.extend(ja for ja,r in junc_entries if r in other_res)
+                    if not overlaps:continue
+                    if pieces is None:pieces=directed_pieces([SimpleNamespace(segments=slice_segments(route.segments,x,route.distance),length=route.length)])
+                    if opposing(pieces,coord.claim_pieces(other,other_routes)) and not coord.ahead_of_claim(vehicle,[route],other,other_routes):
+                        boundary=min(overlaps)-1e-5
+                        if boundary<limit:
+                            limit=boundary;self.last_denial[vehicle]=('opposing_approach',other)
+        # If blocked by an opposing direction claim before entering our own
+        # unentered direction claim, release our unentered claim so the
+        # opposing train can clear without a symmetric hold-and-wait cycle.
+        if vehicle in self.last_denial:
+            reason,blocker=self.last_denial[vehicle]
+            dropped=False
+            kept=[]
+            for c in self.claims:
+                if c['vehicle']==vehicle and not c['entered'] and (
+                    limit<c['section']['start']-1e-7
+                    or (reason=='opposing_direction_reserved' and any(oc['vehicle']==blocker and oc['entered'] for oc in self.claims))
+                ):
+                    dropped=True;continue
+                kept.append(c)
+            if dropped:
+                self.claims=kept
+                if tick:self._begin_tick()
         for section in self.sections(route,task):
-            if reach<section['start']-1e-7 or x>section['end']+1e-7:continue
+            if reach<section['start']-1e-7 or x>section['end']+1e-7 or limit<section['start']-1e-7:continue
             if any(c['vehicle']==vehicle and c['task'] is task and c['section'] is section for c in self.claims):continue
             blocked=False;blocker=None
             # A direction reservation and a terminal reservation use the same
             # first-granted priority. Neither may overrule an existing grant.
-            e.coordinator.cleanup()
-            local_claims=[(v,routes,True) for v,(_,routes,_) in e.coordinator.claims.items()]
-            local_claims += [(v,[r],False) for v,(_,r) in e.coordinator.exit_claims.items()]
+            if not tick:coord.cleanup()
+            local_claims=[(v,routes,True) for v,(_,routes,_) in coord.claims.items()]
+            local_claims += [(v,[r],False) for v,(_,r) in coord.exit_claims.items()]
             for other,routes,is_claim in local_claims:
                 if other!=vehicle and any(r.resources & section['resources'] for r in routes):
-                    other_pieces=e.coordinator.claim_pieces(other,routes) if is_claim else e.coordinator.exit_pieces(other,routes[0])
-                    if opposing(section['pieces'],other_pieces) or (section.get('twoway') and (p.parked(*routes[-1].end,vehicle=other) & section['resources']) and not e.coordinator.ahead_of_claim(vehicle,[route],other,routes)):
+                    other_pieces=coord.claim_pieces(other,routes) if is_claim else coord.exit_pieces(other,routes[0])
+                    if opposing(section['pieces'],other_pieces) or (section.get('twoway') and (p.parked(*routes[-1].end,vehicle=other) & section['resources']) and not coord.ahead_of_claim(vehicle,[route],other,routes)):
                         blocked=True;blocker=other;break
             for other in {p.owner[r] for r in section['resources'] & p.owner.keys() if p.owner[r]!=vehicle}:
                 if blocked:break
@@ -150,7 +249,7 @@ class DirectionProtection:
                 other_routes=[state['route']] if state else [r for phases in e.pending_routes.get(other,[]) for r in phases]
                 if not other_routes or opposing(section['pieces'],directed_pieces(other_routes)):
                     blocked=True;blocker=other;break
-                if section.get('twoway') and any(p.parked(*r.end,vehicle=other) & section['resources'] for r in other_routes) and not e.coordinator.ahead_of_claim(vehicle,[route],other,other_routes):
+                if section.get('twoway') and any(p.parked(*r.end,vehicle=other) & section['resources'] for r in other_routes) and not coord.ahead_of_claim(vehicle,[route],other,other_routes):
                     blocked=True;blocker=other;break
             if not blocked:
                 for c in self.claims:
@@ -161,6 +260,9 @@ class DirectionProtection:
             if blocked:
                 if section['start']<limit:
                     limit=section['start'];self.last_denial[vehicle]=('opposing_direction_occupied',blocker)
-            else:self.claims.append(dict(vehicle=vehicle,task=task,section=section,
-                entered=bool(p.held.get(vehicle,set()) & section['hold_resources'])))
+            else:
+                new_claim=dict(vehicle=vehicle,task=task,section=section,
+                    entered=bool(p.held.get(vehicle,set()) & section['hold_resources']))
+                self.claims.append(new_claim)
+                if tick:self._tick_add_claim(new_claim)
         return limit

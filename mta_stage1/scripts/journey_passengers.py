@@ -67,6 +67,8 @@ class JourneyPassengers:
         self.state_counts=Counter();self.scored_counts=Counter()
         self.waiting_by_stop=defaultdict(set);self.walking_by_stop=defaultdict(set)
         self.inbound_by_stop=defaultdict(set);self.onboard_by_trip=defaultdict(set)
+        self.onboard_by_trip_stop=defaultdict(set)
+        self._active_alighting_vehicles=set()
         self.arrival_stream=arrival_stream
         self.compact_completed=bool(compact_completed)
         self.record_timeline=bool(record_timeline)
@@ -125,7 +127,9 @@ class JourneyPassengers:
         g=self.groups[p.root];leg=g.legs[p.leg];key=(leg.origin,leg.service)
         if p.state=='waiting':yield self.waiting_by_stop,key
         elif p.state=='walking':yield self.walking_by_stop,key
-        if p.state=='onboard':yield self.onboard_by_trip,p.train
+        if p.state=='onboard':
+            yield self.onboard_by_trip,p.train
+            yield self.onboard_by_trip_stop,(p.train,leg.destination)
         if p.state in ('boarding','onboard','alighting') and p.leg+1<len(g.legs):
             following=g.legs[p.leg+1]
             yield self.inbound_by_stop,(following.origin,following.service)
@@ -148,8 +152,8 @@ class JourneyPassengers:
         the old nested scan over every group at every simulation step.
         """
         roots=Counter();states=Counter();scored=Counter()
-        expected=[defaultdict(set) for _ in range(4)]
-        indexes=[self.waiting_by_stop,self.walking_by_stop,self.inbound_by_stop,self.onboard_by_trip]
+        expected=[defaultdict(set) for _ in range(5)]
+        indexes=[self.waiting_by_stop,self.walking_by_stop,self.inbound_by_stop,self.onboard_by_trip,self.onboard_by_trip_stop]
         for p in self.portions.values():
             roots[p.root]+=p.count;states[p.state]+=p.count
             if self._is_scored_portion(p):scored[p.state]+=p.count
@@ -331,13 +335,15 @@ class JourneyPassengers:
             self._notify(trip=trip)
         elif kind=='alight':
             trip,stop=args;end=self.now
-            for pid in sorted(self.onboard_by_trip.get(trip,())):
+            for pid in sorted(self.onboard_by_trip_stop.get((trip,stop),())):
                 p=self.portions[pid]
                 if p.train!=trip or p.state!='onboard' or self.groups[p.root].legs[p.leg].destination!=stop:continue
                 self._index(p,-1);p.state='alighting';self._index(p,1);end+=p.count/self.rate_at_stop('alighting',trip,stop)
                 self.schedule(end,1,'alight_done',p.id)
             self.alighting_until[trip]=end
-            self.vehicle_alighting_until[self.duties[trip]['vehicle_id']]=end
+            vid=self.duties[trip]['vehicle_id']
+            self.vehicle_alighting_until[vid]=end
+            if end>self.now:self._active_alighting_vehicles.add(vid)
         elif kind=='alight_done':
             p=self.portions[args[0]];trip=p.train;self._index(p,-1);g=self.groups[p.root];self.loads[trip]-=p.count
             self.vehicle_loads[self.duties[trip]['vehicle_id']]-=p.count;self._check_load(trip);p.train=None
@@ -389,17 +395,31 @@ class JourneyPassengers:
             if at>time or (at==time and before_decision and phase>=3):break
             at,phase,seq,kind,args=heapq.heappop(self.events);self._advance(at);self._handle(kind,args)
         self._advance(time)
-        if self.sim:
-            for v,(task,age) in self.sim.engine.pending.items():
-                # Final alighting also gates storage and the next trip of the
-                # same physical vehicle, not just passenger-service movements.
-                ready=max(time,self.vehicle_alighting_until.get(v,time))
-                trip=task.label[8:].rsplit(':',1)[0] if task.label.startswith('service:') else None
-                s=self.open.get(trip) if trip is not None else None
-                if s and s['busy']:
-                    ready=max(ready,self.boarding_until.get(trip,time))
-                if ready>task.earliest:
-                    task.earliest=ready;self.sim.engine.event(ready,2,'wake',v,None)
+        if self.sim and (self._active_alighting_vehicles or self.boarding_until):
+            pending=self.sim.engine.pending
+            if pending:
+                expired=[]
+                for v in self._active_alighting_vehicles:
+                    al=self.vehicle_alighting_until.get(v,0.)
+                    if al<=time:
+                        expired.append(v);continue
+                    row=pending.get(v)
+                    if row is not None:
+                        task=row[0]
+                        if al>task.earliest:
+                            task.earliest=al;self.sim.engine.event(al,2,'wake',v,None)
+                for v in expired:
+                    self._active_alighting_vehicles.discard(v)
+                for trip,bt in self.boarding_until.items():
+                    if bt<=time:continue
+                    s=self.open.get(trip)
+                    if not (s and s['busy']):continue
+                    v=self.duties[trip]['vehicle_id']
+                    row=pending.get(v)
+                    if row is None:continue
+                    task=row[0]
+                    if task.label.startswith('service:') and task.label[8:].rsplit(':',1)[0]==trip and bt>task.earliest:
+                        task.earliest=bt;self.sim.engine.event(bt,2,'wake',v,None)
 
     def prepare(self,actions):
         now=self.sim.engine.now

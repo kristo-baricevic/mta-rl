@@ -1,7 +1,7 @@
 import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from physical_core import Engine,Protection,Task
+from physical_core import Engine,Protection,Route,Task
 from expanded_rolling import ExpandedRolling
 
 
@@ -1448,3 +1448,353 @@ def test_oneway_mainline_yields_to_waiting_crossing_maneuver():
     assert e.completed=={'m1','m2','crosser'}
     assert not e.audit()['occupancy_errors']
     assert not e.check_body_coverage()['unprotected_body_samples']
+
+
+def test_branch_arrival_does_not_park_in_active_twoway_direction_claim():
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'east':1000,'mid':3000,'west':1000,'branch_in':1000,'branch_out':1000},{},length=100)
+    e=Engine(p,0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'through','turning'})
+    e.coordinator=ExpandedCoordinator(
+        e,{'through','turning'},
+        platforms={'east':[700],'mid':[1500],'west':[300],'branch_in':[700],'branch_out':[700]},
+        directions={'east':{-1},'mid':{-1,1},'west':{-1},'branch_in':{-1},'branch_out':{1}},
+        traffic_directions={'east':{-1},'mid':{-1,1},'west':{-1},'branch_in':{-1},'branch_out':{1}},
+    )
+    # 'through' (empty) claims two-way 'mid' heading westbound (3000 -> 0 -> west@300).
+    # 'turning' arrives from side branch 'branch_in' onto mid@1500 (same westbound sign)
+    # to reverse eastbound back out onto 'branch_out'. 'turning' must wait on 'branch_in'
+    # until 'through' passes mid@1500 so they do not deadlock head-on after 'turning' reverses.
+    def through():
+        yield Task('expanded_empty:thru',[[dict(segments=[seg('east',700,0),seg('mid',3000,0),seg('west',1000,300)])]],0)
+    def turning():
+        yield Task('service:m_in:0',[[dict(segments=[seg('branch_in',700,0),seg('mid',1700,1500)])]],50)
+        yield Task('service:m_out:0',[[dict(segments=[seg('mid',1500,1700),seg('branch_out',0,700)])]],e.now+30)
+    e.add('through',through(),'east',700)
+    e.add('turning',turning(),'branch_in',700)
+    e.run(1500)
+    assert e.completed=={'through','turning'}
+    assert not e.audit()['occupancy_errors']
+    assert not e.check_body_coverage()['unprotected_body_samples']
+
+
+def test_branch_arrival_waits_for_long_empty_direction_claim_on_twoway_track():
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'east':1600,'mid':3000,'west':1600,'branch_in':1000,'branch_out':1000},{},length=100)
+    e=Engine(p,0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'through','turning'})
+    e.coordinator=ExpandedCoordinator(
+        e,{'through','turning'},
+        platforms={'east':[1400,500],'mid':[1500],'west':[1100,200],'branch_in':[700],'branch_out':[700]},
+        directions={'east':{-1},'mid':{-1,1},'west':{-1},'branch_in':{-1},'branch_out':{1}},
+        traffic_directions={'east':{-1},'mid':{-1,1},'west':{-1},'branch_in':{-1},'branch_out':{1}},
+    )
+    # With intermediate platforms on east/west, 'through' uses a DirectionProtection
+    # claim on two-way 'mid'. 'turning' arriving from 'branch_in' to park/reverse at
+    # mid@1500 must wait until 'through' passes mid@1500.
+    def through():
+        yield Task('expanded_empty:thru',[[dict(segments=[seg('east',1400,0),seg('mid',3000,0),seg('west',1600,200)])]],0)
+    def turning():
+        yield Task('service:m_in:0',[[dict(segments=[seg('branch_in',700,0),seg('mid',1700,1500)])]],80)
+        yield Task('service:m_out:0',[[dict(segments=[seg('mid',1500,1700),seg('branch_out',0,700)])]],e.now+30)
+    e.add('through',through(),'east',1400)
+    e.add('turning',turning(),'branch_in',700)
+    e.run(1500)
+    assert e.completed=={'through','turning'}
+    assert not e.audit()['occupancy_errors']
+    assert not e.check_body_coverage()['unprotected_body_samples']
+
+
+def test_finished_direction_claim_does_not_reclaim_cleared_track():
+    """Once a train finishes moving (state is None) with entered=True, active_claim only holds p.held."""
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'main':2000},{},length=100)
+    e=Engine(p,0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'v1','v2'})
+    e.coordinator=ExpandedCoordinator(e,{'v1','v2'},directions={'main':{-1,1}},traffic_directions={'main':{-1,1}})
+    dp=e.coordinator.direction_protection
+    p.park('v1','main',1800)
+    e.positions['v1']=('main',1800)
+    sec_res=p.interval_resources('main',200,1850)
+    claim=dict(vehicle='v1',task=Task('expanded_empty:v1',[[dict(segments=[seg('main',200,1800)])]],0),
+               section=dict(start=0.0,end=1600.0,resources=sec_res,hold_resources=sec_res,pieces=[('main',150,1850,1)],twoway=True),
+               entered=True)
+    cres,_=dp.active_claim(claim)
+    assert cres==p.held['v1']&sec_res
+    assert ('cell','main',10) not in cres
+
+
+def test_ahead_of_claim_moving_train_straddling_track_boundary():
+    """ahead_of_claim must use route.body_resources(x) for moving trains crossing a track boundary."""
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'a':1000,'b':1000},{},length=100)
+    e=Engine(p,0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'lead','follow'})
+    e.coordinator=ExpandedCoordinator(e,{'lead','follow'},directions={'a':{1},'b':{1}},traffic_directions={'a':{1},'b':{1}})
+    r_lead=Route([seg('a',800,1000),seg('b',0,400)],p,'lead')
+    r_follow=Route([seg('a',200,1000),seg('b',0,400)],p,'follow')
+    # Position 'lead' right at the boundary a@990 where p.parked('a', 990) would assert out-of-bounds
+    e.positions['lead']=('a',990.0)
+    e.rolling.states['lead']=dict(task=Task('service:l:0',[[dict(segments=r_lead.segments)]],0),age=0,route=r_lead,x=190.0,speed=5.0,fraction=1.0,halted=False,expanded=True)
+    e.rolling.states['follow']=dict(task=Task('service:f:0',[[dict(segments=r_follow.segments)]],0),age=0,route=r_follow,x=100.0,speed=5.0,fraction=1.0,halted=False,expanded=True)
+    assert e.coordinator.ahead_of_claim('lead',[r_lead],'follow',[r_follow]) is True
+
+
+def test_unentered_direction_claim_released_when_blocked_by_entered_opposing_claim():
+    """An unentered DirectionProtection claim must yield to an opposing entered=True claim."""
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'mid':2000},{},length=100)
+    e=Engine(p,0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'entered_v','unentered_v'})
+    e.coordinator=ExpandedCoordinator(e,{'entered_v','unentered_v'},directions={'mid':{-1,1}},traffic_directions={'mid':{-1,1}})
+    dp=e.coordinator.direction_protection
+    p.park('entered_v','mid',600)
+    p.park('unentered_v','mid',1800)
+    e.positions['entered_v']=('mid',600)
+    e.positions['unentered_v']=('mid',1800)
+    r_ent=Route([seg('mid',600,1550)],p,'entered_v')
+    t_ent=Task('expanded_empty:ent',[[dict(segments=r_ent.segments)]],0)
+    e.rolling.states['entered_v']=dict(task=t_ent,age=0,route=r_ent,x=0.0,speed=5.0,fraction=1.0,halted=False,expanded=True)
+    r_un=Route([seg('mid',1800,500)],p,'unentered_v')
+    t_un=Task('expanded_empty:un',[[dict(segments=r_un.segments)]],0)
+    sec_un=p.interval_resources('mid',500,1550)
+    dp.claims=[
+        dict(vehicle='entered_v',task=t_ent,
+             section=dict(start=0.0,end=950.0,resources=r_ent.resources,hold_resources=r_ent.resources,pieces=[('mid',550,1600,1)],twoway=True),
+             entered=True),
+        dict(vehicle='unentered_v',task=t_un,
+             section=dict(start=250.0,end=1300.0,resources=sec_un,hold_resources=sec_un,pieces=[('mid',450,1600,-1)],twoway=True),
+             entered=False),
+    ]
+    e.rolling.states['unentered_v']=dict(task=t_un,age=0,route=r_un,x=0.0,speed=5.0,fraction=1.0,halted=False,expanded=True)
+    dp.limit('unentered_v',t_un,r_un,0.0,400.0)
+    assert all(c['vehicle']!='unentered_v' for c in dp.claims)
+
+
+def test_physically_blocks_follows_pending_train_last_denial():
+    """_physically_blocks must detect when a pending intermediate-phase train is denied on vehicle."""
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'main':2000},{},length=100)
+    e=Engine(p,0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'main_v','yard_v'})
+    e.coordinator=ExpandedCoordinator(e,{'main_v','yard_v'},directions={'main':{1}},traffic_directions={'main':{1}})
+    e.coordinator.last_denial['yard_v']=dict(vehicle_id='yard_v',label='expanded_empty:y',reason='parked_opposing_exit',other='main_v',first_s=0.0,last_s=0.0)
+    assert e.coordinator._physically_blocks('main_v','yard_v') is True
+
+
+def test_oneway_mainline_service_does_not_yield_to_unclaimed_parked_empty():
+    """A one-way mainline service train must not be blocked by an unclaimed parked expanded_empty train."""
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'main':2000,'yard':500},{},length=100)
+    e=Engine(p,0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'svc','emp'})
+    e.coordinator=ExpandedCoordinator(e,{'svc','emp'},directions={'main':{1},'yard':{-1,1}},traffic_directions={'main':{1},'yard':{-1,1}})
+    p.park('svc','main',300);e.positions['svc']=('main',300)
+    p.park('emp','main',1600);e.positions['emp']=('main',1600)
+    t_emp=Task('expanded_empty:emp',[[dict(segments=[seg('main',1600,1200)])]],100)
+    e.pending['emp']=(t_emp,100)
+    e.pending_routes['emp']=[[Route([seg('main',1600,1200)],p,'emp')]]
+    r_svc=Route([seg('main',300,1700)],p,'svc')
+    t_svc=Task('service:s:0',[[dict(segments=r_svc.segments)]],0)
+    assert e.coordinator.permits('svc',t_svc,[r_svc]) is True
+
+
+def test_long_twoway_express_empty_stages_at_far_end():
+    """Long (>2.5 km) two-way express track must stage at its far end instead of locking a distant yard track."""
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'lead':1000,'exp':6000,'yard_track':1000},{},length=100)
+    e=Engine(p,0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'v1'})
+    e.coordinator=ExpandedCoordinator(
+        e,{'v1'},
+        platforms={'lead':[500]},
+        directions={'lead':{1},'exp':{-1,1},'yard_track':{-1}},
+        traffic_directions={'lead':{1},'exp':{-1,1},'yard_track':{-1}},
+    )
+    r=Route([seg('lead',200,1000),seg('exp',0,6000),seg('yard_track',1000,200)],p,'v1')
+    t=Task('expanded_empty:long',[[dict(segments=r.segments)]],0)
+    boundary,_,_=e.coordinator.scope(r,t)
+    assert r.distance-boundary<1500.0
+
+
+def test_direction_claim_yields_when_claim_holder_is_blocked_on_approaching_train():
+    """If claim holder (V0451) is stopped waiting on destination_occupied(V0411), V0411 must be allowed to clear."""
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'mid':2000},{},length=100)
+    e=Engine(p,0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'holder','clearing'})
+    e.coordinator=ExpandedCoordinator(e,{'holder','clearing'},directions={'mid':{-1,1}},traffic_directions={'mid':{-1,1}})
+    dp=e.coordinator.direction_protection
+    p.park('holder','mid',400);e.positions['holder']=('mid',400)
+    p.park('clearing','mid',1400);e.positions['clearing']=('mid',1400)
+    r_h=Route([seg('mid',400,1500)],p,'holder')
+    t_h=Task('expanded_empty:h',[[dict(segments=r_h.segments)]],0)
+    e.rolling.states['holder']=dict(task=t_h,age=0,route=r_h,x=0.0,speed=0.0,fraction=1.0,halted=False,expanded=True)
+    e.coordinator.last_denial['holder']=dict(vehicle_id='holder',label=t_h.label,reason='destination_occupied',other='clearing',first_s=0.0,last_s=0.0)
+    dp.claims=[dict(vehicle='holder',task=t_h,section=dict(start=0.0,end=1100.0,resources=r_h.resources,hold_resources=r_h.resources,pieces=[('mid',350,1550,1)],twoway=True),entered=True)]
+    r_c=Route([seg('mid',1400,600)],p,'clearing')
+    t_c=Task('service:c:0',[[dict(segments=r_c.segments)]],0)
+    lim=dp.limit('clearing',t_c,r_c,0.0,300.0)
+    assert lim==r_c.distance
+    assert dp.conflicting_claim('clearing',[r_c]) is None
+
+
+def test_express_empty_with_no_earlier_platforms_stages_at_far_end():
+    """Long (>2.5 km) express track with NO earlier platforms (boundary==0) must still stage at its far end."""
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'yard':500,'exp':6200,'turn':400},{},length=100)
+    e=Engine(p,0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'v1'})
+    e.coordinator=ExpandedCoordinator(
+        e,{'v1'},
+        platforms={},  # No intermediate platforms at all -> initial boundary == 0
+        directions={'yard':{-1,1},'exp':{-1,1},'turn':{-1,1}},
+        traffic_directions={'yard':{-1,1},'exp':{-1,1},'turn':{-1,1}},
+    )
+    r=Route([seg('yard',300,0),seg('exp',6200,0),seg('turn',400,100)],p,'v1')
+    t=Task('expanded_empty:no_plat',[[dict(segments=r.segments)]],0)
+    boundary,_,_=e.coordinator.scope(r,t)
+    assert boundary>4000.0
+    assert r.distance-boundary<1000.0
+
+
+def test_consecutive_yard_pullouts_follow_without_serializing():
+    """Two trains pulling out of the same yard onto a 6 km express track with a far-end reversal must follow within 2 min, not serialize."""
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'y1':400,'y2':400,'exp':6000,'turn':400,'out':1000},{},length=100)
+    e=Engine(p,0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'t1','t2'})
+    e.coordinator=ExpandedCoordinator(
+        e,{'t1','t2'},
+        platforms={},
+        directions={'y1':{-1,1},'y2':{-1,1},'exp':{1},'turn':{-1,1},'out':{1}},
+        traffic_directions={'y1':{-1,1},'y2':{-1,1},'exp':{1},'turn':{-1,1},'out':{1}},
+    )
+    def pullout(vid,ypart,start_t,out_end):
+        phases=[
+            dict(segments=[seg(ypart,200,400),seg('exp',0,6000),seg('turn',0,300)]),
+            dict(segments=[seg('turn',300,0),seg('out',0,out_end)],pause_before_s=20),
+        ]
+        e.coordinator.begin(vid,phases)
+        for i,ph in enumerate(phases):
+            e.coordinator.phase(vid,i)
+            yield Task(f'expanded_empty:{vid}',[[dict(ph,pause_before_s=0)]],start_t if i==0 else e.now+ph.get('pause_before_s',0))
+        e.coordinator.end(vid)
+    e.add('t1',pullout('t1','y1',0,900),'y1',200)
+    e.add('t2',pullout('t2','y2',60,600),'y2',200)
+    e.run(2000)
+    assert e.completed=={'t1','t2'}
+    t2_start=min(m['motion_start_s'] for m in e.moves if m['vehicle_id']=='t2')
+    assert t2_start<=180.0, f't2 serialized behind t1: started at {t2_start}s instead of <=180s'
+    assert not e.audit()['occupancy_errors']
+
+
+def test_terminal_reversal_does_not_hold_distant_same_direction_mainline_train():
+    """A reversal at a terminal 5 km ahead must NOT block a same-direction one-way mainline train from departing 5 km behind."""
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'main':6000,'rev_out':1000},{},length=100)
+    e=Engine(p,0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'reversing','following'})
+    e.coordinator=ExpandedCoordinator(
+        e,{'reversing','following'},
+        directions={'main':{1},'rev_out':{-1}},
+        traffic_directions={'main':{1},'rev_out':{-1}},
+    )
+    p.park('reversing','main',5500);e.positions['reversing']=('main',5500)
+    p.park('following','main',400);e.positions['following']=('main',400)
+    r_app=Route([seg('main',5500,5800)],p,'reversing')
+    r_rev=Route([seg('main',5800,5600),seg('rev_out',0,600)],p,'reversing')
+    t_rev=Task('expanded_empty:rev',[[dict(segments=r_app.segments)]],0)
+    e.rolling.states['reversing']=dict(task=t_rev,age=0,route=r_app,x=0.0,speed=5.0,fraction=1.0,halted=False,expanded=True)
+    e.coordinator.claims['reversing']=(t_rev,[r_app,r_rev],1)
+    r_fol=Route([seg('main',400,5800)],p,'following')
+    t_fol=Task('service:f:0',[[dict(segments=r_fol.segments)]],0)
+    assert e.coordinator.permits('following',t_fol,[r_fol]) is True
+
+
+def test_distant_unclaimed_maneuver_reversal_does_not_hold_oneway_mainline_service():
+    """An unclaimed multi-phase maneuver 4 km ahead must NOT block a one-way mainline service train at dispatch."""
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'main':6000,'rev_out':1000},{},length=100)
+    e=Engine(p,0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'maneuvering','following'})
+    e.coordinator=ExpandedCoordinator(
+        e,{'maneuvering','following'},
+        directions={'main':{1},'rev_out':{-1}},
+        traffic_directions={'main':{1},'rev_out':{-1}},
+    )
+    p.park('maneuvering','main',4800);e.positions['maneuvering']=('main',4800)
+    p.park('following','main',400);e.positions['following']=('main',400)
+    phases=[
+        dict(segments=[seg('main',4800,5800)]),
+        dict(segments=[seg('main',5800,5600),seg('rev_out',0,600)]),
+    ]
+    e.coordinator.begin('maneuvering',phases)
+    r_fol=Route([seg('main',400,5400)],p,'following')
+    t_fol=Task('service:f:0',[[dict(segments=r_fol.segments)]],0)
+    assert e.coordinator.permits('following',t_fol,[r_fol]) is True
+
+
+def test_long_express_exit_claim_is_capped_to_local_throat():
+    """A 6 km express pull-out prefix must cap its exit_claim to <=600m so it clears the yard throat quickly."""
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'yard':400,'exp':6000,'turn':400},{},length=100)
+    e=Engine(p,0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'v1'})
+    e.coordinator=ExpandedCoordinator(
+        e,{'v1'},
+        platforms={},
+        directions={'yard':{-1,1},'exp':{1},'turn':{-1,1}},
+        traffic_directions={'yard':{-1,1},'exp':{1},'turn':{-1,1}},
+    )
+    p.park('v1','yard',200);e.positions['v1']=('yard',200)
+    r=Route([seg('yard',200,400),seg('exp',0,6000),seg('turn',0,300)],p,'v1')
+    t=Task('expanded_empty:v1',[[dict(segments=r.segments)]],0)
+    assert e.coordinator.permits('v1',t,[r]) is True
+    assert 'v1' in e.coordinator.exit_claims
+    assert e.coordinator.exit_claims['v1'][1].distance<=1000.0
+
+
+def test_distant_reversal_span_destination_does_not_hold_following_mainline_train():
+    """A train ending in a reversal_span 5 km ahead must NOT hold a following one-way mainline train at dispatch."""
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'main':6000},{},length=100)
+    e=Engine(p,0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'lead','follow'})
+    e.coordinator=ExpandedCoordinator(
+        e,{'lead','follow'},
+        directions={'main':{1}},
+        traffic_directions={'main':{1}},
+        reversal_spans={'main':[(5600,5900)]},
+    )
+    p.park('lead','main',3200);e.positions['lead']=('main',3200)
+    p.park('follow','main',400);e.positions['follow']=('main',400)
+    r_lead=Route([seg('main',400,5800)],p,'lead')
+    t_lead=Task('service:l:0',[[dict(segments=r_lead.segments)]],0)
+    e.rolling.states['lead']=dict(task=t_lead,age=0,route=r_lead,x=2800.0,speed=10.0,fraction=1.0,halted=False,expanded=True)
+    r_fol=Route([seg('main',400,5800)],p,'follow')
+    t_fol=Task('service:f:0',[[dict(segments=r_fol.segments)]],0)
+    assert e.coordinator.permits('follow',t_fol,[r_fol]) is True
+
+
+def test_lead_train_reversing_at_terminal_does_not_yield_to_following_train_behind_it():
+    """A lead train entering a terminal reversal must NOT yield to a same-direction train physically behind it."""
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'main':6000,'rev_out':1000},{},length=100)
+    e=Engine(p,0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'lead','behind'})
+    e.coordinator=ExpandedCoordinator(
+        e,{'lead','behind'},
+        directions={'main':{1},'rev_out':{-1}},
+        traffic_directions={'main':{1},'rev_out':{-1}},
+    )
+    p.park('lead','main',5400);e.positions['lead']=('main',5400)
+    p.park('behind','main',3000);e.positions['behind']=('main',3000)
+    r_behind=Route([seg('main',2000,5800)],p,'behind')
+    t_behind=Task('service:b:0',[[dict(segments=r_behind.segments)]],0)
+    e.rolling.states['behind']=dict(task=t_behind,age=0,route=r_behind,x=1000.0,speed=10.0,fraction=1.0,halted=False,expanded=True)
+    r_app=Route([seg('main',5400,5800)],p,'lead')
+    r_rev=Route([seg('main',5800,5600),seg('rev_out',0,600)],p,'lead')
+    e.coordinator.begin('lead',[dict(segments=r_app.segments),dict(segments=r_rev.segments)])
+    t_lead=Task('expanded_empty:lead',[[dict(segments=r_app.segments)]],0)
+    assert e.coordinator.grant('lead',t_lead,r_app) is True
