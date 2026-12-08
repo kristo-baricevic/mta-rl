@@ -2058,3 +2058,24 @@ def test_earlier_merge_request_does_not_hold_ready_train_while_earlier_waiter_is
     r_p=Route([seg('yard',200,400),seg('dest',0,300)],p,'pullout')
     t_p=Task('expanded_empty:pullout',[[dict(segments=r_p.segments)]],100.0)
     assert e.coordinator.grant('pullout',t_p,r_p) is True
+
+
+def test_direction_protection_limit_ignores_already_entered_tail_cells_behind_x():
+    """DirectionProtection.limit() must not return a negative limit from tail cells with enter < x."""
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'twoway':2000},{},length=100,margin=20)
+    e=Engine(p,0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'v1','v2'})
+    e.coordinator=ExpandedCoordinator(e,{'v1','v2'},directions={'twoway':{-1,1}},traffic_directions={'twoway':{-1,1}})
+    r1=Route([seg('twoway',500,1200)],p,'v1')
+    t1=Task('service:J:4',[[dict(segments=r1.segments)]],0)
+    # Opposing direction claim covering the whole two-way part
+    r2=Route([seg('twoway',1800,200)],p,'v2')
+    t2=Task('expanded_empty:v2',[[dict(segments=r2.segments)]],0)
+    e.coordinator.direction_protection.claims.append(dict(
+        vehicle='v2',task=t2,entered=False,
+        section=dict(start=0.0,end=r2.distance,resources=r2.resources,hold_resources=r2.resources,
+                     pieces=[('twoway',200,1800,-1)],twoway=True),
+    ))
+    lim=e.coordinator.direction_protection.limit('v1',t1,r1,0.15,50.0)
+    assert lim>=0.0

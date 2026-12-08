@@ -149,7 +149,7 @@ class DirectionProtection:
                 for idx in sorted(hit_idxs):
                     claim,cres,cpieces=self._tick_dir_active[idx]
                     if claim['vehicle']==vehicle or not cres:continue
-                    overlaps=[a for a,_,r in nearby if r in cres]
+                    overlaps=[a for a,_,r in nearby if r in cres and a>=x-1e-7]
                     if junc_entries:overlaps.extend(ja for ja,r in junc_entries if r in cres)
                     if not overlaps:continue
                     if pieces is None:pieces=directed_pieces([SimpleNamespace(segments=slice_segments(route.segments,x,route.distance),length=route.length)])
@@ -162,7 +162,7 @@ class DirectionProtection:
                 if claim['vehicle']==vehicle:continue
                 cres,cpieces=self.active_claim(claim)
                 if not cres:continue
-                overlaps=[a for a,_,r in nearby if r in cres]
+                overlaps=[a for a,_,r in nearby if r in cres and a>=x-1e-7]
                 if junc_entries:overlaps.extend(ja for ja,r in junc_entries if r in cres)
                 if not overlaps:continue
                 if pieces is None:pieces=directed_pieces([SimpleNamespace(segments=slice_segments(route.segments,x,route.distance),length=route.length)])
