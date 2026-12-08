@@ -1918,3 +1918,25 @@ def test_interlocking_waiter_enqueues_for_target_while_blocked_by_transient_cros
     assert e.coordinator.grant('waiter',t_w,r_w0) is False
     assert 'waiter' in e.coordinator.admission_queue
     assert 'waiter' in e.coordinator.crossing_waiters
+
+
+def test_twoway_segment_after_capped_long_express_prefix_gets_direction_protection():
+    """Capping a long express prefix in scope() must leave intervening two-way segments protected by DirectionProtection."""
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'yard':400,'exp':5000,'twoway':1500,'term':600},{},length=100)
+    e=Engine(p,0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'v1'})
+    e.coordinator=ExpandedCoordinator(
+        e,{'v1'},
+        platforms={'term':[300.0]},
+        directions={'yard':{-1,1},'exp':{1},'twoway':{-1,1},'term':{1}},
+        traffic_directions={'yard':{-1,1},'exp':{1},'twoway':{-1,1},'term':{1}},
+    )
+    p.park('v1','yard',200);e.positions['v1']=('yard',200)
+    r=Route([seg('yard',200,400),seg('exp',0,5000),seg('twoway',0,1500),seg('term',0,500)],p,'v1')
+    t=Task('expanded_empty:v1',[[dict(segments=r.segments)]],0)
+    boundary,_,prefix=e.coordinator.scope(r,t)
+    assert prefix.distance<=1000.0
+    assert boundary>prefix.distance
+    secs=e.coordinator.direction_protection.sections(r,t)
+    assert any(s['twoway'] and s['start']>=prefix.distance-1e-6 for s in secs)

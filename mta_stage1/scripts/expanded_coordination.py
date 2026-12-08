@@ -205,6 +205,18 @@ class ExpandedCoordinator:
                         distance+=segment['length_m']
             tail=Route(slice_segments(route.segments,boundary,route.distance),self.e.p,route.vehicle) if boundary else route
             prefix=Route(slice_segments(route.segments,0,min(positions)),self.e.p,route.vehicle) if positions else route
+            if boundary and task.label.startswith('expanded_empty:') and prefix.distance>2500.0:
+                cursor=0.
+                for s in prefix.segments:
+                    sign=1 if s['to_m']>s['from_m'] else -1
+                    allowed=self.direction_protection.directions.get(s['part_id'])
+                    if allowed and sign in allowed and s['length_m']>(2500.0 if allowed=={sign} else 4000.0):
+                        cut=min(prefix.distance,cursor+min(600.0,s['length_m']))
+                        local_segs=slice_segments(prefix.segments,0.0,cut)
+                        if local_segs:
+                            prefix=Route(local_segs,self.e.p,route.vehicle)
+                        break
+                    cursor+=s['length_m']
             route.admission_scope=(boundary,tail,prefix)
         return route.admission_scope
 
@@ -726,20 +738,7 @@ class ExpandedCoordinator:
             moving_opposing=self.opposing_moving_train(vehicle,pieces,route_res=prefix.resources)
             if moving_opposing is not None:
                 return self.deny(vehicle,task,'opposing_local_exit',moving_opposing)
-            exit_scope=prefix
-            if prefix.distance>2500.0:
-                cursor=0.
-                for s in prefix.segments:
-                    sign=1 if s['to_m']>s['from_m'] else -1
-                    allowed=self.direction_protection.directions.get(s['part_id'])
-                    if allowed and sign in allowed and s['length_m']>(2500.0 if allowed=={sign} else 4000.0):
-                        cut=min(prefix.distance,cursor+min(600.0,s['length_m']))
-                        local_segs=slice_segments(prefix.segments,0.0,cut)
-                        if local_segs:
-                            exit_scope=Route(local_segs,p,vehicle)
-                        break
-                    cursor+=s['length_m']
-            self.exit_claims[vehicle]=(task,exit_scope)
+            self.exit_claims[vehicle]=(task,prefix)
         if self.is_oneway_mainline(vehicle,task,route):
             # On non-maneuver mainline legs ending on a one-way track without
             # counterflow, ExpandedRolling enforces safe spacing and junction
