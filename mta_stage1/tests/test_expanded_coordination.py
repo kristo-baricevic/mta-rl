@@ -1965,3 +1965,28 @@ def test_yard_lead_train_blocking_approaching_train_is_not_held_by_opposing_dire
     t_lead=Task('expanded_empty:lead_v',[[dict(segments=r_lead.segments)]],0)
     lim=e.coordinator.direction_protection.limit('lead_v',t_lead,r_lead,0.0,400.0)
     assert lim>0.0
+
+
+def test_direction_protection_does_not_claim_section_in_front_of_oncoming_moving_mainline_train():
+    """DirectionProtection.limit() must not grant a wrong-rail section while an oncoming mainline train is already moving toward it."""
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'yard':400,'main':3000,'term':600},{},length=100)
+    e=Engine(p,0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'empty_v','main_v'})
+    e.coordinator=ExpandedCoordinator(
+        e,{'empty_v','main_v'},
+        platforms={'main':[300.0,2700.0]},
+        directions={'yard':{-1,1},'main':{-1},'term':{-1,1}},
+        traffic_directions={'yard':{-1,1},'main':{-1},'term':{-1,1}},
+    )
+    # main_v is already moving -1 along main (2600 -> 400), currently at x=200 (pos=2400), not yet touching [500,1500]
+    p.park('main_v','main',2400);e.positions['main_v']=('main',2400)
+    r_main=Route([seg('main',2600,400)],p,'main_v')
+    t_main=Task('service:2:0',[[dict(segments=r_main.segments)]],0)
+    e.rolling.states['main_v']=dict(task=t_main,age=0,route=r_main,x=200.0,speed=20.0,fraction=1.0,halted=False,expanded=True)
+    # empty_v tries to enter main going +1 (wrong-rail) from yard
+    p.park('empty_v','yard',200);e.positions['empty_v']=('yard',200)
+    r_emp=Route([seg('yard',200,400),seg('main',0,2800),seg('term',0,500)],p,'empty_v')
+    t_emp=Task('expanded_empty:empty_v',[[dict(segments=r_emp.segments)]],0)
+    e.coordinator.direction_protection.limit('empty_v',t_emp,r_emp,0.0,600.0)
+    assert not e.coordinator.direction_protection.claims

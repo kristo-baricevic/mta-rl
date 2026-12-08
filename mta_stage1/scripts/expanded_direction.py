@@ -253,6 +253,10 @@ class DirectionProtection:
                 if section.get('twoway') and any(p.parked(*r.end,vehicle=other) & section['resources'] for r in other_routes) and not coord.ahead_of_claim(vehicle,[route],other,other_routes):
                     blocked=True;blocker=other;break
             if not blocked:
+                moving=coord.opposing_moving_train(vehicle,section['pieces'],route_res=section['resources'])
+                if moving is not None and not coord._physically_blocks(vehicle,moving):
+                    blocked=True;blocker=moving
+            if not blocked:
                 for c in self.claims:
                     if c['vehicle']!=vehicle and not coord._physically_blocks(vehicle,c['vehicle']):
                         cres,cpieces=self.active_claim(c)
