@@ -1798,3 +1798,64 @@ def test_lead_train_reversing_at_terminal_does_not_yield_to_following_train_behi
     e.coordinator.begin('lead',[dict(segments=r_app.segments),dict(segments=r_rev.segments)])
     t_lead=Task('expanded_empty:lead',[[dict(segments=r_app.segments)]],0)
     assert e.coordinator.grant('lead',t_lead,r_app) is True
+
+
+def test_parked_train_blocking_approaching_train_is_not_held_by_opposing_local_exit():
+    """A train physically blocking an approaching train must NOT be denied exit on opposing_local_exit."""
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'term':800,'out':800},{},length=100)
+    e=Engine(p,0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'parked','approaching'})
+    e.coordinator=ExpandedCoordinator(
+        e,{'parked','approaching'},
+        directions={'term':{-1,1},'out':{-1,1}},
+        traffic_directions={'term':{-1,1},'out':{-1,1}},
+    )
+    p.park('parked','term',650);e.positions['parked']=('term',650)
+    p.park('approaching','term',250);e.positions['approaching']=('term',250)
+    r_app=Route([seg('term',250,650)],p,'approaching')
+    t_app=Task('expanded_empty:approaching',[[dict(segments=r_app.segments)]],0)
+    e.rolling.states['approaching']=dict(task=t_app,age=0,route=r_app,x=0.0,speed=0.0,fraction=1.0,halted=True,expanded=True)
+    e.coordinator.exit_claims['approaching']=(t_app,r_app)
+    r_exit=Route([seg('term',650,200),seg('out',0,400)],p,'parked')
+    t_exit=Task('expanded_empty:parked',[[dict(segments=r_exit.segments)]],0)
+    assert e.coordinator.permits('parked',t_exit,[r_exit]) is True
+
+
+def test_approaching_train_does_not_grab_exit_cell_before_blocked_merge_switch():
+    """A train stopping before a blocked merge switch must not grab the exit track's first cell via margin padding."""
+    from expanded_rolling import junction_windows
+    p=Protection(
+        {'app':500,'relay':300,'exit':500},
+        {'sw1':dict(parts=['app','relay','exit'],mainline_intervals_m={'app':(500,500),'relay':(300,300),'exit':(0,0)})},
+        length=100,margin=20,
+    )
+    r=Route([seg('app',100,500),seg('exit',0,400)],p,'t1')
+    sw_enter=r.spans[('switch','sw1')][0]
+    exit_cell_enter=r.spans[('cell','exit',0)][0]
+    assert exit_cell_enter<sw_enter
+    j_enter,_=junction_windows(r,0.,r.distance)[0]
+    assert j_enter<=exit_cell_enter+1e-6
+
+
+def test_stale_last_denial_on_moving_train_does_not_trigger_parked_exit_priority():
+    """A moving train whose last_denial is stale must not hold yard pull-outs on parked_exit_priority."""
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'yard':400,'main':3000},{},length=100)
+    e=Engine(p,1000.0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'pullout','moving'})
+    e.coordinator=ExpandedCoordinator(
+        e,{'pullout','moving'},
+        directions={'yard':{-1,1},'main':{1}},
+        traffic_directions={'yard':{-1,1},'main':{1}},
+    )
+    p.park('pullout','yard',200);e.positions['pullout']=('yard',200)
+    p.park('moving','main',600);e.positions['moving']=('main',600)
+    r_mov=Route([seg('main',200,2800)],p,'moving')
+    t_mov=Task('expanded_empty:moving',[[dict(segments=r_mov.segments)]],0)
+    e.rolling.states['moving']=dict(task=t_mov,age=0,route=r_mov,x=400.0,speed=15.0,fraction=1.0,halted=False,expanded=True)
+    # Stale denial from 600s ago
+    e.coordinator.last_denial['moving']=dict(vehicle_id='moving',label='old',reason='opposing_approach',other='other',first_s=300.0,last_s=400.0)
+    r_pull=Route([seg('yard',200,400),seg('main',0,2000)],p,'pullout')
+    t_pull=Task('expanded_empty:pullout',[[dict(segments=r_pull.segments)]],0)
+    assert e.coordinator.grant('pullout',t_pull,r_pull) is True

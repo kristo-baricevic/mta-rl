@@ -90,15 +90,15 @@ def storage_options(entries,exits,calendar,*,arrival_s,departure_s,movement_bloc
                 clearance=min(clearance,interval_clearance(calendar.get(b_slot,()),arrival_s,start))
             for b_slot in x_blk:
                 clearance=min(clearance,interval_clearance(calendar.get(b_slot,()),end,departure_s))
-        tier=0 if clearance>=7200 else (1 if clearance>=3600 else (2 if clearance>=1800 else 3))
+        penalty=0. if clearance>=7200 else (60. if clearance>=3600 else (120. if clearance>=1800 else 300.))
+        exit_score=exit['planning_seconds']+0.25*entry['planning_seconds']
         options.append(dict(slot_id=slot,park_start_s=start,park_end_s=end,entry_id=entry['id'],exit_id=exit['id'],
                             movement_seconds=entry['planning_seconds']+exit['planning_seconds'],
                             access_obstructions=entry.get('access_obstructions',0),
-                            _tier=tier,_exit_score=exit['planning_seconds']+0.25*entry['planning_seconds'],
-                            _clearance=min(clearance,86400.)))
-    options.sort(key=lambda r:(r['access_obstructions'],r['_tier'],r['_exit_score'],r['movement_seconds'],-r['_clearance'],r['slot_id']))
+                            _score=exit_score+penalty,_clearance=min(clearance,86400.)))
+    options.sort(key=lambda r:(r['access_obstructions'],r['_score'],r['movement_seconds'],-r['_clearance'],r['slot_id']))
     for r in options:
-        r.pop('_tier',None);r.pop('_exit_score',None);r.pop('_clearance',None)
+        r.pop('_score',None);r.pop('_clearance',None)
     return options
 
 
@@ -161,10 +161,10 @@ def build(fleet,timings,output):
                 clearance=interval_clearance(calendar.get(m['to_slot'],()),start,math.inf)
                 if blocked:clearance=min(clearance,interval_clearance(blocked.get(m['to_slot'],()),start,math.inf))
                 for b_slot in e_blk:clearance=min(clearance,interval_clearance(calendar.get(b_slot,()),last['arrival_s'],start))
-                tier=0 if clearance>=7200 else (1 if clearance>=3600 else (2 if clearance>=1800 else 3))
-                options.append((m.get('access_obstructions',0),tier,m['planning_seconds'],-min(clearance,86400.),m['to_slot'],m))
+                penalty=0. if clearance>=7200 else (60. if clearance>=3600 else (120. if clearance>=1800 else 300.))
+                options.append((m.get('access_obstructions',0),m['planning_seconds']+penalty,-min(clearance,86400.),m['to_slot'],m))
         if options:
-            _,_,_,_,slot,m=min(options);start=last['arrival_s']+m['planning_seconds']
+            _,_,_,slot,m=min(options);start=last['arrival_s']+m['planning_seconds']
             reserve(calendar,slot,start,math.inf,vehicle,blocked=blocked)
             reserve_access(blocked,movement_blockers.get(m['id'],()),last['arrival_s'],start,vehicle)
             final.append(dict(vehicle_id=vehicle,previous_trip_id=last['id'],mode='storage',slot_id=slot,entry_id=m['id'],park_start_s=start))

@@ -404,7 +404,7 @@ class ExpandedCoordinator:
         if not rolling:
             return None
         for other,state in sorted(rolling.states.items()):
-            if other==vehicle:
+            if other==vehicle or self._physically_blocks(vehicle,other):
                 continue
             route=state['route'];task=state['task']
             if routes and self.ahead_of_claim(vehicle,[routes[0]],other,[route]):
@@ -573,7 +573,8 @@ class ExpandedCoordinator:
                 oe_part,oe_x=other_state['route'].end
                 other_berth=p.parked(oe_part,oe_x,vehicle=other)
                 same_berth=any(p.parked(*local.end,vehicle=vehicle) & other_berth for local in routes)
-                other_blocked=(other in self.last_denial or other in self.direction_protection.last_denial)
+                other_den=self.last_denial.get(other)
+                other_blocked=((other_den is not None and (e.now-other_den['last_s'])<=10.0) or other in self.direction_protection.last_denial)
                 if (same_berth or other_blocked or (self.in_reversal_span(oe_part,oe_x,other_state['route'].length) and (other_berth & route_res))) and not self.ahead_of_claim(vehicle,routes,other,[other_state['route']]):
                     self.admission_queue.pop(vehicle,None);self.crossing_waiters.pop(vehicle,None)
                     return self.deny(vehicle,task,'parked_exit_priority',other)
@@ -582,7 +583,7 @@ class ExpandedCoordinator:
                 if target & self.active_exit_resources(other,exit_task,exit_route) and not self.ahead_of_claim(vehicle,routes,other,[exit_route]):
                     self.admission_queue.pop(vehicle,None);self.crossing_waiters.pop(vehicle,None)
                     return self.deny(vehicle,task,'local_exit_clearance_promised',other)
-                if opposing(pieces,self.exit_pieces(other,exit_route)):
+                if opposing(pieces,self.exit_pieces(other,exit_route)) and not self._physically_blocks(vehicle,other):
                     self.admission_queue.pop(vehicle,None);self.crossing_waiters.pop(vehicle,None)
                     return self.deny(vehicle,task,'opposing_local_exit',other)
         for other,(_,other_routes,_) in self.claims.items():
@@ -699,7 +700,7 @@ class ExpandedCoordinator:
                         if not (other_den and other_den['reason']=='parked_opposing_exit' and other_den['other']==vehicle
                                 and (e.now-other_den['last_s'])<=60.0 and (e.pending[vehicle][1],vehicle)<(e.pending[other][1],other)):
                             return self.deny(vehicle,task,'parked_opposing_exit',other)
-                elif getattr(e,'rolling',None) and other in e.rolling.states:
+                elif getattr(e,'rolling',None) and other in e.rolling.states and not self._physically_blocks(vehicle,other):
                     other_state=e.rolling.states[other]
                     rem=slice_segments(other_state['route'].segments,other_state['x'],other_state['route'].distance)
                     if rem and opposing(directed_pieces([prefix]),directed_pieces([SimpleNamespace(segments=rem,length=other_state['route'].length)])):
@@ -709,13 +710,13 @@ class ExpandedCoordinator:
             if flow_owner is not None:return self.deny(vehicle,task,'opposing_direction_reserved',flow_owner)
             self.cleanup();pieces=directed_pieces([prefix]);clearance=p.parked(*prefix.end,vehicle=vehicle)
             for other,(_,other_prefix) in self.exit_claims.items():
-                if other!=vehicle and opposing(pieces,self.exit_pieces(other,other_prefix)):
+                if other!=vehicle and opposing(pieces,self.exit_pieces(other,other_prefix)) and not self._physically_blocks(vehicle,other):
                     return self.deny(vehicle,task,'opposing_local_exit',other)
             for other,(_,other_routes,_) in self.claims.items():
                 if other!=vehicle:
                     if prefix.resources & p.parked(*other_routes[-1].end,vehicle=other) and not self.ahead_of_claim(vehicle,[prefix],other,other_routes):
                         return self.deny(vehicle,task,'local_exit_clearance_promised',other)
-                    if opposing(pieces,self.claim_pieces(other,other_routes)) and not self.ahead_of_claim(vehicle,[prefix],other,other_routes):
+                    if opposing(pieces,self.claim_pieces(other,other_routes)) and not self.ahead_of_claim(vehicle,[prefix],other,other_routes) and not self._physically_blocks(vehicle,other):
                         return self.deny(vehicle,task,'opposing_local_exit',other)
             moving_opposing=self.opposing_moving_train(vehicle,pieces,route_res=prefix.resources)
             if moving_opposing is not None:
@@ -753,7 +754,7 @@ class ExpandedCoordinator:
                 if other!=vehicle:
                     if target & self.active_exit_resources(other,exit_task,exit_route) and not self.ahead_of_claim(vehicle,[route],other,[exit_route]):
                         return self.deny(vehicle,task,'local_exit_clearance_promised',other)
-                    if opposing(pieces,self.exit_pieces(other,exit_route)):
+                    if opposing(pieces,self.exit_pieces(other,exit_route)) and not self._physically_blocks(vehicle,other):
                         return self.deny(vehicle,task,'opposing_local_exit',other)
             def min_opposing_start(other_routes):
                 best=float('inf')
@@ -864,7 +865,7 @@ class ExpandedCoordinator:
                     return self.deny(vehicle,task,'opposing_direction_reserved',flow_owner)
                 for other,(exit_task,exit_route) in self.exit_claims.items():
                     if other!=vehicle:
-                        if opposing(app_pieces,self.exit_pieces(other,exit_route)):
+                        if opposing(app_pieces,self.exit_pieces(other,exit_route)) and not self._physically_blocks(vehicle,other):
                             return self.deny(vehicle,task,'opposing_local_exit',other)
                         if app_target & self.active_exit_resources(other,exit_task,exit_route) and not self.ahead_of_claim(vehicle,[app_route],other,[exit_route]):
                             return self.deny(vehicle,task,'local_exit_clearance_promised',other)
@@ -873,7 +874,10 @@ class ExpandedCoordinator:
                     if (opposing(app_pieces,self.claim_pieces(other,other_routes))
                         or bool(app_target & self.active_claim_resources(other,other_routes))) and not self.ahead_of_claim(vehicle,[app_route],other,other_routes) and not self._physically_blocks(vehicle,other):
                         return self.deny(vehicle,task,'opposing_approach',other)
-        return True if boundary else self.grant(vehicle,task,tail)
+        if boundary:
+            self.last_denial.pop(vehicle,None)
+            return True
+        return self.grant(vehicle,task,tail)
 
     def approach_limit(self,vehicle,task,route,x,reach):
         flow_limit=self.direction_protection.limit(vehicle,task,route,x,reach);limit=flow_limit
@@ -924,4 +928,5 @@ class ExpandedCoordinator:
         return True
 
     def started(self,vehicle,task):
+        self.last_denial.pop(vehicle,None)
         if vehicle not in self.vehicles and self.legacy:self.legacy.started(vehicle,task)

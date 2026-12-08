@@ -111,3 +111,21 @@ def test_storage_prefers_short_pullout_near_next_departure_over_short_layup():
     }
     opts=storage_options(entries,exits,{},arrival_s=0,departure_s=20000)
     assert opts[0]['slot_id']=='yard_near_next'
+
+
+def test_storage_prefers_local_yard_over_cross_borough_deadhead_for_turnover_buffer():
+    """A 1-hour turnover buffer in a local yard must beat a 35-min cross-borough deadhead."""
+    from expanded_storage import reserve,storage_options
+    entries=[
+        dict(id='in-local',to_slot='local_yard',planning_seconds=300,access_obstructions=0),
+        dict(id='in-far',to_slot='far_yard',planning_seconds=2100,access_obstructions=0),
+    ]
+    exits={
+        'local_yard':dict(id='out-local',planning_seconds=500),
+        'far_yard':dict(id='out-far',planning_seconds=2100),
+    }
+    calendar={}
+    # Another train leaves local_yard 30 minutes (1800s) before our lay-up arrives.
+    reserve(calendar,'local_yard',0,5500,'V_prev')
+    opts=storage_options(entries,exits,calendar,arrival_s=7000,departure_s=30000)
+    assert opts[0]['slot_id']=='local_yard'

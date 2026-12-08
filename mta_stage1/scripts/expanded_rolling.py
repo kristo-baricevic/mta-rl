@@ -33,11 +33,16 @@ def clipped(segments,limit):
 def junction_windows(route,start,end):
     """Keep adjacent switches together if a train cannot fit between them."""
     if not hasattr(route,'junction_windows'):
+        cell_spans=[(ra,rb,route.p.margin_for(r[1])/2) for r,(ra,rb) in route.spans.items() if r[0]=='cell']
         merged=[]
         for a,b in sorted((a,b) for r,(a,b) in route.spans.items() if r[0]=='switch'):
-            if merged and a<=merged[-1][1]+1e-7:
+            a_eff=a
+            for ra,rb,mhalf in cell_spans:
+                if a-mhalf-1e-5<=ra<a_eff and rb>=a-1e-5:
+                    a_eff=ra
+            if merged and a_eff<=merged[-1][1]+1e-7:
                 merged[-1]=(merged[-1][0],max(b,merged[-1][1]))
-            else:merged.append((a,b))
+            else:merged.append((a_eff,b))
         route.junction_windows=merged
     return [(a,b) for a,b in route.junction_windows if a<=end+1e-7 and b>=start-1e-7]
 
