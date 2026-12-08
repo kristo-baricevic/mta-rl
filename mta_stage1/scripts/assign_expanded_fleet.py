@@ -15,7 +15,7 @@ from initial_terminal_positions import initial_terminal_positions
 ROOT=Path(__file__).resolve().parents[1]
 
 
-def build(paths,movements,timings,output,days=7,terminal_departures=None):
+def build(paths,movements,timings,output,days=7,terminal_departures=None,reuse_policy='earliest'):
     output.mkdir(parents=True,exist_ok=False)
     config=load_profiles()
     lplan=json.loads((ROOT/'configs/l_fleet_plan.json').read_text())
@@ -47,7 +47,9 @@ def build(paths,movements,timings,output,days=7,terminal_departures=None):
     for r in rows:
         if r['kind']=='put_in':initial[r['from_slot']].append(dict(to_platform=r['to_endpoint'],vehicle_class=r['vehicle_class'],
             duration_s=r['planning_seconds'],path_id=r['id']))
-    slots=[dict(s,initial_moves=initial[s['id']]) for s in json.loads((movements/'storage_positions.json').read_text())]
+    audit_path=timings/'access_audit.json'
+    obstructed=json.loads(audit_path.read_text()) if audit_path.exists() else {}
+    slots=[dict(s,initial_moves=initial[s['id']],access_obstructions=len(obstructed.get(s['id'],()))) for s in json.loads((movements/'storage_positions.json').read_text())]
     classes={key:{p['name']:p['value'] for p in r['parameters']} for key,r in config['classes'].items()}
     op={r['name']:r['value'] for r in config['operating']}
     earliest_leg={}
@@ -67,7 +69,7 @@ def build(paths,movements,timings,output,days=7,terminal_departures=None):
                                              preparation_s=op['terminal_preparation'],passages=passages)
     slots.extend(terminal_slots)
     (output/'initial_position_candidates.json').write_text(json.dumps(slots,indent=2))
-    try:result=assign_fleet(inputs,slots,moves,setup_s=setup)
+    try:result=assign_fleet(inputs,slots,moves,setup_s=setup,reuse_policy=reuse_policy)
     except FleetAssignmentError as exc:
         (output/'failure.json').write_text(json.dumps(dict(error=str(exc),requested_trips=len(inputs),available_positions=len(slots)),indent=2))
         (output/'failure_trace.json').write_text(json.dumps(exc.details,indent=2))
@@ -90,4 +92,5 @@ if __name__=='__main__':
     p=argparse.ArgumentParser()
     for arg in ('paths','movements','timings','output-dir'):p.add_argument('--'+arg,required=True,type=Path)
     p.add_argument('--days',type=int,choices=[7,28],default=7);p.add_argument('--terminal-departures',type=Path)
-    a=p.parse_args();build(a.paths,a.movements,a.timings,a.output_dir,a.days,a.terminal_departures)
+    p.add_argument('--reuse-policy',choices=['earliest','latest_local'],default='earliest')
+    a=p.parse_args();build(a.paths,a.movements,a.timings,a.output_dir,a.days,a.terminal_departures,reuse_policy=a.reuse_policy)

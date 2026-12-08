@@ -54,3 +54,60 @@ def test_access_ranking_counts_other_exits_not_own_exit(tmp_path):
     out=tmp_path/'ranked';build(fleet,timings,out)
     assert json.loads((out/'access_audit.json').read_text())=={'lead':['siding']}
     assert next(r for r in pq.read_table(out/'timings.parquet').to_pylist() if r['id']=='enter')['access_obstructions']==1
+
+
+def test_access_clearance_blocks_back_slot_when_front_slot_is_occupied():
+    from expanded_storage import available,reserve,reserve_access,storage_options
+    entries=[
+        dict(id='in-back',to_slot='slot_back',planning_seconds=50,access_obstructions=0),
+        dict(id='in-alt',to_slot='slot_alt',planning_seconds=80,access_obstructions=0),
+    ]
+    exits={
+        'slot_back':dict(id='out-back',planning_seconds=50),
+        'slot_alt':dict(id='out-alt',planning_seconds=80),
+    }
+    blockers={'in-back':('slot_front',),'out-back':('slot_front',)}
+    calendar={};blocked={}
+    # Sleeping train occupies front slot across the entire interval
+    reserve(calendar,'slot_front',0,1000,'V_sleep')
+    opts=storage_options(entries,exits,calendar,arrival_s=100,departure_s=500,movement_blockers=blockers,blocked=blocked)
+    assert [o['slot_id'] for o in opts]==['slot_alt']
+    # Symmetric LIFO check: if back slot is booked first, front slot cannot overlap entry or exit windows
+    cal2={};blk2={}
+    reserve(cal2,'slot_back',200,400,'V_back',blocked=blk2)
+    reserve_access(blk2,('slot_front',),150,200,'V_back')
+    reserve_access(blk2,('slot_front',),400,450,'V_back')
+    assert not available(cal2,'slot_front',180,300,blocked=blk2)
+    assert not available(cal2,'slot_front',300,420,blocked=blk2)
+    assert available(cal2,'slot_front',210,390,blocked=blk2)
+
+
+def test_storage_prefers_buffered_slot_over_tight_turnover():
+    from expanded_storage import reserve,storage_options
+    entries=[
+        dict(id='in-tight',to_slot='slot_tight',planning_seconds=100,access_obstructions=0),
+        dict(id='in-open',to_slot='slot_open',planning_seconds=140,access_obstructions=0),
+    ]
+    exits={
+        'slot_tight':dict(id='out-tight',planning_seconds=100),
+        'slot_open':dict(id='out-open',planning_seconds=140),
+    }
+    calendar={}
+    # Another train sleeps in slot_tight starting 30 minutes (1800s) after our departure.
+    reserve(calendar,'slot_tight',2800,25000,'V_sleep')
+    opts=storage_options(entries,exits,calendar,arrival_s=0,departure_s=1100)
+    assert opts[0]['slot_id']=='slot_open'
+
+
+def test_storage_prefers_short_pullout_near_next_departure_over_short_layup():
+    from expanded_storage import storage_options
+    entries=[
+        dict(id='in-near-prev',to_slot='yard_far_from_next',planning_seconds=300,access_obstructions=0),
+        dict(id='in-near-next',to_slot='yard_near_next',planning_seconds=2600,access_obstructions=0),
+    ]
+    exits={
+        'yard_far_from_next':dict(id='out-far',planning_seconds=2500),
+        'yard_near_next':dict(id='out-near',planning_seconds=400),
+    }
+    opts=storage_options(entries,exits,{},arrival_s=0,departure_s=20000)
+    assert opts[0]['slot_id']=='yard_near_next'

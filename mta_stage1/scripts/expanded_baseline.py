@@ -169,7 +169,52 @@ class ExpandedBaseline:
                     if allowed and sign not in allowed:
                         lo,hi=sorted((segment['from_m'],segment['to_m']))
                         reversal_spans[segment['part_id']].append((lo-rev_pad,hi+rev_pad))
-        self.engine.coordinator=ExpandedCoordinator(self.engine,expanded_all,self.engine.coordinator,platforms,directions,traffic_directions,reversal_spans=dict(reversal_spans))
+        # Include counterflow stretches of used yard put_in / lay_up moves so
+        # one-way trains do not creep behind reversing storage entries and empty
+        # approaches do not stage on top of counterflow yard-exit throats.
+        used_empty_keys=set()
+        for a in self.plan['assignments']:
+            if a['movement_id'] in self.library.index:used_empty_keys.add(a['movement_id'])
+        for r in self.between.values():
+            if r.get('entry_id'):used_empty_keys.add(r['entry_id'])
+            if r.get('exit_id'):used_empty_keys.add(r['exit_id'])
+        for r in self.final.values():
+            if r.get('entry_id'):used_empty_keys.add(r['entry_id'])
+        empty_directions=defaultdict(set)
+        for key in sorted(used_empty_keys):
+            info=self.library.index[key]
+            row=self.library.file(info['file'])[key]
+            for phase in row['phases']:
+                for segment in phase['segments']:
+                    sign=1 if segment['to_m']>segment['from_m'] else -1
+                    empty_directions[segment['part_id']].add(sign)
+                    allowed=traffic_directions.get(segment['part_id'])
+                    if allowed and sign not in allowed:
+                        lo,hi=sorted((segment['from_m'],segment['to_m']))
+                        reversal_spans[segment['part_id']].append((lo-rev_pad,hi+rev_pad))
+        # Non-service tracks used in both directions by empty moves (e.g. Culver
+        # middle track IND-B-3/4) still need bidirectional direction protection.
+        for part,dirs in empty_directions.items():
+            if part not in traffic_directions and len(dirs)>1:
+                traffic_directions[part]=dirs
+        self.slot_putins=defaultdict(list)
+        for mid,info in self.library.index.items():
+            if info['kind']=='put_in' and info.get('from_slot'):
+                self.slot_putins[info['from_slot']].append(mid)
+        self.class_rep_vehicle={}
+        for v,row in self.initial.items():
+            self.class_rep_vehicle.setdefault(row['vehicle_class'],v)
+        self._slot_exit_resources_cache={}
+        # Platforms immediately after a two-way track merge onto a one-way track
+        # must stay clear of staged empty moves so peak express trains can drain.
+        twoway_exit_platforms=defaultdict(set)
+        for legs in self.service_legs.values():
+            for leg in legs:
+                segs=leg['segments']
+                last=segs[-1]
+                if len(traffic_directions.get(last['part_id'],()))==1 and any(len(traffic_directions.get(s['part_id'],()))>1 for s in segs[:-1]):
+                    twoway_exit_platforms[last['part_id']].add(last['to_m'])
+        self.engine.coordinator=ExpandedCoordinator(self.engine,expanded_all,self.engine.coordinator,platforms,directions,traffic_directions,reversal_spans={k:sorted(set(v)) for k,v in reversal_spans.items()},twoway_exit_platforms={k:sorted(v) for k,v in twoway_exit_platforms.items()})
         self.boundary_manager=None
         if self.background_trips:
             self.boundary_manager=BackgroundBoundaryManager(self.engine,self.background_patterns,self.background_trips,
@@ -262,7 +307,7 @@ class ExpandedBaseline:
         prepared=self.prepared_movements.pop(vehicle,None)
         offset=prepared[1] if prepared and prepared[0]==key else 0
         if not offset:e.coordinator.begin(vehicle,row['phases'])
-        if inwood_yard_exit:
+        if inwood_yard_exit and ':IND-AT-' in key:
             first_motion = next(i for i, phase in enumerate(row['phases']) if phase['segments'])
             ready_at = ready + sum(p.get('pause_before_s', 0.) for p in row['phases'][:first_motion+1])
             e.coordinator.inwood_exits[vehicle] = ready_at
@@ -277,13 +322,66 @@ class ExpandedBaseline:
         e.coordinator.inwood_exits.pop(vehicle, None)
         return ready
 
+    def reversible_corridor_entry(self, legs, index, phase):
+        """If leg `index` enters a multi-stop two-way corridor from another track, return (part, lo, hi, sign)."""
+        segs = phase['segments']
+        if not segs:
+            return None
+        start_part = segs[0]['part_id']
+        end_part = segs[-1]['part_id']
+        if start_part == end_part:
+            return None
+        tdirs = self.engine.coordinator.direction_protection.directions
+        if len(tdirs.get(end_part, ())) <= 1:
+            return None
+        # Look ahead across consecutive legs that stay on `end_part` to find
+        # whether this trip commits to traveling a multi-stop reversible corridor.
+        lo = min(segs[-1]['from_m'], segs[-1]['to_m'])
+        hi = max(segs[-1]['from_m'], segs[-1]['to_m'])
+        sign = None
+        for j in range(index + 1, len(legs)):
+            nxt = legs[j]['segments']
+            if not nxt or nxt[0]['part_id'] != end_part:
+                break
+            s0 = nxt[0]
+            if abs(s0['to_m'] - s0['from_m']) > 1e-6:
+                seg_sign = 1 if s0['to_m'] > s0['from_m'] else -1
+                if sign is None:
+                    sign = seg_sign
+                elif seg_sign != sign:
+                    break
+            lo = min(lo, s0['from_m'], s0['to_m'])
+            hi = max(hi, s0['from_m'], s0['to_m'])
+            if nxt[-1]['part_id'] != end_part:
+                break
+        if sign is None:
+            return None
+        return (end_part, lo, hi, sign)
+
+    def slot_exit_resources(self, slot_id, vehicle):
+        """Union of protection resources used by any put_in exit from slot_id."""
+        res = self._slot_exit_resources_cache.get(slot_id)
+        if res is None:
+            res = set()
+            for mid in self.slot_putins.get(slot_id, ()):
+                info = self.library.index[mid]
+                rep = self.class_rep_vehicle.get(info.get('vehicle_class'), vehicle)
+                row = self.library.file(info['file'])[mid]
+                for ph in row['phases']:
+                    if ph['segments']:
+                        res.update(Route(ph['segments'], self.engine.p, rep).resources)
+            self._slot_exit_resources_cache[slot_id] = res
+        return res
+
     def terminal_prepare_at(self, vehicle, trip, legs, next_key, is_storage=False):
         """Choose when a terminal arrival must be coupled with its next empty move.
 
-        Storage entries and backward-reversing turnarounds must stay coupled so
-        an arriving train cannot block a parked occupant's exit out of the same
-        dead-end yard slot or reversal track. Direct forward-exit loops/relays
-        and pause-only turns do not need premature multi-stop coupling. When
+        Storage entries and backward-reversing turnarounds stay coupled whenever
+        the arriving train's parked berth could block a parked occupant's exit
+        out of the same dead-end yard slot or reversal track. Dedicated one-way
+        arrival platforms that do not overlap any exit from the target storage
+        slot do not need premature multi-stop yard locking. Direct forward-exit
+        loops/relays and pause-only turns do not need premature coupling. When
         coupled, hold two stops back only if the turnaround actually overlaps
         the penultimate stop berth.
         """
@@ -301,14 +399,19 @@ class ExpandedBaseline:
         end_seg = legs[-1]['segments'][-1]
         end_sign = 1 if end_seg['to_m'] > end_seg['from_m'] else -1
         end_oneway = self.engine.coordinator.direction_protection.directions.get(end_seg['part_id']) == {end_sign}
-        if not is_storage and end_oneway and not opposing(directed_pieces([arrival_route]), directed_pieces(mv_routes)):
-            return None
         if len(legs) >= 2:
             penult_end = Route(legs[-2]['segments'], p, vehicle).end
             penult_berth = p.parked(*penult_end, vehicle=vehicle)
             mv_res = set().union(*(r.resources for r in mv_routes))
             if penult_berth & mv_res:
                 return len(legs) - 2
+        if not is_storage and end_oneway and not opposing(directed_pieces([arrival_route]), directed_pieces(mv_routes)):
+            return None
+        if is_storage and end_oneway and ':storage:' in next_key:
+            slot_id = next_key.split(':storage:', 1)[1]
+            arrival_berth = p.parked(*arrival_route.end, vehicle=vehicle)
+            if not (arrival_berth & self.slot_exit_resources(slot_id, vehicle)):
+                return None
         return len(legs) - 1
 
     def program(self,vehicle):
@@ -384,9 +487,16 @@ class ExpandedBaseline:
                         alternatives.append([alt['final_leg']['phases'][0]])
                 task=Task(f'service:{tid}:{i}',alternatives,departure,
                     rows[i+1]['arrival_s']-(self.op['minimum_station_stop'] if i<len(legs)-1 else 0))
+                corridor=self.reversible_corridor_entry(legs,i,phase)
+                if corridor is not None:
+                    e.coordinator.corridor_entries[task.label]=corridor
+                if i==len(legs)-1:
+                    e.coordinator.terminal_arrival_tasks.add(task.label)
                 if approach == ('A', 'A03N', 'A02N') and i == len(legs)-2:
                     e.coordinator.dyckman_approaches[vehicle] = task.label
                 result=yield task
+                e.coordinator.corridor_entries.pop(task.label,None)
+                e.coordinator.terminal_arrival_tasks.discard(task.label)
                 if len(alternatives)>1 and result.get('choice',0)==1:
                     on_departure_berth=True
                     self.second_berth_arrivals+=1

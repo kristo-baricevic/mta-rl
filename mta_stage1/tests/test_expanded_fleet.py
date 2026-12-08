@@ -80,3 +80,43 @@ def test_reuse_at_the_departure_terminal_precedes_remote_repositioning():
            dict(vehicle_class='short',from_platform='B',to_platform='B',duration_s=30,path_id='local-turn',local_terminal=True)]
     result=assign_fleet(trips,slots,turns,setup_s=0)
     assert result['assignments'][-1]['previous_trip_id']=='local'
+
+
+def test_latest_local_reuse_turns_platform_train_instead_of_swapping_yard_trains():
+    from expanded_fleet import assign_fleet
+    trips=[
+        dict(id='early_in',origin='A',destination='B',departure_s=100,arrival_s=200,vehicle_class='short'),
+        dict(id='recent_in',origin='A',destination='B',departure_s=160,arrival_s=260,vehicle_class='short'),
+        dict(id='out',origin='B',destination='A',departure_s=300,arrival_s=400,vehicle_class='short'),
+    ]
+    _,slots,turns=fixture()
+    slots.append(dict(slots[0],id='second-slot'))
+    fifo=assign_fleet(trips,slots,turns,setup_s=0,reuse_policy='earliest')
+    lifo=assign_fleet(trips,slots,turns,setup_s=0,reuse_policy='latest_local')
+    assert fifo['fleet_size']==2 and lifo['fleet_size']==2
+    assert next(r for r in fifo['assignments'] if r['trip_id']=='out')['previous_trip_id']=='early_in'
+    assert next(r for r in lifo['assignments'] if r['trip_id']=='out')['previous_trip_id']=='recent_in'
+
+
+def test_latest_local_globally_optimizes_initial_yard_assignment():
+    from expanded_fleet import assign_fleet
+    trips=[
+        dict(id='early_flexible',origin='A',destination='B',departure_s=3000,arrival_s=4000,vehicle_class='short'),
+        dict(id='later_local',origin='C',destination='B',departure_s=3000,arrival_s=4000,vehicle_class='short'),
+    ]
+    slots=[
+        dict(id='jamaica',vehicle_class='short',initial_moves=[
+            dict(to_platform='A',duration_s=500,path_id='j-to-a'),
+            dict(to_platform='C',duration_s=300,path_id='j-to-c'),
+        ]),
+        dict(id='coney',vehicle_class='short',initial_moves=[
+            dict(to_platform='A',duration_s=600,path_id='c-to-a'),
+            dict(to_platform='C',duration_s=2500,path_id='c-to-c'),
+        ]),
+    ]
+    res=assign_fleet(trips,slots,[],setup_s=0,reuse_policy='latest_local')
+    by_trip={a['trip_id']:a['movement_id'] for a in res['assignments']}
+    # Global matching gives 'later_local' the nearby 'jamaica' slot (saving 2200s)
+    # instead of letting 'early_flexible' greedily steal it to save 100s.
+    assert by_trip['later_local']=='j-to-c'
+    assert by_trip['early_flexible']=='c-to-a'
