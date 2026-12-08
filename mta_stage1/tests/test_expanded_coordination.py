@@ -2029,3 +2029,32 @@ def test_physically_blocks_is_false_for_moving_train_with_recent_last_denial():
     e.rolling.states['v2']=dict(task=t,age=0,route=r,x=400.0,speed=20.0,fraction=1.0,halted=False,expanded=True)
     e.coordinator.last_denial['v2']=dict(vehicle_id='v2',label='old',reason='opposing_approach',other='v1',first_s=80.0,last_s=95.0)
     assert e.coordinator._physically_blocks('v1','v2') is False
+
+
+def test_earlier_merge_request_does_not_hold_ready_train_while_earlier_waiter_is_blocked_on_crossing():
+    """A ready yard pull-out must not be held on earlier_merge_request if the earlier waiter is blocked on an intermediate crossing."""
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'loc':1000,'exp':3000,'yard':400,'dest':1000},{},length=100)
+    e=Engine(p,100.0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'waiter','crossing','pullout'})
+    e.coordinator=ExpandedCoordinator(
+        e,{'waiter','crossing','pullout'},
+        directions={'loc':{1},'exp':{1},'yard':{-1,1},'dest':{-1,1}},
+        traffic_directions={'loc':{1},'exp':{1},'yard':{-1,1},'dest':{-1,1}},
+    )
+    p.park('waiter','loc',500);e.positions['waiter']=('loc',500)
+    p.park('crossing','exp',1500);e.positions['crossing']=('exp',1500)
+    p.park('pullout','yard',200);e.positions['pullout']=('yard',200)
+    r_cr=Route([seg('exp',1500,2600)],p,'crossing')
+    t_cr=Task('service:c:0',[[dict(segments=r_cr.segments)]],100.0)
+    e.rolling.states['crossing']=dict(task=t_cr,age=0,route=r_cr,x=10.0,speed=10.0,fraction=1.0,halted=False,expanded=True)
+    r_w0=Route([seg('loc',500,600),seg('exp',1450,1550)],p,'waiter')
+    r_w1=Route([seg('exp',1550,1450),seg('dest',0,300)],p,'waiter')
+    e.coordinator.begin('waiter',[dict(segments=r_w0.segments),dict(segments=r_w1.segments)])
+    t_w=Task('expanded_empty:waiter',[[dict(segments=r_w0.segments)]],100.0)
+    e.pending['waiter']=(t_w,0);e.pending_routes['waiter']=[[r_w0]]
+    assert e.coordinator.grant('waiter',t_w,r_w0) is False
+    # pullout goes straight yard -> dest (does not touch exp) and must be granted immediately
+    r_p=Route([seg('yard',200,400),seg('dest',0,300)],p,'pullout')
+    t_p=Task('expanded_empty:pullout',[[dict(segments=r_p.segments)]],100.0)
+    assert e.coordinator.grant('pullout',t_p,r_p) is True

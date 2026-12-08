@@ -648,6 +648,9 @@ class ExpandedCoordinator:
             # clear it. A queue position is not a physical track reservation.
             if any(p.held.get(vehicle,set()) & r.resources for r in waiting_routes):continue
             if self.needs_train_to_clear(other,vehicle):continue
+            # Do not leave the target berth empty while an earlier waiter is
+            # still physically blocked on an intermediate crossing track.
+            if other in self.crossing_waiters and any(p.owner.get(r,other)!=other for lr in waiting_routes[:-1] for r in p.parked(*lr.end,vehicle=other)):continue
             self.crossing_waiters.pop(vehicle,None)
             return self.deny(vehicle,task,'earlier_merge_request',other)
         self.claims[vehicle]=(token,routes,last)
