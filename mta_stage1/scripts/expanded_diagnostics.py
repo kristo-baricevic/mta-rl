@@ -179,7 +179,7 @@ class DeadlockWatchdog:
         # 3. Stopped mid-track in rolling motion
         active_stopped = {}
         for vid, st in rolling_states.items():
-            if st['speed'] > 1e-6 or st.get('halted'):
+            if not st.get('expanded') or st['speed'] > 1e-6 or st.get('halted'):
                 continue
             if ctrl_stops is not None and ctrl_stops.blocked(vid):
                 continue
@@ -205,7 +205,10 @@ class DeadlockWatchdog:
 
         # 4. Pending dispatch wait (eligible to move, earliest <= now, blocker not progressing)
         active_dispatch = {}
+        expanded_vs = getattr(coord, 'vehicles', None)
         for vid, (task, age) in engine.pending.items():
+            if expanded_vs is not None and vid not in expanded_vs:
+                continue
             if task.earliest > now + 1e-7:
                 continue
             if ctrl_stops is not None and ctrl_stops.blocked(vid):

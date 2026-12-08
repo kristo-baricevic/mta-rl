@@ -1940,3 +1940,28 @@ def test_twoway_segment_after_capped_long_express_prefix_gets_direction_protecti
     assert boundary>prefix.distance
     secs=e.coordinator.direction_protection.sections(r,t)
     assert any(s['twoway'] and s['start']>=prefix.distance-1e-6 for s in secs)
+
+
+def test_yard_lead_train_blocking_approaching_train_is_not_held_by_opposing_direction_occupied():
+    """A train physically blocking another train on a yard lead must not be held by opposing_direction_occupied."""
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'siding':400,'lead':600,'twoway':1500,'main':1000},{},length=100)
+    e=Engine(p,0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'lead_v','behind_v'})
+    e.coordinator=ExpandedCoordinator(
+        e,{'lead_v','behind_v'},
+        platforms={'main':[400.0]},
+        directions={'siding':{-1,1},'lead':{-1,1},'twoway':{-1,1},'main':{1}},
+        traffic_directions={'siding':{-1,1},'lead':{-1,1},'twoway':{-1,1},'main':{1}},
+    )
+    p.park('lead_v','lead',300);e.positions['lead_v']=('lead',300)
+    p.park('behind_v','siding',200);e.positions['behind_v']=('siding',200)
+    # behind_v is trying to cross lead (where lead_v is parked) -> physically blocked by lead_v
+    r_beh=Route([seg('siding',200,400),seg('lead',600,100)],p,'behind_v')
+    t_beh=Task('expanded_empty:behind_v',[[dict(segments=r_beh.segments)]],0)
+    e.rolling.states['behind_v']=dict(task=t_beh,age=0,route=r_beh,x=50.0,speed=0.0,fraction=1.0,halted=False,expanded=True)
+    # lead_v is leaving lead -> twoway -> main
+    r_lead=Route([seg('lead',300,600),seg('twoway',0,1500),seg('main',0,900)],p,'lead_v')
+    t_lead=Task('expanded_empty:lead_v',[[dict(segments=r_lead.segments)]],0)
+    lim=e.coordinator.direction_protection.limit('lead_v',t_lead,r_lead,0.0,400.0)
+    assert lim>0.0

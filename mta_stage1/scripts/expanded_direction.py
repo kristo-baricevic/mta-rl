@@ -196,7 +196,7 @@ class DirectionProtection:
                             if not overlaps:continue
                             if pieces is None:pieces=directed_pieces([SimpleNamespace(segments=slice_segments(route.segments,x,route.distance),length=route.length)])
                             _,other_routes,_=coord.claims[other]
-                            if opposing(pieces,coord.claim_pieces(other,other_routes)) and not coord.ahead_of_claim(vehicle,[route],other,other_routes):
+                            if opposing(pieces,coord.claim_pieces(other,other_routes)) and not coord.ahead_of_claim(vehicle,[route],other,other_routes) and not coord._physically_blocks(vehicle,other):
                                 boundary=min(overlaps)-1e-5
                                 if boundary<limit:
                                     limit=boundary;self.last_denial[vehicle]=('opposing_approach',other)
@@ -208,7 +208,7 @@ class DirectionProtection:
                     if junc_entries:overlaps.extend(ja for ja,r in junc_entries if r in other_res)
                     if not overlaps:continue
                     if pieces is None:pieces=directed_pieces([SimpleNamespace(segments=slice_segments(route.segments,x,route.distance),length=route.length)])
-                    if opposing(pieces,coord.claim_pieces(other,other_routes)) and not coord.ahead_of_claim(vehicle,[route],other,other_routes):
+                    if opposing(pieces,coord.claim_pieces(other,other_routes)) and not coord.ahead_of_claim(vehicle,[route],other,other_routes) and not coord._physically_blocks(vehicle,other):
                         boundary=min(overlaps)-1e-5
                         if boundary<limit:
                             limit=boundary;self.last_denial[vehicle]=('opposing_approach',other)
@@ -239,12 +239,13 @@ class DirectionProtection:
             local_claims=[(v,routes,True) for v,(_,routes,_) in coord.claims.items()]
             local_claims += [(v,[r],False) for v,(_,r) in coord.exit_claims.items()]
             for other,routes,is_claim in local_claims:
-                if other!=vehicle and any(r.resources & section['resources'] for r in routes):
+                if other!=vehicle and not coord._physically_blocks(vehicle,other) and any(r.resources & section['resources'] for r in routes):
                     other_pieces=coord.claim_pieces(other,routes) if is_claim else coord.exit_pieces(other,routes[0])
                     if opposing(section['pieces'],other_pieces) or (section.get('twoway') and (p.parked(*routes[-1].end,vehicle=other) & section['resources']) and not coord.ahead_of_claim(vehicle,[route],other,routes)):
                         blocked=True;blocker=other;break
             for other in {p.owner[r] for r in section['resources'] & p.owner.keys() if p.owner[r]!=vehicle}:
                 if blocked:break
+                if coord._physically_blocks(vehicle,other):continue
                 state=e.rolling.states.get(other)
                 other_routes=[state['route']] if state else [r for phases in e.pending_routes.get(other,[]) for r in phases]
                 if not other_routes or opposing(section['pieces'],directed_pieces(other_routes)):
@@ -253,7 +254,7 @@ class DirectionProtection:
                     blocked=True;blocker=other;break
             if not blocked:
                 for c in self.claims:
-                    if c['vehicle']!=vehicle:
+                    if c['vehicle']!=vehicle and not coord._physically_blocks(vehicle,c['vehicle']):
                         cres,cpieces=self.active_claim(c)
                         if section['resources'] & cres and opposing(section['pieces'],cpieces):
                             blocked=True;blocker=c['vehicle'];break
