@@ -49,8 +49,15 @@ def build(paths,movements,output):
         for row in named:
             for part,values in row['bidirectional_intervals'].items():spans[part].extend(values)
         intervals=merged_intervals(spans)
-        forward=MovementPlanner(graph,direction_rules=directions,bidirectional_intervals=intervals)
-        backward=MovementPlanner(graph,direction_rules={p:{-d for d in ds} for p,ds in directions.items()},bidirectional_intervals=intervals)
+        # Keep empty A_10 lay-ups/pull-outs off the 3 IRT reversible peak-direction
+        # middle express tracks so they use the dedicated one-way local tracks.
+        cls_barriers=(
+            [('IRT-P-M::part0',x) for x in (1500.,3500.,5500.,7500.,9500.)]
+            +[('IRT-J-M::part0',x) for x in (1500.,3500.,5500.,7500.)]
+            +[('IRT-W-M::part0',x) for x in (1500.,3500.,5500.)]
+        ) if cls=='A_10' else ()
+        forward=MovementPlanner(graph,barriers=cls_barriers,direction_rules=directions,bidirectional_intervals=intervals)
+        backward=MovementPlanner(graph,barriers=cls_barriers,direction_rules={p:{-d for d in ds} for p,ds in directions.items()},bidirectional_intervals=intervals)
         departures={r['id']:r['point'] for r in endpoints if r['vehicle_class']==cls and 'departure' in r['roles']}
         storage={s['id']:dict(part_id=s['part_id'],centre_m=s['centre_m'],direction=1) for s in compatible}
         for index,endpoint in enumerate([e for e in endpoints if e['vehicle_class']==cls],1):
