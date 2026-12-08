@@ -6,7 +6,7 @@ in motion. Rewards, holding actions and fixed-interval RL decisions are later wo
 """
 from dataclasses import dataclass
 from pathlib import Path
-import json,hashlib,math
+import inspect,json,hashlib,math
 from physical_core import Motion
 from controller_interface import DecisionBatch,TrainObservation,PathObservation,SpeedOption,ActionBatch
 
@@ -23,10 +23,15 @@ class RailEnvironment:
     def reset(self):
         from run_physical_baseline import LBaseline
         self.sim=self.factory() if self.factory else LBaseline(self.profile,self.hours,self.step_s)
-        self.passengers=self.passenger_factory() if self.passenger_factory else None
+        if self.passenger_factory:
+            sig=inspect.signature(self.passenger_factory)
+            self.passengers=self.passenger_factory(self.sim) if len(sig.parameters)>=1 else self.passenger_factory()
+        else:self.passengers=None
         if self.passengers:self.passengers.bind(self.sim)
         self.sim.initialize();self.generation+=1;self.sequence=0;self.done=False
-        if self.passengers:self.passengers.advance(self.sim.engine.now)
+        if self.passengers:
+            if hasattr(self.passengers,'request'):self.passengers.advance(self.sim.engine.now,before_decision=True)
+            else:self.passengers.advance(self.sim.engine.now)
         self._durations={};self._batch=None;self.action_trace=[];self._last_actions={}
         return self.decisions()
     def decisions(self):
@@ -69,14 +74,25 @@ class RailEnvironment:
                 self.action_trace.append(dict(time_s=batch.time_s,vehicle_id=train.vehicle_id,movement_id=train.movement_id,speed_fractions=value))
                 self._last_actions[key]=value
         engine=self.sim.engine;engine.started=True
+        is_journey=self.passengers is not None and hasattr(self.passengers,'request')
+        if is_journey:
+            for train in batch.trains:
+                if any(f>0 for f in requested[train.vehicle_id]):
+                    trip=train.movement_id[8:].rsplit(':',1)[0]
+                    self.passengers.request(trip,engine.now)
+            self.passengers.advance(engine.now)
         before={v:t.label for v,(t,_) in engine.pending.items()} if self.passengers else None
         engine.dispatch(requested)
         if self.passengers:self.passengers.dispatched(before)
         # Legacy Engine.run dispatches once at the cutoff too. Preserve it.
         if engine.now>=self.sim.cutoff:self.done=True
         else:
-            engine.advance_once(self.passengers.next_time(self.sim.cutoff) if self.passengers else self.sim.cutoff)
-            if self.passengers:self.passengers.advance(engine.now)
+            if is_journey:
+                engine.advance_once(self.sim.cutoff)
+                self.passengers.advance(engine.now,before_decision=True)
+            else:
+                engine.advance_once(self.passengers.next_time(self.sim.cutoff) if self.passengers else self.sim.cutoff)
+                if self.passengers:self.passengers.advance(engine.now)
         self.sequence+=1;self._batch=None
         return StepResult(self.decisions(),self.done)
     def run(self,controller):
@@ -93,6 +109,7 @@ class RailEnvironment:
         scripts=Path(__file__).parent
         hashes={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [Path(__file__),scripts/'controller_interface.py']}
         if self.passengers:
-            hashes.update({name:hashlib.sha256((scripts/name).read_bytes()).hexdigest() for name in ['passengers.py','live_passengers.py']})
+            names=['journey_passengers.py'] if hasattr(self.passengers,'request') else ['passengers.py','live_passengers.py']
+            hashes.update({name:hashlib.sha256((scripts/name).read_bytes()).hexdigest() for name in names})
         (out/'controller_interface.json').write_text(json.dumps(dict(schema_version=1,decision_timing='native event boundaries, pending passenger movements only',steps=self.sequence,sha256=hashes),indent=2)+'\n')
         return summary

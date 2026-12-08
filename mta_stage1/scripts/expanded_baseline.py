@@ -404,6 +404,28 @@ class ExpandedBaseline:
                     e.coordinator.end(vehicle)
         if duties:yield from self.move(vehicle,self.final[vehicle]['entry_id'])
 
+    def passenger_schedule(self):
+        """Unified controlled duties, stop schedules, and services across all 518 vehicles."""
+        duties={}
+        trips={}
+        services={}
+        # 25 frozen L vehicles
+        for v,rows in self.base.duties.items():
+            for d in rows:
+                tid=d['instance_id']
+                duties[tid]=dict(d,vehicle_id=v)
+                trips[tid]=self.base.times[d['source_trip_id']]
+                services[tid]='L'
+        # 493 expanded connecting-service vehicles (background traffic excluded)
+        for v,rows in self.duties.items():
+            for a in rows:
+                tid=a['trip_id']
+                trip=self.trips[tid]
+                duties[tid]=dict(instance_id=tid,vehicle_id=v,service_epoch_utc_s=0.)
+                trips[tid]=[dict(stop_id=s['platform'],arrival_s=s['arrival_s'],departure_s=s['departure_s']) for s in trip['stops']]
+                services[tid]=trip['service']
+        return duties,trips,services
+
     def initialize(self):
         self.base.passenger_bridge=self.passenger_bridge;self.base.initialize()
         for vehicle,row in sorted(self.initial.items()):
@@ -429,6 +451,12 @@ class ExpandedBaseline:
         if self.boundary_manager is not None:
             due_bg=[r for r in self.boundary_manager.records.values() if r['scheduled_entry_s']<=self.engine.now+1e-8]
             (out/'background_trips.json').write_text(json.dumps(due_bg,indent=2))
+        pax_report=None
+        if self.passenger_bridge is not None and hasattr(self.passenger_bridge,'detailed_summary'):
+            self.passenger_bridge.audit_counts()
+            pax_report=self.passenger_bridge.detailed_summary()
+        bg_included=self.boundary_manager is not None
+        pax_included=self.passenger_bridge is not None
         report=dict(diagnostic=self.diagnostic_seconds is not None,clock_s=self.engine.now,
             physical_vehicles=controlled_fleet,requested_by_cutoff=len(observed),completed=len(completed),
             scheduled_to_finish_by_cutoff=len(due),overdue_unfinished=sum(r['arrival_s'] is None for r in due),
@@ -437,15 +465,25 @@ class ExpandedBaseline:
             rolling=self.engine.rolling.report(),speed_errors=self.engine.rolling.speed_errors,
             pending=len(self.engine.pending),moving=len(self.engine.rolling.states),finished_programs=len(self.engine.completed),
             second_berth_arrivals=self.second_berth_arrivals,
-            simulation_setup_complete=False,background_services_included=self.boundary_manager is not None)
+            simulation_setup_complete=bool(self.diagnostic_seconds is None and bg_included and pax_included),
+            background_services_included=bg_included,passengers_included=pax_included)
         if bg_report is not None:
             report['background']=bg_report
+        if pax_report is not None:
+            report['passengers']=pax_report
         (out/'report.json').write_text(json.dumps(report,indent=2));(out/'blocked_details.json').write_text(json.dumps(self.engine.blocked_details,indent=2))
         return report
 
 
 def main(args):
-    env=RailEnvironment(simulator_factory=lambda:ExpandedBaseline(args.fleet,args.paths,args.timings,args.departures,args.storage,args.diagnostic_seconds,arrivals=args.arrivals,background=args.background))
+    pax_factory=None
+    if args.passengers is not None:
+        from expanded_passengers import expanded_passenger_factory
+        pax_factory=expanded_passenger_factory(args.passengers)
+    env=RailEnvironment(
+        simulator_factory=lambda:ExpandedBaseline(args.fleet,args.paths,args.timings,args.departures,args.storage,args.diagnostic_seconds,arrivals=args.arrivals,background=args.background),
+        passenger_factory=pax_factory,
+    )
     controller=FollowTimetable();batch=env.reset();last=time.monotonic()
     while not env.done:
         try:batch=env.step(controller.act(batch)).decisions
@@ -465,4 +503,5 @@ if __name__=='__main__':
     p.add_argument('--diagnostic-seconds',type=float)
     p.add_argument('--arrivals',type=Path)
     p.add_argument('--background',type=Path)
+    p.add_argument('--passengers',type=Path)
     main(p.parse_args())
