@@ -1859,3 +1859,62 @@ def test_stale_last_denial_on_moving_train_does_not_trigger_parked_exit_priority
     r_pull=Route([seg('yard',200,400),seg('main',0,2000)],p,'pullout')
     t_pull=Task('expanded_empty:pullout',[[dict(segments=r_pull.segments)]],0)
     assert e.coordinator.grant('pullout',t_pull,r_pull) is True
+
+
+def test_crossing_waiter_is_not_dropped_when_blocker_starts_departing_from_platform():
+    """A crossing waiter must keep priority during the x=0, speed=0 tick when its blocker starts departing."""
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'loc':1000,'exp':3000,'tail':400},{},length=100)
+    e=Engine(p,100.0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'waiter','blocker','next_exp'})
+    e.coordinator=ExpandedCoordinator(
+        e,{'waiter','blocker','next_exp'},
+        directions={'loc':{1},'exp':{1},'tail':{-1,1}},
+        traffic_directions={'loc':{1},'exp':{1},'tail':{-1,1}},
+    )
+    p.park('waiter','loc',500);e.positions['waiter']=('loc',500)
+    p.park('blocker','exp',1500);e.positions['blocker']=('exp',1500)
+    p.park('next_exp','exp',400);e.positions['next_exp']=('exp',400)
+    # Blocker just started departing (x=0, speed=0, not halted, not denied)
+    r_blk=Route([seg('exp',1500,2600)],p,'blocker')
+    t_blk=Task('service:b:0',[[dict(segments=r_blk.segments)]],100.0)
+    e.rolling.states['blocker']=dict(task=t_blk,age=0,route=r_blk,x=0.0,speed=0.0,fraction=1.0,halted=False,expanded=True)
+    # Waiter wants to cross exp at 1500 -> tail
+    r_w0=Route([seg('loc',500,600),seg('exp',1450,1550)],p,'waiter')
+    r_w1=Route([seg('exp',1550,1450),seg('tail',0,300)],p,'waiter')
+    e.coordinator.begin('waiter',[dict(segments=r_w0.segments),dict(segments=r_w1.segments)])
+    t_w=Task('expanded_empty:waiter',[[dict(segments=r_w0.segments)]],100.0)
+    e.pending['waiter']=(t_w,0);e.pending_routes['waiter']=[[r_w0]]
+    assert e.coordinator.grant('waiter',t_w,r_w0) is False
+    assert 'waiter' in e.coordinator.crossing_waiters
+    # Next express train must yield to waiter instead of dropping waiter from crossing_waiters
+    r_nxt=Route([seg('exp',400,2200)],p,'next_exp')
+    t_nxt=Task('service:n:0',[[dict(segments=r_nxt.segments)]],100.0)
+    assert e.coordinator.permits('next_exp',t_nxt,[r_nxt]) is False
+    assert e.coordinator.last_denial['next_exp']['reason']=='yielding_to_crossing_waiter'
+
+
+def test_interlocking_waiter_enqueues_for_target_while_blocked_by_transient_crossing_train():
+    """A train at the interlocking waiting on a transient crossing train must enter admission_queue for its target berth."""
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'loc':1000,'exp':3000,'dest':1000},{},length=100)
+    e=Engine(p,100.0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'waiter','crossing'})
+    e.coordinator=ExpandedCoordinator(
+        e,{'waiter','crossing'},
+        directions={'loc':{1},'exp':{1},'dest':{-1,1}},
+        traffic_directions={'loc':{1},'exp':{1},'dest':{-1,1}},
+    )
+    p.park('waiter','loc',500);e.positions['waiter']=('loc',500)
+    p.park('crossing','exp',1500);e.positions['crossing']=('exp',1500)
+    r_cr=Route([seg('exp',1500,2600)],p,'crossing')
+    t_cr=Task('service:c:0',[[dict(segments=r_cr.segments)]],100.0)
+    e.rolling.states['crossing']=dict(task=t_cr,age=0,route=r_cr,x=10.0,speed=10.0,fraction=1.0,halted=False,expanded=True)
+    r_w0=Route([seg('loc',500,600),seg('exp',1450,1550)],p,'waiter')
+    r_w1=Route([seg('exp',1550,1450),seg('dest',0,300)],p,'waiter')
+    e.coordinator.begin('waiter',[dict(segments=r_w0.segments),dict(segments=r_w1.segments)])
+    t_w=Task('expanded_empty:waiter',[[dict(segments=r_w0.segments)]],100.0)
+    e.pending['waiter']=(t_w,0);e.pending_routes['waiter']=[[r_w0]]
+    assert e.coordinator.grant('waiter',t_w,r_w0) is False
+    assert 'waiter' in e.coordinator.admission_queue
+    assert 'waiter' in e.coordinator.crossing_waiters

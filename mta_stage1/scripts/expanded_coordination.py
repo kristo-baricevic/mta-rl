@@ -517,7 +517,7 @@ class ExpandedCoordinator:
             rolling=getattr(e,'rolling',None)
             st=rolling.states.get(blocker) if rolling else None
             if st is not None:
-                return st['speed']>1e-6
+                return st['speed']>1e-6 or (st['x']<=1.0 and not st['halted'] and blocker not in self.last_denial and blocker not in self.direction_protection.last_denial)
             if blocker in e.pending and e.pending[blocker][0].earliest>e.now and blocker not in self.last_denial:
                 return True
             return False
@@ -536,7 +536,10 @@ class ExpandedCoordinator:
             for r in sorted(p.parked(*prior.end,vehicle=vehicle)):
                 owner=p.owner.get(r,vehicle)
                 if owner!=vehicle:
-                    self.admission_queue.pop(vehicle,None)
+                    if blocker_is_transient(owner) and routes[0].distance<=600.0:
+                        enqueue_target()
+                    elif not blocker_is_transient(owner):
+                        self.admission_queue.pop(vehicle,None)
                     mark_crossing_waiter(owner)
                     return self.deny(vehicle,task,'destination_occupied',owner)
         # Every stopping/reversal position must be usable. Reserving only
@@ -567,7 +570,8 @@ class ExpandedCoordinator:
                 other_state=e.rolling.states[other]
                 rem=slice_segments(other_state['route'].segments,other_state['x'],other_state['route'].distance)
                 if rem and opposing(pieces,directed_pieces([SimpleNamespace(segments=rem,length=other_state['route'].length)])) and not self._physically_blocks(vehicle,other):
-                    self.admission_queue.pop(vehicle,None)
+                    if not blocker_is_transient(other):
+                        self.admission_queue.pop(vehicle,None)
                     mark_crossing_waiter(other)
                     return self.deny(vehicle,task,'opposing_approach',other)
                 oe_part,oe_x=other_state['route'].end
@@ -604,7 +608,8 @@ class ExpandedCoordinator:
                 return self.deny(vehicle,task,'destination_promised',other)
         moving_opposing=self.opposing_moving_train(vehicle,pieces,route_res=route_res,routes=routes)
         if moving_opposing is not None and not self._physically_blocks(vehicle,moving_opposing):
-            self.admission_queue.pop(vehicle,None)
+            if not blocker_is_transient(moving_opposing):
+                self.admission_queue.pop(vehicle,None)
             mark_crossing_waiter(moving_opposing)
             return self.deny(vehicle,task,'opposing_approach',moving_opposing)
         rolling=getattr(e,'rolling',None)
@@ -828,7 +833,8 @@ class ExpandedCoordinator:
                 for waiter,(w_task,w_routes,w_res,w_pieces,w_blocker) in list(self.crossing_waiters.items()):
                     if waiter==vehicle:continue
                     bst=rolling.states.get(w_blocker) if rolling else None
-                    w_active=(bst is not None and bst['speed']>1e-6) or (bst is None and w_blocker in e.pending and e.pending[w_blocker][0].earliest>e.now and w_blocker not in self.last_denial)
+                    w_active=((bst is not None and (bst['speed']>1e-6 or (bst['x']<=1.0 and not bst['halted'] and w_blocker not in self.last_denial and w_blocker not in self.direction_protection.last_denial)))
+                              or (bst is None and w_blocker in e.pending and e.pending[w_blocker][0].earliest>e.now and w_blocker not in self.last_denial))
                     if not w_active:
                         self.crossing_waiters.pop(waiter,None)
                         continue

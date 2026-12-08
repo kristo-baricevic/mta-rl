@@ -68,8 +68,15 @@ def build(paths,movements,output):
             if 'departure' in endpoint['roles']:
                 reverse_start=dict(endpoint['point'],direction=-endpoint['point']['direction'])
                 reverse_targets={k:dict(p,direction=-1) for k,p in storage.items()}
-                found=backward.routes(reverse_start,reverse_targets,turns,train_length=length,margin=operating['protection_margin'],
-                                      preparation_s=operating['terminal_preparation'])
+                # Keep Queens Blvd local R/M pull-outs to Forest Hills-71 Av (G08S) on the
+                # local track (IND-D-2) instead of running/queuing on the express track (IND-D-4).
+                ep_backward=backward
+                if endpoint['point']['platform_id']=='G08S' and set(endpoint['services'])<={'R','M'}:
+                    ep_backward=MovementPlanner(graph,barriers=[('IND-D-4::part0',10000.0)],
+                                                direction_rules={p:{-d for d in ds} for p,ds in directions.items()},
+                                                bidirectional_intervals=intervals)
+                found=ep_backward.routes(reverse_start,reverse_targets,turns,train_length=length,margin=operating['protection_margin'],
+                                         preparation_s=operating['terminal_preparation'])
                 for slot,path in found.items():
                     if path is not None:all_rows.append(dict(id=f"{cls}:{slot}:departure:{endpoint['id']}",kind='put_in',
                         from_slot=slot,to_endpoint=endpoint['id'],vehicle_class=cls,**reverse_movement(path)))
