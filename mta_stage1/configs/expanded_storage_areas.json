@@ -14,7 +14,9 @@
     {"name":"Av X","prefixes":["IND-BX-"],"classes":["B_10"]},
     {"name":"Coney Island","prefixes":["BMT-CI-"],"classes":["B_10","B_5"]},
     {"name":"Stillwell","prefixes":["BMT-ST-"],"classes":["B_10","B_5"]},
-    {"name":"Jamaica","prefixes":["IND-DJ-"],"classes":["B_10","B_8"]},
+    {"name":"Jamaica","prefixes":["IND-DJ-"],"exclude_parts":["IND-DJ-30::part0","IND-DJ-31::part0","IND-DJ-32::part0","IND-DJ-42::part0","IND-DJ-5::part0","IND-DJ-66::part0","IND-DJ-67::part0","IND-DJ-68::part0"],"classes":["B_10","B_8"]},
+    {"name":"Jamaica B8","parts":["IND-DJ-30::part0","IND-DJ-31::part0","IND-DJ-32::part0","IND-DJ-42::part0","IND-DJ-5::part0","IND-DJ-66::part0","IND-DJ-67::part0","IND-DJ-68::part0"],"classes":["B_8"]},
+    {"name":"Queens Blvd Layups","parts":["IND-D-5::part1","IND-D-5::part2","IND-D-6::part1","IND-D-8::part0","IND-D-9::part0","IND-D-10::part0"],"exclude_spans":{"IND-D-5::part1":[[0.0,200.0],[570.0,1320.0]],"IND-D-9::part0":[[0.0,250.0]],"IND-D-10::part0":[[300.0,610.0]]},"classes":["B_10","B_8"]},
     {"name":"Rockaway Park","prefixes":["IND-FR-"],"classes":["B_10","B_8"]},
     {"name":"East New York","prefixes":["BMT-DO-"],"classes":["B_8"]},
     {"name":"Fresh Pond","prefixes":["BMT-FP-"],"classes":["B_8"]}

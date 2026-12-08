@@ -91,11 +91,19 @@ def build(paths,output):
         # A single common slot layout prevents different vehicle classes from
         # receiving overlapping parking space on the same physical track.
         length=max(dimensions[k] for k in area['classes'])
-        included=[k for k,p in parts.items() if any(p['physical_route_id'].startswith(prefix) for prefix in area['prefixes']) and k not in used_parts]
+        if 'parts' in area:
+            allowed_parts=set(area['parts'])
+            included=[k for k in parts if k in allowed_parts and k not in used_parts]
+        else:
+            excluded_parts=set(area.get('exclude_parts',()))
+            included=[k for k,p in parts.items() if any(p['physical_route_id'].startswith(prefix) for prefix in area['prefixes']) and k not in used_parts and k not in excluded_parts]
         found=parking_positions(graph,included,train_length=length,margin=margin)
+        excl=area.get('exclude_spans',{})
+        if excl:
+            found=[s for s in found if not any(min(s['protected_to_m'],hi)>max(s['protected_from_m'],lo)+1e-6 for lo,hi in excl.get(s['part_id'],()))]
         for s in found:s.update(area=area['name'],compatible_classes=area['classes'],entry_exit_verified=False)
         slots.extend(found)
-        storage_report.append(dict(area=area['name'],slots=len(found),reported_capacity_trains=evidence[area['name']].get('cap_trains'),
+        storage_report.append(dict(area=area['name'],slots=len(found),reported_capacity_trains=evidence.get(area['name'],{}).get('cap_trains'),
             capacity_note='Geometry slots, not fleet capacity until entry/exit movements and conflicts are validated'))
     (output/'storage_positions.json').write_text(json.dumps(slots,indent=2))
     (output/'storage_capacity.json').write_text(json.dumps(storage_report,indent=2))
