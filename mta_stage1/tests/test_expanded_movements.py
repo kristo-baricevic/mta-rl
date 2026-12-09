@@ -112,12 +112,12 @@ def test_reversing_empty_path_preserves_preparation_at_its_physical_location():
     assert result['phases'][-1]['reversal_position']['centre_m']==100
 
 
-def test_station_area_boundaries_skips_non_passenger_parts_when_used_parts_given():
+def test_station_area_boundaries_skips_lower_level_relay_parts():
     from build_expanded_movements import station_area_boundaries
     points=[dict(part_id='IND-D-2::part0',platform_id='F07N')]
     candidates=[dict(station_id='F07',part_id=f'{r}::part0',physical_route_id=r,offset_along_geometry_m=250.0)
                 for r in ('IND-D-2','IND-D-7','IND-D-8')]
-    result=station_area_boundaries(candidates,points,used_parts={'IND-D-2::part0'})
+    result=station_area_boundaries(candidates,points)
     assert {r['part_id'] for r in result}=={'IND-D-2::part0'}
 
 

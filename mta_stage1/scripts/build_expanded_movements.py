@@ -14,12 +14,17 @@ from prescribed_routes import point_key
 ROOT=Path(__file__).resolve().parents[1]
 
 
-def station_area_boundaries(candidates,platforms,used_parts=None):
+# Grade-separated lower-level relay tracks under 75 Av / Kew Gardens
+# where upper-level station_track_candidates must not place barriers.
+LOWER_LEVEL_RELAY_PARTS={'IND-D-5::part1','IND-D-6::part0','IND-D-7::part0','IND-D-8::part0'}
+
+
+def station_area_boundaries(candidates,platforms,exclude_parts=LOWER_LEVEL_RELAY_PARTS):
     chains=defaultdict(set)
     for p in platforms:chains[p['platform_id'][:-1]].add(p['part_id'].split('::')[0].rsplit('-',1)[0])
     return [dict(part_id=r['part_id'],centre_m=r['offset_along_geometry_m'],platform_id=r['station_id']+'X')
             for r in candidates if r['physical_route_id'].rsplit('-',1)[0] in chains[r['station_id']]
-            and (used_parts is None or r['part_id'] in used_parts)]
+            and r['part_id'] not in exclude_parts]
 
 
 def terminal_reversal_positions(graph,points,station,train_length,margin,station_locations=None,complex_by_station=None):
@@ -81,7 +86,7 @@ def build(paths,output):
             if r['service'] not in row['services']:row['services'].append(r['service'])
             if role not in row['roles']:row['roles'].append(role)
             row['patterns'].append(dict(pattern_id=r['pattern_id'],role=role))
-    station_locations=station_area_boundaries(pq.read_table(candidate_file).to_pylist(),platforms.values(),used_parts=used_parts)
+    station_locations=station_area_boundaries(pq.read_table(candidate_file).to_pylist(),platforms.values())
     operating={r['name']:r['value'] for r in config['operating']};margin=operating['protection_margin']
     dimensions={k:next(p['value'] for p in v['parameters'] if p['name']=='length') for k,v in config['classes'].items()}
     storage_config=ROOT/'configs/expanded_storage_areas.json';areas=json.loads(storage_config.read_text())['areas']
@@ -113,8 +118,14 @@ def build(paths,output):
     groups=defaultdict(list)
     for r in endpoint_rows:groups[r['vehicle_class'],r['point']['platform_id'][:-1]].append(r)
     movements=[];unresolved=[];permissions=[]
+    yard_prefixes=tuple(pr for a in areas for pr in a.get('prefixes',()))
+    slots_by_part=defaultdict(list)
+    for s in slots:slots_by_part[s['part_id']].append((s['protected_from_m'],s['protected_to_m']))
     for i,((cls,station),rows) in enumerate(sorted(groups.items()),1):
         planner,turns=terminal_reversal_positions(graph,list(platforms.values()),station,dimensions[cls],margin,station_locations,complexes)
+        half=dimensions[cls]/2+margin/2
+        turns=[p for p in turns if not p[0].startswith(yard_prefixes)
+               and not any(min(p[1]+half,hi)>max(p[1]-half,lo)+1e-6 for lo,hi in slots_by_part.get(p[0],()))]
         permissions.append(dict(vehicle_class=cls,station=station,positions=turns,
             bidirectional_intervals=planner.terminal_intervals,
             basis='Approved terminal relay model: full train clears contacts; cannot pass another passenger station'))
