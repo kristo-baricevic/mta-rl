@@ -37,6 +37,10 @@ def build(paths,movements,output):
         r=json.loads(path.read_text())
         for leg in r['chosen']['legs']:
             for s in leg['segments']:directions[s['part_id']].add(1 if s['to_m']>s['from_m'] else -1)
+    # Mainline tracks whose observed opposite-direction segment is only a ~100m
+    # junction stub must not allow full-length counterflow empty routing.
+    directions['BMT-J-4::part0']={1}
+    directions['IRT-V-2::part0']={1}
     manifest=[]
     for cls,profile in config['classes'].items():
         params={r['name']:r['value'] for r in profile['parameters']};length=params['length']
