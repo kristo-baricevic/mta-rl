@@ -439,21 +439,31 @@ class ExpandedBaseline:
                     self.inwood_turns.append(dict(vehicle=vehicle,incoming=duties[number-1]['trip_id'],
                         outgoing=tid,arrival_s=e.now,scheduled_departure_s=first,**turn_reason))
                     turn_reason=None
-                elif parking['mode']=='via_storage':
+                elif parking['mode']=='via_storage' and not (
+                    e.now>=parking.get('park_end_s',float('inf'))-60.0
+                    and (assignment['movement_id'] in self.departures or assignment['movement_id'] in self.library.index)
+                ):
                     ready=yield from self.move(vehicle,parking['entry_id'])
                     key=parking['exit_id']
                     ready=yield from self.move(vehicle,key,initial_put_in_start(ready,first,self.library.index[key]['planning_seconds'],self.op['minimum_station_stop'],parking.get('exit_dispatch_advance_s',0.)),inwood_yard_exit=inwood_departure)
                 elif assignment['movement_id'] in self.departures:
+                    if self.prepared_movements.pop(vehicle,None):
+                        e.coordinator.end(vehicle)
                     override=self.departures[assignment['movement_id']]
                     ready=e.now+override['preparation_seconds']
-                else:ready=yield from self.move(vehicle,assignment['movement_id'])
+                else:
+                    if self.prepared_movements.get(vehicle)!=assignment['movement_id'] and self.prepared_movements.pop(vehicle,None):
+                        e.coordinator.end(vehicle)
+                    ready=yield from self.move(vehicle,assignment['movement_id'])
             legs=self.service_legs[trip['pattern_id']]
             approach = (trip['service'], rows[-2]['platform'], rows[-1]['platform'])
             next_key=None;is_storage=False
             if number+1==len(duties):next_key=self.final[vehicle]['entry_id'];is_storage=True
             else:
                 following=duties[number+1];parking=self.between[following['trip_id']]
-                if parking['mode']=='via_storage':next_key=parking['entry_id'];is_storage=True
+                skip_layup=(parking['mode']=='via_storage' and e.now>=parking.get('park_end_s',float('inf'))-60.0
+                            and (following['movement_id'] in self.departures or following['movement_id'] in self.library.index))
+                if parking['mode']=='via_storage' and not skip_layup:next_key=parking['entry_id'];is_storage=True
                 elif following['movement_id'] not in self.departures:next_key=following['movement_id']
             prepare_at = self.terminal_prepare_at(vehicle, trip, legs, next_key, is_storage=is_storage)
             for i,phase in enumerate(legs):

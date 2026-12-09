@@ -79,8 +79,9 @@ class ExpandedCoordinator:
         self.direction_protection._end_tick()
 
     def __getattr__(self,name):
-        if self.legacy is None:raise AttributeError(name)
-        return getattr(self.legacy,name)
+        legacy=self.__dict__.get('legacy')
+        if legacy is None:raise AttributeError(name)
+        return getattr(legacy,name)
 
     def begin(self,vehicle,phases):
         self.maneuvers[vehicle]=dict(token=object(),index=0,
@@ -110,6 +111,11 @@ class ExpandedCoordinator:
         if self.dyckman_approaches.get(vehicle) == task.label and vehicle in self.dyckman_waited:
             # This admission ends at Dyckman. The final leg will request the
             # terminal and storage movement together on reaching the platform.
+            return routes,last
+        if route.end[0] in ('IND-D-6::part0','IND-D-8::part0') and route.start[0]=='IND-D-2::part0':
+            # Allow Forest Hills-71 Av (G08) trains to clear IND-D-2 into the
+            # dedicated lower-level IND-D-6/IND-D-8 relay tracks while the prior
+            # train finishes departing IND-D-1.
             return routes,last
         if movement:
             for index in range(last+1,len(movement['routes'])):
@@ -271,7 +277,7 @@ class ExpandedCoordinator:
         """True if other is currently stopped/pending in a blocker chain leading to vehicle."""
         rolling=getattr(self.e,'rolling',None)
         p=self.e.p;cur=other;seen=set()
-        for _ in range(8):
+        for _ in range(24):
             if not cur or cur in seen:return False
             seen.add(cur)
             st=rolling.states.get(cur) if rolling else None
@@ -282,9 +288,14 @@ class ExpandedCoordinator:
                 if row['other']==vehicle:return True
                 nxt=row['other']
             if nxt is None:
+                dp_row=self.direction_protection.last_denial.get(cur)
+                if dp_row and dp_row[1] and dp_row[1]!=cur:
+                    if dp_row[1]==vehicle:return True
+                    nxt=dp_row[1]
+            if nxt is None:
                 if st is None:return False
                 route=st['route'];x=st['x']
-                reach=min(route.distance,x+p.cell+1.0)
+                reach=min(route.distance,x+2*p.cell+1.0)
                 for _,_,r in window(route,x,reach):
                     o=p.owner.get(r)
                     if o is not None and o!=cur:
@@ -423,8 +434,12 @@ class ExpandedCoordinator:
             if routes and self.e.positions.get(vehicle,(None,))[0]==self.e.positions.get(other,(None,))[0] and self.ahead_of_claim(vehicle,[routes[0]],other,[route]):
                 continue
             if self.is_oneway_mainline(other,task,route):
+                if state['speed']<=1e-6 and route_res is not None and not (self.e.p.held.get(other,set()) & route_res):
+                    continue
                 end=route.distance
             elif task.label.startswith(('service:','background:')):
+                if state['speed']<=1e-6 and route_res is not None and not (self.e.p.held.get(other,set()) & route_res):
+                    continue
                 boundary,_,_=self.scope(route,task)
                 if not boundary or other in self.claims:
                     continue
@@ -438,12 +453,12 @@ class ExpandedCoordinator:
                     continue
                 _,braking=self.e.kinematics(other)
                 stop_dist=state['speed']**2/(2*braking) if braking>0 else 0.
-                brake_end=min(boundary,state['x']+stop_dist+1e-5)
+                brake_end=min(route.distance,state['x']+stop_dist+1e-5)
                 if route_res and any(r in route_res for _,_,r in window(route,state['x'],brake_end)):
-                    rem_all=slice_segments(route.segments,state['x'],boundary)
+                    rem_all=slice_segments(route.segments,state['x'],route.distance)
                     if rem_all and opposing(pieces,directed_pieces([SimpleNamespace(segments=rem_all,length=route.length)])):
                         return other
-                end=min(boundary,state['x']+stop_dist+route.length/2+self.e.p.margin+self.e.p.cell)
+                end=min(route.distance,state['x']+stop_dist+route.length/2+self.e.p.margin+self.e.p.cell)
             else:
                 continue
             if end<=state['x']+1e-6:
@@ -610,13 +625,13 @@ class ExpandedCoordinator:
                 return self.deny(vehicle,task,'opposing_approach',other)
             other_end=other_routes[-1].end
             other_berth=p.parked(*other_end,vehicle=other)
-            if target & other_berth and not self.ahead_of_claim(vehicle,routes,other,other_routes):
+            if target & other_berth and not self.ahead_of_claim(vehicle,routes,other,other_routes) and not self._physically_blocks(vehicle,other):
                 enqueue_target();self.crossing_waiters.pop(vehicle,None)
                 return self.deny(vehicle,task,'destination_promised',other)
-            if self.in_reversal_span(other_end[0],other_end[1],p.length_for(other)) and (other_berth & route_res) and not self.ahead_of_claim(vehicle,routes,other,other_routes):
+            if self.in_reversal_span(other_end[0],other_end[1],p.length_for(other)) and (other_berth & route_res) and not self.ahead_of_claim(vehicle,routes,other,other_routes) and not self._physically_blocks(vehicle,other):
                 self.admission_queue.pop(vehicle,None);self.crossing_waiters.pop(vehicle,None)
                 return self.deny(vehicle,task,'destination_promised',other)
-            if len(self.direction_protection.directions.get(routes[-1].end[0],()))>1 and (target & self.active_claim_resources(other,other_routes)) and not self.ahead_of_claim(vehicle,routes,other,other_routes):
+            if len(self.direction_protection.directions.get(routes[-1].end[0],()))>1 and (target & self.active_claim_resources(other,other_routes)) and not self.ahead_of_claim(vehicle,routes,other,other_routes) and not self._physically_blocks(vehicle,other):
                 self.admission_queue.pop(vehicle,None);self.crossing_waiters.pop(vehicle,None)
                 return self.deny(vehicle,task,'destination_promised',other)
         moving_opposing=self.opposing_moving_train(vehicle,pieces,route_res=route_res,routes=routes)
@@ -632,7 +647,7 @@ class ExpandedCoordinator:
                     continue
                 if not self.is_oneway_mainline(other,state['task'],state['route']):
                     continue
-                if target & p.parked(*state['route'].end,vehicle=other) and not self.ahead_of_claim(vehicle,routes,other,[state['route']]):
+                if target & p.parked(*state['route'].end,vehicle=other) and not self.ahead_of_claim(vehicle,routes,other,[state['route']]) and not self._physically_blocks(vehicle,other):
                     enqueue_target()
                     self.crossing_waiters.pop(vehicle,None)
                     return self.deny(vehicle,task,'destination_promised',other)
@@ -781,7 +796,7 @@ class ExpandedCoordinator:
                     # advance and stop at the local approach signal if needed.
                     if min_opposing_start(other_routes)<=1000.0:
                         return self.deny(vehicle,task,'opposing_approach',other)
-                if target & p.parked(*other_routes[-1].end,vehicle=other) and not self.ahead_of_claim(vehicle,[route],other,other_routes):
+                if target & p.parked(*other_routes[-1].end,vehicle=other) and not self.ahead_of_claim(vehicle,[route],other,other_routes) and not self._physically_blocks(vehicle,other):
                     return self.deny(vehicle,task,'destination_promised',other)
             route_owners={p.owner[r] for r in route.resources & p.owner.keys() if p.owner[r]!=vehicle}
             twoway_parts={s['part_id'] for s in route.segments if len(self.direction_protection.directions.get(s['part_id'],()))>1}

@@ -53,13 +53,18 @@ def build(paths,movements,output):
         for row in named:
             for part,values in row['bidirectional_intervals'].items():spans[part].extend(values)
         intervals=merged_intervals(spans)
-        # Keep empty A_10 lay-ups/pull-outs off the 3 IRT reversible peak-direction
-        # middle express tracks so they use the dedicated one-way local tracks.
-        cls_barriers=(
-            [('IRT-P-M::part0',x) for x in (1500.,3500.,5500.,7500.,9500.)]
-            +[('IRT-J-M::part0',x) for x in (1500.,3500.,5500.,7500.)]
-            +[('IRT-W-M::part0',x) for x in (1500.,3500.,5500.)]
-        ) if cls=='A_10' else ()
+        # Keep empty lay-ups/pull-outs off reversible peak-direction middle
+        # express tracks so they use the dedicated one-way local tracks.
+        if cls=='A_10':
+            cls_barriers=(
+                [('IRT-P-M::part0',x) for x in (500.,1500.,2500.,3500.,4500.,5500.,6500.,7500.,8500.,9500.)]
+                +[('IRT-J-M::part0',x) for x in (1500.,3500.,5500.,7500.)]
+                +[('IRT-W-M::part0',x) for x in (1500.,3500.,5500.)]
+            )
+        elif cls in ('B_8','B_10'):
+            cls_barriers=[('BMT-J-3/4::part0',x) for x in (500.,1500.,2500.,3500.,4500.,5200.)]
+        else:
+            cls_barriers=()
         forward=MovementPlanner(graph,barriers=cls_barriers,direction_rules=directions,bidirectional_intervals=intervals)
         backward=MovementPlanner(graph,barriers=cls_barriers,direction_rules={p:{-d for d in ds} for p,ds in directions.items()},bidirectional_intervals=intervals)
         departures={r['id']:r['point'] for r in endpoints if r['vehicle_class']==cls and 'departure' in r['roles']}
@@ -68,9 +73,18 @@ def build(paths,movements,output):
             all_rows=[]
             if 'arrival' in endpoint['roles']:
                 targets={**{'departure:'+k:v for k,v in departures.items()},**{'storage:'+k:v for k,v in storage.items()}}
-                found=forward.routes(endpoint['point'],targets,turns,train_length=length,margin=operating['protection_margin'],
-                                     preparation_s=operating['terminal_preparation'],
-                                     contact_penalty_m=0.01)
+                # Keep Forest Hills-71 Av (G08N) R/M lay-ups off the 75 Av passenger
+                # platform (IND-D-2@10900m) and use the 1-reversal lower-level relay
+                # for G08N -> G08S repositions instead of crossing IND-D-3/D-4.
+                ep_forward=forward
+                fwd_rev_penalty=0.0
+                if endpoint['point']['platform_id']=='G08N' and set(endpoint['services'])<={'R','M'}:
+                    ep_forward=MovementPlanner(graph,barriers=[*cls_barriers,('IND-D-2::part0',10800.0)],
+                                               direction_rules=directions,bidirectional_intervals=intervals)
+                    fwd_rev_penalty=1200.0
+                found=ep_forward.routes(endpoint['point'],targets,turns,train_length=length,margin=operating['protection_margin'],
+                                        preparation_s=operating['terminal_preparation'],
+                                        reversal_penalty_m=fwd_rev_penalty,contact_penalty_m=0.01)
                 for key,path in found.items():
                     if path is not None:
                         kind,to=key.split(':',1)
@@ -81,14 +95,19 @@ def build(paths,movements,output):
                 reverse_start=dict(endpoint['point'],direction=-endpoint['point']['direction'])
                 reverse_targets={k:dict(p,direction=-1) for k,p in storage.items()}
                 # Keep Queens Blvd local R/M pull-outs to Forest Hills-71 Av (G08S) on the
-                # local track (IND-D-2) instead of running/queuing on the express track (IND-D-4).
+                # local track (IND-D-2) and 6 pull-outs to Brooklyn Bridge (640N) on the
+                # Lexington local track (IRT-MM-1) instead of blocking 4/5 express (IRT-MM-2).
                 ep_backward=backward
                 rev_penalty=0.0
                 if endpoint['point']['platform_id']=='G08S' and set(endpoint['services'])<={'R','M'}:
-                    ep_backward=MovementPlanner(graph,barriers=[('IND-D-4::part0',10000.0)],
+                    ep_backward=MovementPlanner(graph,barriers=[*cls_barriers,('IND-D-4::part0',10000.0)],
                                                 direction_rules={p:{-d for d in ds} for p,ds in directions.items()},
                                                 bidirectional_intervals=intervals)
                     rev_penalty=1200.0
+                elif endpoint['point']['platform_id']=='640N' and set(endpoint['services'])<={'6'}:
+                    ep_backward=MovementPlanner(graph,barriers=[*cls_barriers,('IRT-MM-2::part0',2500.0)],
+                                                direction_rules={p:{-d for d in ds} for p,ds in directions.items()},
+                                                bidirectional_intervals=intervals)
                 found=ep_backward.routes(reverse_start,reverse_targets,turns,train_length=length,margin=operating['protection_margin'],
                                          preparation_s=operating['terminal_preparation'],
                                          reversal_penalty_m=rev_penalty,contact_penalty_m=0.01)

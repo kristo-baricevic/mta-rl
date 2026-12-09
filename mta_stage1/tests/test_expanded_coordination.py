@@ -2106,3 +2106,27 @@ def test_local_exit_clearance_promised_does_not_hold_transitive_physical_blocker
     t_svc=Task('service:F:11',[[dict(segments=r_svc.segments)]],0)
     assert e.coordinator._physically_blocks('svc','trail_emp') is True
     assert e.coordinator.permits('svc',t_svc,[r_svc]) is True
+
+
+def test_destination_promised_does_not_hold_transitive_physical_blocker():
+    """Do not hold a train on destination_promised when it transitively blocks the claim holder."""
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'branch':2000,'main':2000},{},length=100,margin=20)
+    e=Engine(p,0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'v0','v1','v2'})
+    e.coordinator=ExpandedCoordinator(e,{'v0','v1','v2'},
+                                      directions={'branch':{1},'main':{1}},
+                                      traffic_directions={'branch':{1},'main':{1}})
+    # v0 parked on main@600; v1 pending on branch@500 denied on destination_occupied(v0);
+    # v2 stopped on branch@350 behind v1 with a one-way rolling route ending at main@900 (v0's target).
+    p.park('v0','main',600);e.positions['v0']=('main',600)
+    p.park('v1','branch',500);e.positions['v1']=('branch',500)
+    p.park('v2','branch',350);e.positions['v2']=('branch',350)
+    e.coordinator.last_denial['v1']=dict(vehicle_id='v1',label='service:5:14',reason='destination_occupied',other='v0',first_s=0.0,last_s=0.0)
+    r2=Route([seg('branch',350,600),seg('main',600,900)],p,'v2')
+    t2=Task('service:4:13',[[dict(segments=r2.segments)]],0)
+    e.rolling.states['v2']=dict(task=t2,age=0,route=r2,x=0.0,speed=0.0,fraction=0.0,halted=True,expanded=True)
+    r0=Route([seg('main',600,900)],p,'v0')
+    t0=Task('service:2:29',[[dict(segments=r0.segments)]],0)
+    assert e.coordinator._physically_blocks('v0','v2') is True
+    assert e.coordinator.grant('v0',t0,r0) is True
