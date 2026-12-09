@@ -79,13 +79,15 @@ def build(paths,movements,output):
                 # Keep Queens Blvd local R/M pull-outs to Forest Hills-71 Av (G08S) on the
                 # local track (IND-D-2) instead of running/queuing on the express track (IND-D-4).
                 ep_backward=backward
+                rev_penalty=0.0
                 if endpoint['point']['platform_id']=='G08S' and set(endpoint['services'])<={'R','M'}:
                     ep_backward=MovementPlanner(graph,barriers=[('IND-D-4::part0',10000.0)],
                                                 direction_rules={p:{-d for d in ds} for p,ds in directions.items()},
                                                 bidirectional_intervals=intervals)
+                    rev_penalty=1200.0
                 found=ep_backward.routes(reverse_start,reverse_targets,turns,train_length=length,margin=operating['protection_margin'],
                                          preparation_s=operating['terminal_preparation'],
-                                         contact_penalty_m=0.01)
+                                         reversal_penalty_m=rev_penalty,contact_penalty_m=0.01)
                 for slot,path in found.items():
                     if path is not None:all_rows.append(dict(id=f"{cls}:{slot}:departure:{endpoint['id']}",kind='put_in',
                         from_slot=slot,to_endpoint=endpoint['id'],vehicle_class=cls,**reverse_movement(path)))
