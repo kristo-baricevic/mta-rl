@@ -88,11 +88,12 @@ class MovementPlanner:
                 adj[p,x].append(((p,y),y-x));adj[p,y].append(((p,x),y-x))
         return adj
 
-    def route(self,start,end,reversals,*,train_length,margin,preparation_s=120,max_distance_m=math.inf,corridor=None):
+    def route(self,start,end,reversals,*,train_length,margin,preparation_s=120,max_distance_m=math.inf,corridor=None,reversal_penalty_m=0.0,contact_penalty_m=0.0):
         return self.routes(start,{'end':end},reversals,train_length=train_length,margin=margin,
-                           preparation_s=preparation_s,max_distance_m=max_distance_m,corridor=corridor)['end']
+                           preparation_s=preparation_s,max_distance_m=max_distance_m,corridor=corridor,
+                           reversal_penalty_m=reversal_penalty_m,contact_penalty_m=contact_penalty_m)['end']
 
-    def routes(self,start,ends,reversals,*,train_length,margin,preparation_s=120,max_distance_m=math.inf,corridor=None):
+    def routes(self,start,ends,reversals,*,train_length,margin,preparation_s=120,max_distance_m=math.inf,corridor=None,reversal_penalty_m=0.0,contact_penalty_m=0.0):
         if not math.isfinite(preparation_s) or preparation_s<0:raise ValueError('Invalid preparation time')
         if math.isnan(max_distance_m) or max_distance_m<0:raise ValueError('Invalid distance bound')
         turns={self.node(p,x) for p,x in reversals}
@@ -106,10 +107,10 @@ class MovementPlanner:
         adj=self.adjacency(points)
         required = corridor.required_edges(adj) if corridor is not None else ()
         initial=(a,self.heading(start),0)
-        distance={initial:(0.,0)};previous={};pending=[(0.,0,0,initial)];serial=0;finals={}
+        distance={initial:(0.,0.,0)};previous={};pending=[(0.,0.,0,0,initial)];serial=0;finals={}
         while pending:
-            d,n,_,state=heapq.heappop(pending);node,heading,progress=state
-            if (d,n)!=distance[state]:continue
+            s,d,n,_,state=heapq.heappop(pending);node,heading,progress=state
+            if (s,d,n)!=distance[state]:continue
             for key,target in targets.get(node,()):
                 if progress==len(required) and key not in finals and sum(x*y for x,y in zip(heading,target))>0:finals[key]=state
             if len(finals)==len(ends):break
@@ -133,8 +134,9 @@ class MovementPlanner:
                     next_progress += 1
                 options.append(((other,next_heading,next_progress),cost,0,'move' if cost else 'contact'))
             for following,cost,reverse,kind in options:
-                candidate=(d+cost,n+reverse)
-                if candidate[0]>max_distance_m or candidate>=distance.get(following,(math.inf,math.inf)):continue
+                penalty=reversal_penalty_m if reverse else (contact_penalty_m if kind=='contact' else 0.0)
+                candidate=(s+cost+penalty,d+cost,n+reverse)
+                if candidate[1]>max_distance_m or candidate>=distance.get(following,(math.inf,math.inf,math.inf)):continue
                 distance[following]=candidate;previous[following]=(state,kind);serial+=1
                 heapq.heappush(pending,(*candidate,serial,following))
         return {key:self.reconstruct(initial,finals[key],previous,distance,preparation_s) if key in finals else None for key in ends}
@@ -158,5 +160,5 @@ class MovementPlanner:
                 if rows and rows[-1]['part_id']==p[0] and rows[-1]['to_m']==p[1]:
                     rows[-1]['to_m']=q[1];rows[-1]['length_m']=abs(rows[-1]['from_m']-q[1])
                 else:rows.append(dict(part_id=p[0],from_m=p[1],to_m=q[1],length_m=abs(q[1]-p[1])))
-        return dict(phases=phases,length_m=distance[final][0],reversals=distance[final][1],
+        return dict(phases=phases,length_m=distance[final][1],reversals=distance[final][2],
                     operating_basis='approved_research_movement',physical_execution_verified=False)

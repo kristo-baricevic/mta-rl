@@ -2079,3 +2079,30 @@ def test_direction_protection_limit_ignores_already_entered_tail_cells_behind_x(
     ))
     lim=e.coordinator.direction_protection.limit('v1',t1,r1,0.15,50.0)
     assert lim>=0.0
+
+
+def test_local_exit_clearance_promised_does_not_hold_transitive_physical_blocker():
+    """Do not hold a service train on local_exit_clearance_promised when it transitively blocks the exit-claim holder."""
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'mid':2000,'main':2000},{},length=100,margin=20)
+    e=Engine(p,0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'svc','lead_emp','trail_emp'})
+    e.coordinator=ExpandedCoordinator(e,{'svc','lead_emp','trail_emp'},
+                                      directions={'mid':{-1,1},'main':{1}},
+                                      traffic_directions={'mid':{-1,1},'main':{1}})
+    # svc parked on main@600; lead_emp stopped on mid@450 merging onto main@580 (physically blocked by svc);
+    # trail_emp stopped on mid@320 (physically blocked by lead_emp) with exit_claim covering main@900 (svc's target)
+    p.park('svc','main',600);e.positions['svc']=('main',600)
+    p.park('lead_emp','mid',450);e.positions['lead_emp']=('mid',450)
+    p.park('trail_emp','mid',300);e.positions['trail_emp']=('mid',300)
+    r_lead=Route([seg('mid',450,480),seg('main',580,1000)],p,'lead_emp')
+    t_lead=Task('expanded_empty:lead',[[dict(segments=r_lead.segments)]],0)
+    e.rolling.states['lead_emp']=dict(task=t_lead,age=0,route=r_lead,x=0.0,speed=0.0,fraction=0.0,halted=True,expanded=True)
+    r_trail=Route([seg('mid',300,480),seg('main',580,1200)],p,'trail_emp')
+    t_trail=Task('expanded_empty:trail',[[dict(segments=r_trail.segments)]],0)
+    e.rolling.states['trail_emp']=dict(task=t_trail,age=0,route=r_trail,x=0.0,speed=0.0,fraction=0.0,halted=True,expanded=True)
+    e.coordinator.exit_claims['trail_emp']=(t_trail,r_trail)
+    r_svc=Route([seg('main',600,900)],p,'svc')
+    t_svc=Task('service:F:11',[[dict(segments=r_svc.segments)]],0)
+    assert e.coordinator._physically_blocks('svc','trail_emp') is True
+    assert e.coordinator.permits('svc',t_svc,[r_svc]) is True

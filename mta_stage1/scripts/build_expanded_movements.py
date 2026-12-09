@@ -14,11 +14,12 @@ from prescribed_routes import point_key
 ROOT=Path(__file__).resolve().parents[1]
 
 
-def station_area_boundaries(candidates,platforms):
+def station_area_boundaries(candidates,platforms,used_parts=None):
     chains=defaultdict(set)
     for p in platforms:chains[p['platform_id'][:-1]].add(p['part_id'].split('::')[0].rsplit('-',1)[0])
     return [dict(part_id=r['part_id'],centre_m=r['offset_along_geometry_m'],platform_id=r['station_id']+'X')
-            for r in candidates if r['physical_route_id'].rsplit('-',1)[0] in chains[r['station_id']]]
+            for r in candidates if r['physical_route_id'].rsplit('-',1)[0] in chains[r['station_id']]
+            and (used_parts is None or r['part_id'] in used_parts)]
 
 
 def terminal_reversal_positions(graph,points,station,train_length,margin,station_locations=None,complex_by_station=None):
@@ -80,7 +81,7 @@ def build(paths,output):
             if r['service'] not in row['services']:row['services'].append(r['service'])
             if role not in row['roles']:row['roles'].append(role)
             row['patterns'].append(dict(pattern_id=r['pattern_id'],role=role))
-    station_locations=station_area_boundaries(pq.read_table(candidate_file).to_pylist(),platforms.values())
+    station_locations=station_area_boundaries(pq.read_table(candidate_file).to_pylist(),platforms.values(),used_parts=used_parts)
     operating={r['name']:r['value'] for r in config['operating']};margin=operating['protection_margin']
     dimensions={k:next(p['value'] for p in v['parameters'] if p['name']=='length') for k,v in config['classes'].items()}
     storage_config=ROOT/'configs/expanded_storage_areas.json';areas=json.loads(storage_config.read_text())['areas']
@@ -122,7 +123,8 @@ def build(paths,output):
             for b in rows:
                 if 'departure' not in b['roles']:continue
                 result=planner.route(a['point'],b['point'],turns,train_length=dimensions[cls],margin=margin,
-                                     preparation_s=operating['terminal_preparation'])
+                                     preparation_s=operating['terminal_preparation'],
+                                     reversal_penalty_m=1200.0,contact_penalty_m=0.01)
                 row=dict(id=f"turn:{a['id']}:{b['id']}",vehicle_class=cls,station=station,from_endpoint=a['id'],to_endpoint=b['id'])
                 if result is None:unresolved.append(row)
                 else:movements.append(dict(row,**result))

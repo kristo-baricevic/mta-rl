@@ -597,7 +597,7 @@ class ExpandedCoordinator:
                     return self.deny(vehicle,task,'parked_exit_priority',other)
         for other,(exit_task,exit_route) in self.exit_claims.items():
             if other!=vehicle:
-                if target & self.active_exit_resources(other,exit_task,exit_route) and not self.ahead_of_claim(vehicle,routes,other,[exit_route]):
+                if target & self.active_exit_resources(other,exit_task,exit_route) and not self.ahead_of_claim(vehicle,routes,other,[exit_route]) and not self._physically_blocks(vehicle,other):
                     self.admission_queue.pop(vehicle,None);self.crossing_waiters.pop(vehicle,None)
                     return self.deny(vehicle,task,'local_exit_clearance_promised',other)
                 if opposing(pieces,self.exit_pieces(other,exit_route)) and not self._physically_blocks(vehicle,other):
@@ -735,7 +735,7 @@ class ExpandedCoordinator:
                     return self.deny(vehicle,task,'opposing_local_exit',other)
             for other,(_,other_routes,_) in self.claims.items():
                 if other!=vehicle:
-                    if prefix.resources & p.parked(*other_routes[-1].end,vehicle=other) and not self.ahead_of_claim(vehicle,[prefix],other,other_routes):
+                    if prefix.resources & p.parked(*other_routes[-1].end,vehicle=other) and not self.ahead_of_claim(vehicle,[prefix],other,other_routes) and not self._physically_blocks(vehicle,other):
                         return self.deny(vehicle,task,'local_exit_clearance_promised',other)
                     if opposing(pieces,self.claim_pieces(other,other_routes)) and not self.ahead_of_claim(vehicle,[prefix],other,other_routes) and not self._physically_blocks(vehicle,other):
                         return self.deny(vehicle,task,'opposing_local_exit',other)
@@ -760,7 +760,7 @@ class ExpandedCoordinator:
             target=p.parked(*route.end,vehicle=vehicle)
             for other,(exit_task,exit_route) in self.exit_claims.items():
                 if other!=vehicle:
-                    if target & self.active_exit_resources(other,exit_task,exit_route) and not self.ahead_of_claim(vehicle,[route],other,[exit_route]):
+                    if target & self.active_exit_resources(other,exit_task,exit_route) and not self.ahead_of_claim(vehicle,[route],other,[exit_route]) and not self._physically_blocks(vehicle,other):
                         return self.deny(vehicle,task,'local_exit_clearance_promised',other)
                     if opposing(pieces,self.exit_pieces(other,exit_route)) and not self._physically_blocks(vehicle,other):
                         return self.deny(vehicle,task,'opposing_local_exit',other)
@@ -876,7 +876,7 @@ class ExpandedCoordinator:
                     if other!=vehicle:
                         if opposing(app_pieces,self.exit_pieces(other,exit_route)) and not self._physically_blocks(vehicle,other):
                             return self.deny(vehicle,task,'opposing_local_exit',other)
-                        if app_target & self.active_exit_resources(other,exit_task,exit_route) and not self.ahead_of_claim(vehicle,[app_route],other,[exit_route]):
+                        if app_target & self.active_exit_resources(other,exit_task,exit_route) and not self.ahead_of_claim(vehicle,[app_route],other,[exit_route]) and not self._physically_blocks(vehicle,other):
                             return self.deny(vehicle,task,'local_exit_clearance_promised',other)
                 for other,(_,other_routes,_) in self.claims.items():
                     if other==vehicle:continue

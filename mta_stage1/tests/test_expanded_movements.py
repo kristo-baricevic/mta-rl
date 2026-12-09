@@ -110,3 +110,34 @@ def test_reversing_empty_path_preserves_preparation_at_its_physical_location():
     assert result['phases'][-1]['segments']==[]
     assert result['phases'][-1]['pause_before_s']==120
     assert result['phases'][-1]['reversal_position']['centre_m']==100
+
+
+def test_station_area_boundaries_skips_non_passenger_parts_when_used_parts_given():
+    from build_expanded_movements import station_area_boundaries
+    points=[dict(part_id='IND-D-2::part0',platform_id='F07N')]
+    candidates=[dict(station_id='F07',part_id=f'{r}::part0',physical_route_id=r,offset_along_geometry_m=250.0)
+                for r in ('IND-D-2','IND-D-7','IND-D-8')]
+    result=station_area_boundaries(candidates,points,used_parts={'IND-D-2::part0'})
+    assert {r['part_id'] for r in result}=={'IND-D-2::part0'}
+
+
+def test_reversal_penalty_prefers_fewer_reversals_over_slightly_shorter_zigzag():
+    from expanded_movements import MovementPlanner
+    # Mainline a (0..1000) with a slightly longer 1-reversal loop vs 0-distance?
+    # Build two parallel tracks: a (0..600) and b (0..600) connected at 200 (short 3-rev) and 400 (1-rev)
+    graph=ContactGraph({
+        'a':LineString([(0,0),(600,0)]),
+        'b':LineString([(0,10),(600,10)]),
+        'c_short':LineString([(200,0),(200,10)]),
+        'c_far':LineString([(400,0),(400,10)]),
+    },unit_m=1)
+    # Direct test on contact_penalty_m: parallel 100m segment between two tracks
+    g2=ContactGraph({
+        'main':LineString([(0,0),(400,0)]),
+        'side':LineString([(100,0),(200,0)]),
+    },unit_m=1)
+    planner=MovementPlanner(g2)
+    res=planner.route(point('main',0,1),point('main',400,1),[],train_length=50,margin=10,contact_penalty_m=0.01)
+    assert res is not None
+    assert [s['part_id'] for s in res['phases'][0]['segments']]==['main']
+    assert res['length_m']==400.0

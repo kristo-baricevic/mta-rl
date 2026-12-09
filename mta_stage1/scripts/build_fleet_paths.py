@@ -65,7 +65,8 @@ def build(paths,movements,output):
             if 'arrival' in endpoint['roles']:
                 targets={**{'departure:'+k:v for k,v in departures.items()},**{'storage:'+k:v for k,v in storage.items()}}
                 found=forward.routes(endpoint['point'],targets,turns,train_length=length,margin=operating['protection_margin'],
-                                     preparation_s=operating['terminal_preparation'])
+                                     preparation_s=operating['terminal_preparation'],
+                                     reversal_penalty_m=1200.0,contact_penalty_m=0.01)
                 for key,path in found.items():
                     if path is not None:
                         kind,to=key.split(':',1)
@@ -83,7 +84,8 @@ def build(paths,movements,output):
                                                 direction_rules={p:{-d for d in ds} for p,ds in directions.items()},
                                                 bidirectional_intervals=intervals)
                 found=ep_backward.routes(reverse_start,reverse_targets,turns,train_length=length,margin=operating['protection_margin'],
-                                         preparation_s=operating['terminal_preparation'])
+                                         preparation_s=operating['terminal_preparation'],
+                                         reversal_penalty_m=1200.0,contact_penalty_m=0.01)
                 for slot,path in found.items():
                     if path is not None:all_rows.append(dict(id=f"{cls}:{slot}:departure:{endpoint['id']}",kind='put_in',
                         from_slot=slot,to_endpoint=endpoint['id'],vehicle_class=cls,**reverse_movement(path)))
