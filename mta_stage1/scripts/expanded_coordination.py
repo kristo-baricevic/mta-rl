@@ -47,6 +47,7 @@ class ExpandedCoordinator:
         self.corridor_entries = {}
         self.terminal_arrival_tasks = set()
         self.crossing_waiters = {}
+        self.wait_since = {}
         self._tick_active = False
         self._tick_coord_res = {}
         self._tick_coord_sets = {}
@@ -346,6 +347,10 @@ class ExpandedCoordinator:
         for v,(task,_,_,_,_) in list(self.crossing_waiters.items()):
             current=self.e.pending.get(v,(None,))[0] or self.e.rolling.states.get(v,{}).get('task')
             if current is not task or v in self.claims:self.crossing_waiters.pop(v)
+        ws=self.__dict__.setdefault('wait_since',{})
+        for v,(task,_) in list(ws.items()):
+            current=self.e.pending.get(v,(None,))[0] or self.e.rolling.states.get(v,{}).get('task')
+            if current is not task or v in self.claims:ws.pop(v)
         for v,(task,route) in list(self.exit_claims.items()):
             state=self.e.rolling.states.get(v)
             pending=self.e.pending.get(v,(None,))[0]
@@ -363,6 +368,10 @@ class ExpandedCoordinator:
                         if state['x']>prefix.distance+prefix.length/2:self.claims.pop(v)
 
     def deny(self,vehicle,task,reason,other):
+        ws=self.__dict__.setdefault('wait_since',{})
+        prev_ws=ws.get(vehicle)
+        if prev_ws is None or prev_ws[0] is not task:
+            ws[vehicle]=(task,self.e.now)
         key=(vehicle,task.label,reason,other);e=self.e
         row=self.deferrals.setdefault(key,dict(vehicle_id=vehicle,label=task.label,reason=reason,
             other=other,first_s=e.now,last_s=e.now));row['last_s']=e.now
@@ -434,19 +443,18 @@ class ExpandedCoordinator:
             if routes and self.e.positions.get(vehicle,(None,))[0]==self.e.positions.get(other,(None,))[0] and self.ahead_of_claim(vehicle,[routes[0]],other,[route]):
                 continue
             if self.is_oneway_mainline(other,task,route):
-                if state['speed']<=1e-6 and route_res is not None and not (self.e.p.held.get(other,set()) & route_res):
+                if state['speed']<=1e-6 and state['halted'] and route_res is not None and not (self.e.p.held.get(other,set()) & route_res):
                     continue
                 end=route.distance
             elif task.label.startswith(('service:','background:')):
-                if state['speed']<=1e-6 and route_res is not None and not (self.e.p.held.get(other,set()) & route_res):
+                if state['speed']<=1e-6 and state['halted'] and route_res is not None and not (self.e.p.held.get(other,set()) & route_res):
                     continue
                 boundary,_,_=self.scope(route,task)
                 if not boundary or other in self.claims:
                     continue
                 end=boundary
             elif task.label.startswith('expanded_empty:'):
-                boundary,_,_=self.scope(route,task)
-                if not boundary or other in self.claims or state['speed']<=1e-6:
+                if state['speed']<=1e-6:
                     continue
                 dp_denial=self.direction_protection.last_denial.get(other)
                 if dp_denial and dp_denial[1]==vehicle:
@@ -531,10 +539,6 @@ class ExpandedCoordinator:
                 self.admission_queue.pop(vehicle,None)
                 return self.deny(vehicle,task,'opposing_reversible_corridor',blocker)
         routes,last=self.local_maneuver(vehicle,task,route)
-        flow_owner=self.direction_protection.conflicting_claim(vehicle,routes,check_target=True)
-        if flow_owner is not None:
-            self.admission_queue.pop(vehicle,None);self.crossing_waiters.pop(vehicle,None)
-            return self.deny(vehicle,task,'opposing_direction_reserved',flow_owner)
         target=p.parked(*routes[-1].end,vehicle=vehicle);pieces=directed_pieces(routes)
         route_res=set().union(*(local.resources for local in routes))
         def enqueue_target():
@@ -546,7 +550,7 @@ class ExpandedCoordinator:
             st=rolling.states.get(blocker) if rolling else None
             if st is not None:
                 return st['speed']>1e-6 or (st['x']<=1.0 and not st['halted'] and blocker not in self.last_denial and blocker not in self.direction_protection.last_denial)
-            if blocker in e.pending and e.pending[blocker][0].earliest>e.now and blocker not in self.last_denial:
+            if blocker in e.pending and blocker not in self.last_denial and blocker not in self.direction_protection.last_denial:
                 return True
             return False
         def mark_crossing_waiter(blocker):
@@ -557,6 +561,12 @@ class ExpandedCoordinator:
                 self.crossing_waiters[vehicle]=(task,routes,route_res,pieces,blocker)
             else:
                 self.crossing_waiters.pop(vehicle,None)
+        flow_owner=self.direction_protection.conflicting_claim(vehicle,routes,check_target=True)
+        if flow_owner is not None:
+            if not blocker_is_transient(flow_owner):
+                self.admission_queue.pop(vehicle,None)
+            mark_crossing_waiter(flow_owner)
+            return self.deny(vehicle,task,'opposing_direction_reserved',flow_owner)
         # Check intermediate berths before entering admission_queue for target.
         # A train blocked upstream at an earlier stop must not freeze unrelated
         # trains competing for its distant future departure berth.
@@ -576,8 +586,17 @@ class ExpandedCoordinator:
         for r in sorted(target):
             owner=p.owner.get(r,vehicle)
             if owner!=vehicle:
+                # If a revenue terminal arrival was pre-coupled with a missed
+                # midday layup whose yard slot is already held by a later
+                # long-parked train (>5 min away), decouple the stale yard
+                # maneuver so the train can reach its terminal platform and
+                # skip the missed layup.
+                if (task.label.startswith('service:') and vehicle in self.maneuvers and len(routes)>1
+                        and owner in e.pending and e.pending[owner][0].earliest>e.now+300.0):
+                    self.end(vehicle)
+                    return self.grant(vehicle,task,route)
                 enqueue_target()
-                self.crossing_waiters.pop(vehicle,None)
+                mark_crossing_waiter(owner)
                 return self.deny(vehicle,task,'destination_occupied',owner)
         # A parked train physically ahead must be allowed to leave before a
         # train behind it promises the same destination. Otherwise the promise
@@ -592,7 +611,9 @@ class ExpandedCoordinator:
                     side_branch_exit=(other_routes[0].start[0]!=routes[0].start[0]
                                       and any(r.resources & route_res for r in other_routes))
                     if target & other_target or opposing(pieces,directed_pieces(other_routes)) or side_branch_exit:
-                        self.admission_queue.pop(vehicle,None);self.crossing_waiters.pop(vehicle,None)
+                        if not blocker_is_transient(other):
+                            self.admission_queue.pop(vehicle,None)
+                        mark_crossing_waiter(other)
                         return self.deny(vehicle,task,'parked_exit_priority',other)
             elif getattr(e,'rolling',None) and other in e.rolling.states:
                 other_state=e.rolling.states[other]
@@ -608,31 +629,33 @@ class ExpandedCoordinator:
                 other_den=self.last_denial.get(other)
                 other_blocked=((other_den is not None and (e.now-other_den['last_s'])<=10.0) or other in self.direction_protection.last_denial)
                 if (same_berth or other_blocked or (self.in_reversal_span(oe_part,oe_x,other_state['route'].length) and (other_berth & route_res))) and not self.ahead_of_claim(vehicle,routes,other,[other_state['route']]):
-                    self.admission_queue.pop(vehicle,None);self.crossing_waiters.pop(vehicle,None)
+                    if not blocker_is_transient(other):
+                        self.admission_queue.pop(vehicle,None)
+                    mark_crossing_waiter(other)
                     return self.deny(vehicle,task,'parked_exit_priority',other)
         for other,(exit_task,exit_route) in self.exit_claims.items():
             if other!=vehicle:
                 if target & self.active_exit_resources(other,exit_task,exit_route) and not self.ahead_of_claim(vehicle,routes,other,[exit_route]) and not self._physically_blocks(vehicle,other):
-                    self.admission_queue.pop(vehicle,None);self.crossing_waiters.pop(vehicle,None)
+                    self.admission_queue.pop(vehicle,None);mark_crossing_waiter(other)
                     return self.deny(vehicle,task,'local_exit_clearance_promised',other)
                 if opposing(pieces,self.exit_pieces(other,exit_route)) and not self._physically_blocks(vehicle,other):
-                    self.admission_queue.pop(vehicle,None);self.crossing_waiters.pop(vehicle,None)
+                    self.admission_queue.pop(vehicle,None);mark_crossing_waiter(other)
                     return self.deny(vehicle,task,'opposing_local_exit',other)
         for other,(_,other_routes,_) in self.claims.items():
             if other==vehicle:continue
             if opposing(pieces,self.claim_pieces(other,other_routes)) and not self.ahead_of_claim(vehicle,routes,other,other_routes) and not self._physically_blocks(vehicle,other):
-                self.admission_queue.pop(vehicle,None);self.crossing_waiters.pop(vehicle,None)
+                self.admission_queue.pop(vehicle,None);mark_crossing_waiter(other)
                 return self.deny(vehicle,task,'opposing_approach',other)
             other_end=other_routes[-1].end
             other_berth=p.parked(*other_end,vehicle=other)
             if target & other_berth and not self.ahead_of_claim(vehicle,routes,other,other_routes) and not self._physically_blocks(vehicle,other):
-                enqueue_target();self.crossing_waiters.pop(vehicle,None)
+                enqueue_target();mark_crossing_waiter(other)
                 return self.deny(vehicle,task,'destination_promised',other)
             if self.in_reversal_span(other_end[0],other_end[1],p.length_for(other)) and (other_berth & route_res) and not self.ahead_of_claim(vehicle,routes,other,other_routes) and not self._physically_blocks(vehicle,other):
-                self.admission_queue.pop(vehicle,None);self.crossing_waiters.pop(vehicle,None)
+                self.admission_queue.pop(vehicle,None);mark_crossing_waiter(other)
                 return self.deny(vehicle,task,'destination_promised',other)
             if len(self.direction_protection.directions.get(routes[-1].end[0],()))>1 and (target & self.active_claim_resources(other,other_routes)) and not self.ahead_of_claim(vehicle,routes,other,other_routes) and not self._physically_blocks(vehicle,other):
-                self.admission_queue.pop(vehicle,None);self.crossing_waiters.pop(vehicle,None)
+                self.admission_queue.pop(vehicle,None);mark_crossing_waiter(other)
                 return self.deny(vehicle,task,'destination_promised',other)
         moving_opposing=self.opposing_moving_train(vehicle,pieces,route_res=route_res,routes=routes)
         if moving_opposing is not None and not self._physically_blocks(vehicle,moving_opposing):
@@ -649,7 +672,7 @@ class ExpandedCoordinator:
                     continue
                 if target & p.parked(*state['route'].end,vehicle=other) and not self.ahead_of_claim(vehicle,routes,other,[state['route']]) and not self._physically_blocks(vehicle,other):
                     enqueue_target()
-                    self.crossing_waiters.pop(vehicle,None)
+                    mark_crossing_waiter(other)
                     return self.deny(vehicle,task,'destination_promised',other)
         # Pending dispatch and moving approaches are checked in different
         # engine passes. Keep one persistent arrival order across both, so a
@@ -668,6 +691,32 @@ class ExpandedCoordinator:
             if other in self.crossing_waiters and any(p.owner.get(r,other)!=other for lr in waiting_routes[:-1] for r in p.parked(*lr.end,vehicle=other)):continue
             self.crossing_waiters.pop(vehicle,None)
             return self.deny(vehicle,task,'earlier_merge_request',other)
+        held_v=p.held.get(vehicle,set())
+        rolling=getattr(e,'rolling',None)
+        ws=self.__dict__.setdefault('wait_since',{})
+        v_ws=ws.get(vehicle)
+        v_since=v_ws[1] if (v_ws is not None and v_ws[0] is task) else None
+        for waiter,(w_task,w_routes,w_res,w_pieces,w_blocker) in list(self.crossing_waiters.items()):
+            if waiter==vehicle or vehicle==w_blocker:continue
+            w_ws=ws.get(waiter)
+            w_since=w_ws[1] if (w_ws is not None and w_ws[0] is w_task) else e.now
+            if v_since is not None and w_since>v_since+1e-6:continue
+            bst=rolling.states.get(w_blocker) if rolling else None
+            w_active=((bst is not None and (bst['speed']>1e-6 or (bst['x']<=1.0 and not bst['halted'] and w_blocker not in self.last_denial and w_blocker not in self.direction_protection.last_denial)))
+                      or (bst is None and w_blocker in e.pending and w_blocker not in self.last_denial and w_blocker not in self.direction_protection.last_denial))
+            if not w_active:
+                self.crossing_waiters.pop(waiter,None)
+                continue
+            if (held_v & w_res) or not (route_res & w_res):
+                continue
+            if self._physically_blocks(vehicle,waiter) or self._physically_blocks(vehicle,w_blocker):
+                continue
+            w_prior=set().union(*(p.parked(*wr.end,vehicle=waiter) for wr in w_routes[:-1])) if len(w_routes)>1 else set()
+            w_target=p.parked(*w_routes[-1].end,vehicle=waiter)
+            w_intermediate=w_res-w_target
+            if (opposing(pieces,w_pieces) or (route_res & w_prior) or (target & w_intermediate)) and not self.ahead_of_claim(vehicle,routes,waiter,w_routes):
+                self.crossing_waiters.pop(vehicle,None)
+                return self.deny(vehicle,task,'yielding_to_crossing_waiter',waiter)
         self.claims[vehicle]=(token,routes,last)
         if self._tick_active:
             self._tick_index_coord_claim(vehicle,routes)
@@ -810,7 +859,7 @@ class ExpandedCoordinator:
                             return self.deny(vehicle,task,'opposing_approach',other)
                 if other in e.pending:
                     other_task=e.pending[other][0]
-                    if other_task.label.startswith('expanded_empty:') and other not in self.claims:
+                    if other_task.label.startswith('expanded_empty:') and other not in self.claims and not (other_task.earliest<=e.now+180.0 and route.distance<=1000.0 and (p.held.get(other,set()) & target)):
                         continue
                     other_routes=[r for phases in e.pending_routes.get(other,[]) for r in phases]
                     if other_routes and opposing(pieces,directed_pieces(other_routes)):
@@ -848,18 +897,29 @@ class ExpandedCoordinator:
             if len(self.direction_protection.directions.get(first_part,()))==1:
                 held_v=p.held.get(vehicle,set())
                 rolling=getattr(e,'rolling',None)
+                ws=self.__dict__.setdefault('wait_since',{})
+                v_ws=ws.get(vehicle)
+                v_since=v_ws[1] if (v_ws is not None and v_ws[0] is task) else None
                 for waiter,(w_task,w_routes,w_res,w_pieces,w_blocker) in list(self.crossing_waiters.items()):
-                    if waiter==vehicle:continue
+                    if waiter==vehicle or vehicle==w_blocker:continue
+                    w_ws=ws.get(waiter)
+                    w_since=w_ws[1] if (w_ws is not None and w_ws[0] is w_task) else e.now
+                    if v_since is not None and w_since>v_since+1e-6:continue
                     bst=rolling.states.get(w_blocker) if rolling else None
                     w_active=((bst is not None and (bst['speed']>1e-6 or (bst['x']<=1.0 and not bst['halted'] and w_blocker not in self.last_denial and w_blocker not in self.direction_protection.last_denial)))
-                              or (bst is None and w_blocker in e.pending and e.pending[w_blocker][0].earliest>e.now and w_blocker not in self.last_denial))
+                              or (bst is None and w_blocker in e.pending and w_blocker not in self.last_denial and w_blocker not in self.direction_protection.last_denial))
                     if not w_active:
                         self.crossing_waiters.pop(waiter,None)
                         continue
                     if (held_v & w_res) or not (route.resources & w_res):
                         continue
+                    if self._physically_blocks(vehicle,waiter) or self._physically_blocks(vehicle,w_blocker):
+                        continue
                     w_prior=set().union(*(p.parked(*wr.end,vehicle=waiter) for wr in w_routes[:-1])) if len(w_routes)>1 else set()
-                    if (opposing(pieces,w_pieces) or (route.resources & w_prior)) and not self.ahead_of_claim(vehicle,[route],waiter,w_routes):
+                    w_target=p.parked(*w_routes[-1].end,vehicle=waiter)
+                    w_intermediate=w_res-w_target
+                    v_target=p.parked(*route.end,vehicle=vehicle)
+                    if (opposing(pieces,w_pieces) or (route.resources & w_prior) or (v_target & w_intermediate)) and not self.ahead_of_claim(vehicle,[route],waiter,w_routes):
                         return self.deny(vehicle,task,'yielding_to_crossing_waiter',waiter)
             return True
         if len(task.alternatives)>1:

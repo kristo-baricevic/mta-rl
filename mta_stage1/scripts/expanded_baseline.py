@@ -479,6 +479,13 @@ class ExpandedBaseline:
                     if turn_reason and self.prepared_movements.pop(vehicle,None):
                         e.coordinator.end(vehicle)
                 if prepare_at is not None and i==prepare_at and next_key and not turn_reason:
+                    if is_storage and number+1<len(duties):
+                        following=duties[number+1];npark=self.between[following['trip_id']]
+                        if (npark['mode']=='via_storage' and e.now>=npark.get('park_end_s',float('inf'))-60.0
+                                and (following['movement_id'] in self.departures or following['movement_id'] in self.library.index)):
+                            next_key=None if following['movement_id'] in self.departures else following['movement_id']
+                            is_storage=False
+                if prepare_at is not None and i==prepare_at and next_key and not turn_reason:
                     # Check the terminal arrival together with its next empty
                     # exit, before another arrival can occupy the reversal path.
                     e.coordinator.begin(vehicle,[phase,*legs[i+1:],*self.library.get(next_key)['phases']])

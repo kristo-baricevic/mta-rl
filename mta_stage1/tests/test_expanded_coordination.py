@@ -2130,3 +2130,173 @@ def test_destination_promised_does_not_hold_transitive_physical_blocker():
     t0=Task('service:2:29',[[dict(segments=r0.segments)]],0)
     assert e.coordinator._physically_blocks('v0','v2') is True
     assert e.coordinator.grant('v0',t0,r0) is True
+
+
+def test_yard_pullout_crossing_waiter_survives_late_service_blocker_and_holds_relay_entry():
+    """A yard pull-out waiting on a late-but-unblocked service train at its target must hold competing relay entries."""
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'yard':400,'relay':1000,'nb':1000,'dest':1000},{},length=100)
+    e=Engine(p,100.0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'pullout','prev','arriving'})
+    e.coordinator=ExpandedCoordinator(
+        e,{'pullout','prev','arriving'},
+        directions={'yard':{-1,1},'relay':{-1,1},'nb':{1},'dest':{-1}},
+        traffic_directions={'yard':{-1,1},'relay':{-1,1},'nb':{1},'dest':{-1}},
+    )
+    p.park('pullout','yard',200);e.positions['pullout']=('yard',200)
+    p.park('prev','dest',500);e.positions['prev']=('dest',500)
+    p.park('arriving','nb',200);e.positions['arriving']=('nb',200)
+    # prev is a late service train on dest (earliest < now), not denied
+    r_prev=Route([seg('dest',500,100)],p,'prev')
+    t_prev=Task('service:R:0',[[dict(segments=r_prev.segments)]],50.0)
+    e.pending['prev']=(t_prev,0);e.pending_routes['prev']=[[r_prev]]
+    # pullout wants yard -> relay -> dest
+    r_po=Route([seg('yard',200,400),seg('relay',880,360),seg('dest',700,500)],p,'pullout')
+    t_po=Task('expanded_empty:pullout',[[dict(segments=r_po.segments)]],80.0)
+    e.pending['pullout']=(t_po,0);e.pending_routes['pullout']=[[r_po]]
+    assert e.coordinator.grant('pullout',t_po,r_po) is False
+    assert 'pullout' in e.coordinator.crossing_waiters
+    # Advance clock: arriving shows up later (105.0 > 100.0) and must yield to pullout
+    e.now=105.0
+    r_arr=Route([seg('nb',200,400),seg('relay',360,450)],p,'arriving')
+    t_arr=Task('expanded_empty:arriving',[[dict(segments=r_arr.segments)]],105.0)
+    e.pending['arriving']=(t_arr,0);e.pending_routes['arriving']=[[r_arr]]
+    assert e.coordinator.grant('arriving',t_arr,r_arr) is False
+    assert e.coordinator.last_denial['arriving']['reason']=='yielding_to_crossing_waiter'
+    assert e.coordinator.last_denial['arriving']['other']=='pullout'
+    # If arriving had been waiting LONGER than pullout (FIFO: 90.0 < 100.0), arriving must NOT yield
+    e.coordinator.wait_since['arriving']=(t_arr,90.0)
+    assert e.coordinator.grant('arriving',t_arr,r_arr) is True
+    # Reset arriving as newer and verify: if prev itself becomes denied/stalled, crossing_waiter deactivates
+    e.coordinator.claims.pop('arriving',None)
+    e.coordinator.wait_since['arriving']=(t_arr,105.0)
+    e.coordinator.last_denial['prev']=dict(vehicle_id='prev',label='service:R:0',reason='destination_occupied',other='x',first_s=105.0,last_s=105.0)
+    assert e.coordinator.grant('arriving',t_arr,r_arr) is True
+
+
+def test_service_arrival_decouples_stale_yard_layup_when_slot_held_long_term():
+    """A revenue arrival pre-coupled with a missed layup decouples if the yard slot is held >5 min, but waits if leaving soon."""
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'main':1000,'yard':400},{},length=100)
+    e=Engine(p,1000.0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'arr','parked'})
+    e.coordinator=ExpandedCoordinator(
+        e,{'arr','parked'},
+        directions={'main':{1},'yard':{-1,1}},
+        traffic_directions={'main':{1},'yard':{-1,1}},
+    )
+    p.park('arr','main',200);e.positions['arr']=('main',200)
+    p.park('parked','yard',200);e.positions['parked']=('yard',200)
+    r_svc=Route([seg('main',200,800)],p,'arr')
+    r_yard=Route([seg('main',800,1000),seg('yard',0,200)],p,'arr')
+    t_svc=Task('service:2:50',[[dict(segments=r_svc.segments)]],1000.0)
+    # Case 1: parked train leaving soon (60s) -> must NOT decouple
+    r_exit=Route([seg('yard',200,60)],p,'parked')
+    e.pending['parked']=(Task('expanded_empty:exit',[[dict(segments=r_exit.segments)]],1060.0),0)
+    e.coordinator.begin('arr',[dict(segments=r_svc.segments),dict(segments=r_yard.segments)])
+    assert e.coordinator.grant('arr',t_svc,r_svc) is False
+    assert 'arr' in e.coordinator.maneuvers
+    # Case 2: parked train sitting for 4 hours (>300s) -> decouples stale yard layup and grants terminal arrival
+    e.pending['parked']=(Task('expanded_empty:exit',[[dict(segments=r_exit.segments)]],15000.0),0)
+    assert e.coordinator.grant('arr',t_svc,r_svc) is True
+    assert 'arr' not in e.coordinator.maneuvers
+
+
+def test_opposing_moving_train_protects_braking_envelope_of_claimed_empty_train():
+    """opposing_moving_train must still protect a moving empty train's braking envelope even after its tail is in claims."""
+    from expanded_coordination import ExpandedCoordinator, directed_pieces
+    p=Protection({'main':2000,'yard':400},{},length=100)
+    e=Engine(p,100.0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'mover','opposer'})
+    e.coordinator=ExpandedCoordinator(
+        e,{'mover','opposer'},
+        directions={'main':{-1,1},'yard':{-1,1}},
+        traffic_directions={'main':{-1,1},'yard':{-1,1}},
+    )
+    p.park('mover','main',1200);e.positions['mover']=('main',1200)
+    p.park('opposer','main',400);e.positions['opposer']=('main',400)
+    r_m=Route([seg('main',1500,0),seg('yard',0,200)],p,'mover')
+    r_tail=Route([seg('main',200,0),seg('yard',0,200)],p,'mover')
+    t_m=Task('expanded_empty:m',[[dict(segments=r_m.segments)]],0.0)
+    # mover is at x=300 (main @ 1200m), moving at 20 m/s toward 0; its tail [200..0]+yard is already in claims
+    e.rolling.states['mover']=dict(task=t_m,age=0,route=r_m,x=300.0,speed=20.0,fraction=1.0,halted=False,expanded=True)
+    e.coordinator.claims['mover']=(t_m,[r_tail],r_tail)
+    # opposer wants to reserve main 900 -> 1150 (inside mover's braking envelope, before mover's tail)
+    r_opp=Route([seg('main',900,1150)],p,'opposer')
+    assert e.coordinator.opposing_moving_train('opposer',directed_pieces([r_opp]),route_res=r_opp.resources)=='mover'
+    # Once mover is stopped (speed=0), opposing_moving_train does not block opposer
+    e.rolling.states['mover']['speed']=0.0
+    assert e.coordinator.opposing_moving_train('opposer',directed_pieces([r_opp]),route_res=r_opp.resources) is None
+
+
+def test_direction_protection_drops_unentered_opposing_claim_inside_committed_braking_distance():
+    """An unentered opposing direction claim inside a 20 m/s train's braking distance is dropped instead of causing negative slack."""
+    from expanded_coordination import ExpandedCoordinator, directed_pieces
+    p=Protection({'main':2000},{},length=100)
+    e=Engine(p,100.0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'mover','opposer'})
+    e.coordinator=ExpandedCoordinator(
+        e,{'mover','opposer'},
+        directions={'main':{-1,1}},
+        traffic_directions={'main':{-1,1}},
+    )
+    p.park('mover','main',1200);e.positions['mover']=('main',1200)
+    p.park('opposer','main',200);e.positions['opposer']=('main',200)
+    r_m=Route([seg('main',1500,100)],p,'mover')
+    t_m=Task('expanded_empty:m',[[dict(segments=r_m.segments)]],0.0)
+    e.rolling.states['mover']=dict(task=t_m,age=0,route=r_m,x=300.0,speed=20.0,fraction=1.0,halted=False,expanded=True)
+    # opposer holds an unentered DirectionProtection claim on main 900 -> 1080 (only ~120m ahead of mover at 1200m, <182m braking dist)
+    r_sec=Route([seg('main',900,1080)],p,'opposer')
+    t_o=Task('expanded_empty:o',[[dict(segments=r_sec.segments)]],0.0)
+    sec=dict(start=700.0,end=880.0,resources=r_sec.resources,hold_resources=r_sec.resources,pieces=directed_pieces([r_sec]),twoway=True)
+    e.coordinator.direction_protection.claims.append(dict(vehicle='opposer',task=t_o,section=sec,entered=False))
+    lim=e.coordinator.direction_protection.limit('mover',t_m,r_m,300.0,600.0)
+    assert lim==r_m.distance
+    assert e.coordinator.direction_protection.claims==[]
+
+
+def test_opposing_moving_train_detects_launching_service_train_at_speed_zero():
+    """A launching service train (speed=0, halted=False) must still block an opposing counterflow exit, while a halted train far away does not."""
+    from expanded_coordination import ExpandedCoordinator, directed_pieces
+    p=Protection({'main':2000},{},length=100)
+    e=Engine(p,100.0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'svc','empty'})
+    e.coordinator=ExpandedCoordinator(
+        e,{'svc','empty'},
+        directions={'main':{1}},
+        traffic_directions={'main':{1}},
+    )
+    p.park('svc','main',200);e.positions['svc']=('main',200)
+    p.park('empty','main',1200);e.positions['empty']=('main',1200)
+    r_svc=Route([seg('main',200,1400)],p,'svc')
+    t_svc=Task('service:1:32',[[dict(segments=r_svc.segments)]],100.0)
+    r_emp=Route([seg('main',1200,700)],p,'empty')
+    # Launching service train (x=0, speed=0, halted=False) -> must block opposing empty exit
+    e.rolling.states['svc']=dict(task=t_svc,age=0,route=r_svc,x=0.0,speed=0.0,fraction=1.0,halted=False,expanded=True)
+    assert e.coordinator.opposing_moving_train('empty',directed_pieces([r_emp]),route_res=r_emp.resources)=='svc'
+    # Halted service train (speed=0, halted=True) outside empty's route_res -> does not block
+    e.rolling.states['svc']['halted']=True
+    assert e.coordinator.opposing_moving_train('empty',directed_pieces([r_emp]),route_res=r_emp.resources) is None
+
+
+def test_permits_holds_service_train_when_destination_occupant_must_reverse_opposing():
+    """A one-way service train must not pull up behind a train on its destination platform whose pending empty move reverses opposing."""
+    from expanded_coordination import ExpandedCoordinator
+    p=Protection({'main':2000},{},length=100)
+    e=Engine(p,100.0,rolling_parts=set(p.lengths))
+    e.rolling=ExpandedRolling(e,set(p.lengths),{'svc','rev'})
+    e.coordinator=ExpandedCoordinator(
+        e,{'svc','rev'},
+        directions={'main':{1}},
+        traffic_directions={'main':{1}},
+    )
+    p.park('svc','main',200);e.positions['svc']=('main',200)
+    p.park('rev','main',1200);e.positions['rev']=('main',1200)
+    r_rev=Route([seg('main',1200,500)],p,'rev')
+    t_rev=Task('expanded_empty:rev',[[dict(segments=r_rev.segments)]],100.0)
+    e.pending['rev']=(t_rev,0);e.pending_routes['rev']=[[r_rev]]
+    r_svc=Route([seg('main',200,1200)],p,'svc')
+    t_svc=Task('service:1:32',[[dict(segments=r_svc.segments)]],100.0)
+    # rev occupies svc's destination (1200) and reverses opposing -> svc must wait
+    assert e.coordinator.permits('svc',t_svc,[r_svc]) is False
+    assert e.coordinator.last_denial['svc']['reason']=='opposing_approach'

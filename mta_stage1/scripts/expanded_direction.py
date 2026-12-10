@@ -131,11 +131,17 @@ class DirectionProtection:
         tick=self._tick_active
         if not tick:self.cleanup()
         self.last_denial.pop(vehicle,None);e=self.e;p=e.p;limit=route.distance
-        nearby=window(route,x,reach);pieces=None
-        junc_res=junction_window_resources(route,x,reach)
+        scan_reach=min(route.distance,reach+1e-3)
+        nearby=window(route,x,scan_reach);pieces=None
+        junc_res=junction_window_resources(route,x,scan_reach)
         junc_entries=[(ja,r) for ja,jb,jrs in junc_res if ja>=x-1e-7 for r in jrs] if junc_res else ()
         # Every train must respect a counterflow move that has already entered
         # or been authorized to enter. Test the remaining path only.
+        st_v=e.rolling.states.get(vehicle) if getattr(e,'rolling',None) else None
+        v_speed=st_v['speed'] if st_v else 0.
+        _,v_brake=e.kinematics(vehicle)
+        v_stop=x+(v_speed*v_speed/(2*v_brake) if v_brake>0 else 0.)
+        dropped_unentered=[]
         if tick:
             dres=self._tick_dir_res
             if dres:
@@ -155,6 +161,9 @@ class DirectionProtection:
                     if pieces is None:pieces=directed_pieces([SimpleNamespace(segments=slice_segments(route.segments,x,route.distance),length=route.length)])
                     if opposing(pieces,cpieces) and not e.coordinator._physically_blocks(vehicle,claim['vehicle']):
                         boundary=min(overlaps)-1e-5
+                        if not claim['entered'] and v_speed>1e-6 and boundary<v_stop-1e-4:
+                            dropped_unentered.append(claim)
+                            continue
                         if boundary<limit:
                             limit=boundary;self.last_denial[vehicle]=('opposing_direction_reserved',claim['vehicle'])
         else:
@@ -168,8 +177,15 @@ class DirectionProtection:
                 if pieces is None:pieces=directed_pieces([SimpleNamespace(segments=slice_segments(route.segments,x,route.distance),length=route.length)])
                 if opposing(pieces,cpieces) and not e.coordinator._physically_blocks(vehicle,claim['vehicle']):
                     boundary=min(overlaps)-1e-5
+                    if not claim['entered'] and v_speed>1e-6 and boundary<v_stop-1e-4:
+                        dropped_unentered.append(claim)
+                        continue
                     if boundary<limit:
                         limit=boundary;self.last_denial[vehicle]=('opposing_direction_reserved',claim['vehicle'])
+        if dropped_unentered:
+            drop_ids={id(c) for c in dropped_unentered}
+            self.claims=[c for c in self.claims if id(c) not in drop_ids]
+            if tick:self._begin_tick()
         # Also stop clear of an opposing coordinator reservation (such as a
         # train reversing out of a mainline track ahead) during a long leg.
         coord=e.coordinator
@@ -245,11 +261,11 @@ class DirectionProtection:
                         blocked=True;blocker=other;break
             for other in {p.owner[r] for r in section['resources'] & p.owner.keys() if p.owner[r]!=vehicle}:
                 if blocked:break
-                if coord._physically_blocks(vehicle,other):continue
                 state=e.rolling.states.get(other)
                 other_routes=[state['route']] if state else [r for phases in e.pending_routes.get(other,[]) for r in phases]
                 if not other_routes or opposing(section['pieces'],directed_pieces(other_routes)):
                     blocked=True;blocker=other;break
+                if coord._physically_blocks(vehicle,other):continue
                 if section.get('twoway') and any(p.parked(*r.end,vehicle=other) & section['resources'] for r in other_routes) and not coord.ahead_of_claim(vehicle,[route],other,other_routes):
                     blocked=True;blocker=other;break
             if not blocked:
@@ -258,7 +274,7 @@ class DirectionProtection:
                     blocked=True;blocker=moving
             if not blocked:
                 for c in self.claims:
-                    if c['vehicle']!=vehicle and not coord._physically_blocks(vehicle,c['vehicle']):
+                    if c['vehicle']!=vehicle and (c['entered'] or not coord._physically_blocks(vehicle,c['vehicle'])):
                         cres,cpieces=self.active_claim(c)
                         if section['resources'] & cres and opposing(section['pieces'],cpieces):
                             blocked=True;blocker=c['vehicle'];break
