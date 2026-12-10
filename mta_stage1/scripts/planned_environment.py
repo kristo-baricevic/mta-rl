@@ -65,6 +65,14 @@ class PlannedEnvironment:
         self.motion.reset();self.sim=self.motion.sim;self.done=False
         from plan_warmup import warmup
         warmup(self.motion)
+        return self._finish_reset()
+
+    def attach_checkpoint(self,sim,passengers=None,*,begin_scoring=True):
+        self.motion.attach_checkpoint(sim,passengers,begin_scoring=begin_scoring)
+        self.sim=self.motion.sim;self.done=self.motion.done
+        return self._finish_reset()
+
+    def _finish_reset(self):
         bg=getattr(self.sim,'background_vehicles',())
         self.fleet=tuple(sorted(v for v in self.sim.engine.initial_positions if v not in bg))
         self.reward=SharedReward(self.fleet,self.reward_mode)
@@ -77,6 +85,8 @@ class PlannedEnvironment:
         trips=self.motion.observe();by_vehicle={o.vehicle_id:o for o in trips.values()}
         result={};now=self.sim.engine.now;self.omitted_transfer_slots=0;self.neighborhood_omissions={}
         self.public_arrival_estimates={}
+        self._public_transfer_cache={}
+        self._service_stop_candidates={}
         bridge=self.motion.passengers
         if bridge:
             for trip,current in trips.items():
@@ -85,6 +95,13 @@ class PlannedEnvironment:
                 next_arrival=current.time_s+max(0.,current.ready_in_s)+current.remaining_m/max(current.current_speed_limit_m_s,.1)
                 for later in route[next_index:]:
                     self.public_arrival_estimates[trip,later['stop_id']]=next_arrival+max(0.,later['arrival_s']-next_row['arrival_s'])
+                svc=bridge.services.get(trip)
+                key_rank=(current.remaining_m,current.trip_id)
+                for rem in route[next_index-1:]:
+                    sk=(svc,rem['stop_id'])
+                    prev=self._service_stop_candidates.get(sk)
+                    if prev is None or key_rank<(prev.remaining_m,prev.trip_id):
+                        self._service_stop_candidates[sk]=current
         for vehicle in self.fleet:
             o=by_vehicle.get(vehicle)
             if o is None:
@@ -106,13 +123,21 @@ class PlannedEnvironment:
                     (1.,load,remaining,max(0.,self.sim.cutoff-now),float(now>=getattr(self.sim,'end',self.sim.cutoff)),SERVICE_IDS.get(service,0))+own+slots+nearby,boarding_rate=rate)
         return {o.trip_id:o for o in result.values() if o.active} if self.part==1 else result
 
+    def _cached_public_transfers(self,bridge,platform,service,estimates):
+        key=(platform,service)
+        res=self._public_transfer_cache.get(key)
+        if res is None:
+            res=bridge.public_transfers(platform,service,estimates)
+            self._public_transfer_cache[key]=res
+        return res
+
     def passenger_features(self,o,trips):
         bridge=self.motion.passengers
         if bridge is None:return (0.,)*5,(0.,)*192
-        duty=self.motion.duties[o.trip_id];rows=self.sim.times[duty['source_trip_id']]
+        rows=self.motion.trip_stops(o.trip_id)
         index=self.motion.progress.get(o.trip_id,0);stop=rows[index]['stop_id'];service=bridge.services[o.trip_id]
         estimates=self.public_arrival_estimates
-        public=bridge.public_transfers(stop,service,estimates)
+        public=self._cached_public_transfers(bridge,stop,service,estimates)
         # The historical field name "walking" denotes all observed passengers
         # approaching a connection, including those still on the incoming train.
         own=(public['waiting'],public['in_transit'],public['estimated_walk_remaining_s'],max(0,bridge.capacity_for(o.vehicle_id)-bridge.onboard(o.vehicle_id)),
@@ -123,13 +148,8 @@ class PlannedEnvironment:
         for stop in stops[:3]:
             connections=sorted(links[stop]);self.omitted_transfer_slots+=max(0,len(connections)-8)
             for other_service,platform in connections[:8]:
-                p=bridge.public_transfers(platform,other_service,estimates)
-                candidates=[]
-                for trip,t in trips.items():
-                    if bridge.services.get(trip)!=other_service:continue
-                    remaining=bridge.trips[trip][self.motion.progress.get(trip,0):]
-                    if platform in [r['stop_id'] for r in remaining]:candidates.append(t)
-                candidate=min(candidates,key=lambda t:(t.remaining_m,t.trip_id)) if candidates else None
+                p=self._cached_public_transfers(bridge,platform,other_service,estimates)
+                candidate=self._service_stop_candidates.get((other_service,platform))
                 values.extend((p['waiting'],p['in_transit'],p['estimated_walk_remaining_s'],
                     candidate.next_stop_lateness_s if candidate else 0.,
                     bridge.capacity_for(candidate.vehicle_id)-bridge.onboard(candidate.vehicle_id) if candidate else 0.,

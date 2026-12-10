@@ -93,7 +93,7 @@ def enrich(env,base):
             e.p.can_acquire(vehicle,set().union(*(r.resources for r in alternative)))
             for alternative in e.pending_routes[vehicle])
         if all(e.disruptions.route_blocked(alternative,announced_only=True) for alternative in e.pending_routes[vehicle]):cap=0.
-    duty=env.duties[base.trip_id];rows=env.sim.times[duty['source_trip_id']]
+    duty=env.duties[base.trip_id];rows=env.trip_stops(base.trip_id)
     leg=int(task.label.rsplit(':',1)[1]);epoch=duty['service_epoch_utc_s']
     departure=epoch+rows[leg].get('departure_s',rows[leg]['arrival_s'])
     target=task.target if task.target is not None else epoch+rows[leg+1]['arrival_s']

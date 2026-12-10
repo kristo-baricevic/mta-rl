@@ -106,6 +106,18 @@ class ListJourneyStream:
         idx = bisect_left(self._times, time_s)
         return self.total_passengers - self._cum[idx]
 
+    def cap_end(self, end_s):
+        end_s = float(end_s)
+        idx = bisect_left(self._times, end_s)
+        if idx < len(self._items):
+            removed = self.total_passengers - self._cum[idx]
+            self._items = self._items[:idx]
+            self._times = self._times[:idx]
+            self._cum = self._cum[:idx + 1]
+            self.total_passengers = self._cum[-1]
+            return removed
+        return 0
+
 
 class ParquetJourneyStream:
     """Low-memory chronological streamer over sorted hourly Parquet partitions."""
@@ -228,6 +240,38 @@ class ParquetJourneyStream:
                 cts = t['count'].to_pylist()
                 total += sum(c for a, c in zip(arr, cts) if cutoff <= a < self._end_s)
         return total
+
+    def cap_end(self, end_s):
+        """Restrict future arrivals and totals to [start_s, min(end_s, current_end_s))."""
+        new_end = min(self._end_s, float(end_s))
+        if new_end >= self._end_s:
+            return 0
+        old_total = self.total_passengers
+        self._end_s = new_end
+        if self._buf_pos < len(self._buf):
+            self._buf = self._buf[:self._buf_pos] + [row for row in self._buf[self._buf_pos:] if row[2] < new_end]
+        kept = []
+        new_total = 0
+        for part in self._partitions:
+            if part['min_arrival_s'] >= new_end:
+                continue
+            if part['max_arrival_s'] < new_end:
+                cnt = part['passengers']
+            else:
+                t = pq.read_table(part['path'], columns=['arrival_s', 'count'])
+                arr = t['arrival_s'].to_pylist()
+                cts = t['count'].to_pylist()
+                cnt = sum(c for a, c in zip(arr, cts) if self._start_s <= a < new_end)
+            if cnt > 0:
+                kept.append(dict(part, passengers=cnt))
+                new_total += cnt
+        self._partitions = kept
+        self._part_idx = min(self._part_idx, len(self._partitions))
+        self.total_passengers = new_total
+        if self._buf_pos >= len(self._buf):
+            self._buf = []
+            self._fill()
+        return old_total - new_total
 
 
 def build_sorted_stream(demand_dir, output_dir):

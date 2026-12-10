@@ -57,10 +57,47 @@ class TimedRLEnvironment:
             self.sim.engine.service_motion=ServiceMotion(self.sim.engine)
         self.sim.initialize();self.done=False;self.stop_cursor=0;self.progress={};self.finished=set();self.reward_events=[]
         self.trajectory_cursor=0;self.trajectories={}
-        self.duties={d['instance_id']:d for rows in self.sim.duties.values() for d in rows}
+        self._load_schedule()
         self.departures={};self.arrivals={};self.move_cursor=0;self.punctuality_penalty=0.
         if self.passengers:self.passengers.advance(self.sim.engine.now,before_decision=True)
         return self.observe()
+
+    def attach_checkpoint(self,sim,passengers=None,*,begin_scoring=True):
+        """Attach to an already-initialized, warmed-up (sim, passengers) checkpoint."""
+        self.sim=sim;self.passengers=passengers
+        if self.passengers is not None:self.sim.passenger_bridge=self.passengers
+        if self.service_only:self.sim.engine.serializable_programs=True
+        if self.extended and self.sim.engine.service_motion is None:
+            from terminal_control import ServiceMotion
+            self.sim.engine.service_motion=ServiceMotion(self.sim.engine)
+        self.done=self.sim.engine.now>=self.sim.cutoff
+        self.progress={};self.reward_events=[]
+        self._load_schedule()
+        for row in self.sim.stops:
+            trip=row['instance_id'];index=self.progress.get(trip,0)
+            if row['stop_id']!=self.expected(trip)[index]['stop_id']:raise AssertionError('Checkpoint stop order differs')
+            self.progress[trip]=index+1
+        self.stop_cursor=len(self.sim.stops)
+        self.finished={trip for trip,r in self.sim.records.items() if r['arrival_s'] is not None}
+        self.trajectory_cursor=0;self.trajectories={}
+        self.departures={};self.arrivals={};self.move_cursor=len(self.sim.engine.moves);self.punctuality_penalty=0.
+        if self.passengers is not None:
+            if begin_scoring:self.passengers.begin_scoring(self.sim.engine.now)
+            self.passengers.advance(self.sim.engine.now,before_decision=True)
+        return self.observe()
+
+    def _load_schedule(self):
+        if hasattr(self.sim,'passenger_schedule'):
+            duties,trips,_=self.sim.passenger_schedule()
+            self.duties=duties;self._trip_stops=trips
+        else:
+            self.duties={d['instance_id']:d for rows in self.sim.duties.values() for d in rows}
+            self._trip_stops=None
+
+    def trip_stops(self,trip):
+        if getattr(self,'_trip_stops',None) is not None:
+            return self._trip_stops[trip]
+        return self.sim.times[self.duties[trip]['source_trip_id']]
 
     def __getstate__(self):
         state=dict(vars(self));state['factory']=None;state['passenger_factory']=None
@@ -68,7 +105,7 @@ class TimedRLEnvironment:
         return state
 
     def expected(self,trip):
-        return self.sim.times[self.duties[trip]['source_trip_id']][1:]
+        return self.trip_stops(trip)[1:]
 
     def observe(self):
         if self.sim is None:raise RuntimeError('Reset first.')
@@ -159,9 +196,14 @@ class TimedRLEnvironment:
                     if not s['task'].label.startswith('service:'):continue
                     trip=s['task'].label[8:].rsplit(':',1)[0]
                     if trip in actions:
-                        s['cap']=s['route'].segments[0]['speed_cap_m_s']*SPEEDS[actions[trip]]
-                        s['dynamic_cap']=True
-            e.advance_once(self.passengers.next_time(end) if self.passengers else end)
+                        if s.get('expanded'):
+                            s['fraction']=SPEEDS[actions[trip]]
+                        else:
+                            s['cap']=s['route'].segments[0]['speed_cap_m_s']*SPEEDS[actions[trip]]
+                            s['dynamic_cap']=True
+            is_journey=self.passengers is not None and hasattr(self.passengers,'request')
+            target=end if (not self.passengers or is_journey) else self.passengers.next_time(end)
+            e.advance_once(target)
             if self.passengers:self.passengers.advance(e.now,before_decision=e.now>=end)
         rewards={trip:0. for trip in before};terminated={trip:False for trip in before}
         for row in self.sim.stops[self.stop_cursor:]:
@@ -182,7 +224,7 @@ class TimedRLEnvironment:
                     self.departures[trip,int(leg)]=move['motion_start_s']
             self.move_cursor=len(e.moves)
             for trip in before:
-                duty=self.duties[trip];rows=self.sim.times[duty['source_trip_id']];epoch=duty['service_epoch_utc_s']
+                duty=self.duties[trip];rows=self.trip_stops(trip);epoch=duty['service_epoch_utc_s']
                 penalty=0.
                 for index,(a,b) in enumerate(zip(rows,rows[1:])):
                     penalty+=overdue_seconds(start,e.now,epoch+a.get('departure_s',a['arrival_s']),self.departures.get((trip,index)))

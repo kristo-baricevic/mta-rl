@@ -41,6 +41,49 @@ def make_environment(spec,episode=0):
         if spec.get('observation_version')!='plan_v1':raise ValueError('L–G training requires plan_v1')
         factory=lambda:LGSimulation(spec['hours'])
         passenger_builder=passenger_factory(spec['passengers'])
+    elif spec['kind']=='expanded':
+        import pickle
+        from pathlib import Path
+        from planned_environment import PlannedEnvironment
+        if spec.get('observation_version')!='plan_v1':raise ValueError('Expanded training requires plan_v1')
+        if 'checkpoint' in spec:
+            with Path(spec['checkpoint']).open('rb') as f:
+                data=pickle.load(f)
+            sim=data['sim'];passengers=data.get('passengers')
+            if 'horizon_s' in spec:
+                sim.cutoff=sim.engine.now+float(spec['horizon_s'])
+                if 'end_offset_s' in spec:
+                    sim.end=sim.engine.now+float(spec['end_offset_s'])
+                else:
+                    sim.end=min(getattr(sim,'end',sim.cutoff),sim.cutoff)
+                if passengers is not None and getattr(passengers,'arrival_stream',None) is not None and hasattr(passengers.arrival_stream,'cap_end'):
+                    removed=passengers.arrival_stream.cap_end(sim.end)
+                    if removed:
+                        passengers.state_counts['not_started']-=removed
+                        passengers.scored_counts['not_started']=max(0,passengers.scored_counts['not_started']-removed)
+            env=PlannedEnvironment(None,reward_mode=spec.get('reward_mode','stop'),part=spec.get('part',2))
+            env.attach_checkpoint(sim,passengers,begin_scoring=spec.get('begin_scoring',True))
+        else:
+            from expanded_baseline import ExpandedBaseline
+            from expanded_passengers import expanded_passenger_factory
+            p_args=spec['paths']
+            factory=lambda:ExpandedBaseline(Path(p_args['fleet']),Path(p_args['paths']),Path(p_args['timings']),
+                Path(p_args['departures']),Path(p_args['storage']),spec.get('diagnostic_seconds'),
+                arrivals=Path(p_args['arrivals']) if p_args.get('arrivals') else None,
+                background=Path(p_args['background']) if p_args.get('background') else None)
+            passenger_builder=expanded_passenger_factory(Path(p_args['passengers'])) if p_args.get('passengers') else None
+            env=PlannedEnvironment(factory,passenger_factory=passenger_builder,reward_mode=spec.get('reward_mode','stop'),
+                part=spec.get('part',2))
+            env.reset()
+        if spec.get('random_disruptions'):
+            from random_disruptions import Disruptions,entry_events
+            cfg=spec['random_disruptions'];seed=spec.get('seed',7)+episode
+            incident_end=min(getattr(env.sim,'end',env.sim.cutoff),env.sim.cutoff)
+            gates=entry_events([(env.sim.engine.now,incident_end,cfg['events_per_hour'])],cfg['part'],cfg['repair_mean_s'],seed,
+                announcement_delay_s=cfg.get('announcement_delay_s',0)) if cfg.get('part') else ()
+            Disruptions(env.sim.engine,gates,seed=seed,cars=cfg.get('cars',8),
+                mean_car_miles=cfg.get('mean_car_miles'),repair_mean_s=cfg['repair_mean_s'],incidents_until=incident_end)
+        return env
     else:raise ValueError('Unknown environment kind')
     if spec.get('observation_version')=='plan_v1':
         from planned_environment import PlannedEnvironment
