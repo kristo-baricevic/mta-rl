@@ -106,3 +106,34 @@ def test_list_journey_stream_cap_end_preserves_conservation():
     assert stream.total_passengers == 25
     assert stream.count_from(0.0) == 25
     assert pax.summary()['requested_passengers'] == 25
+
+
+def test_begin_scoring_resets_archived_scored_completed_count():
+    """Mid-day begin_scoring() with compact_completed=True must pass audit_counts()."""
+    leg = Leg(service='A', origin='S0', destination='S1', intended_trip='T1')
+    journeys = [
+        Journey('J1', 10, 0.0, (leg,)),
+        Journey('J2', 15, 50.0, (leg,)),
+    ]
+    stream = ListJourneyStream(journeys)
+    sim = MiniExpandedSim(cutoff=200.0)
+    pax = JourneyPassengers(
+        (),
+        {'T1': 'A'},
+        capacity={'V1': 100},
+        boarding_rate={'V1': 10.0},
+        alighting_rate={'V1': 10.0},
+        arrival_stream=stream,
+        compact_completed=True,
+    )
+    pax.bind(sim)
+    sim.initialize()
+    # Simulate an already-archived passenger before mid-day begin_scoring
+    pax._archived_completed_count = 10
+    pax._archived_scored_completed_count = 10
+    pax.state_counts['completed'] = 10
+    pax.scored_counts['completed'] = 10
+    pax.begin_scoring(0.0)
+    assert pax._archived_scored_completed_count == 0
+    pax.audit_counts()
+

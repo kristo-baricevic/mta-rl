@@ -527,6 +527,7 @@ class JourneyPassengers:
         else:
             self.scored_roots=None
         self.scored_counts=Counter()
+        self._archived_scored_completed_count=0
         for p in self.portions.values():
             if self._is_scored_portion(p):self.scored_counts[p.state]+=p.count
         if self.arrival_stream is not None:

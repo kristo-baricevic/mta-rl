@@ -22,7 +22,10 @@ def worker(connection,index,spec,seed,snapshot=None):
         policy=Learner(Config(**spec['learner_config']) if 'learner_config' in spec else
                        Config(seed=seed,observation_version=spec.get('observation_version','punctuality_v3')))
         episode=0;buffer=deque();journal=[];simulated=0.
-        planned=spec.get('planned_training',False);ticks=0;model_version=None;refresh_tick=-1000
+        planned=spec.get('planned_training',False)
+        refresh_interval=int(spec.get('refresh_ticks',1000))
+        if refresh_interval<1:raise ValueError('Positive refresh_ticks required')
+        ticks=0;model_version=None;refresh_tick=-refresh_interval
         priority_returns=ThreeStep(policy.config.gamma,observation_version=policy.config.observation_version)
         if snapshot:episode=snapshot['episode']
         env=pickle.loads(snapshot['simulation']) if snapshot and snapshot.get('simulation') is not None else make_environment(spec,episode)
@@ -49,14 +52,14 @@ def worker(connection,index,spec,seed,snapshot=None):
                     simulation=pickle.dumps(env,protocol=pickle.HIGHEST_PROTOCOL) if getattr(env.sim.engine,'serializable_programs',False) else None))
                 continue
             if command['kind']!='collect':raise ValueError('Unknown worker command')
-            if not planned or ticks-refresh_tick>=1000:
+            if not planned or ticks-refresh_tick>=refresh_interval:
                 policy.online.load_state_dict({k:torch.from_numpy(v) for k,v in command['weights'].items()})
                 if planned:policy.target.load_state_dict({k:torch.from_numpy(v) for k,v in command['target_weights'].items()})
                 model_version=command['version'];refresh_tick=ticks
             while len(buffer)<command['quota']:
                 if env.done:
                     episode+=1;env=make_environment(spec,episode);journal=[]
-                if planned and ticks-refresh_tick>=1000:
+                if planned and ticks-refresh_tick>=refresh_interval:
                     policy.online.load_state_dict({k:torch.from_numpy(v) for k,v in command['weights'].items()})
                     policy.target.load_state_dict({k:torch.from_numpy(v) for k,v in command['target_weights'].items()})
                     model_version=command['version'];refresh_tick=ticks
