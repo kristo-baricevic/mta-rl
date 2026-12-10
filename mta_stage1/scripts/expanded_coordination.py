@@ -64,6 +64,7 @@ class ExpandedCoordinator:
             elif other not in bucket:bucket.append(other)
 
     def begin_advance_tick(self):
+        self._tick_active=False
         self.cleanup()
         self.direction_protection.cleanup()
         self._tick_active=True
@@ -71,13 +72,31 @@ class ExpandedCoordinator:
         self._tick_coord_sets={}
         for other,(_,routes,_) in self.claims.items():
             self._tick_index_coord_claim(other,routes)
+        self._tick_rolling_by_part=self._build_rolling_by_part()
         self.direction_protection._begin_tick()
 
     def end_advance_tick(self):
         self._tick_active=False
         self._tick_coord_res={}
         self._tick_coord_sets={}
+        self._tick_rolling_by_part=None
         self.direction_protection._end_tick()
+
+    def _build_rolling_by_part(self):
+        rolling=getattr(self.e,'rolling',None)
+        if not rolling:return {}
+        by_part={}
+        for other,state in rolling.states.items():
+            route=state['route']
+            parts=getattr(route,'_parts_set',None)
+            if parts is None:
+                parts=frozenset(s['part_id'] for s in route.segments)
+                route._parts_set=parts
+            for pt in parts:
+                bucket=by_part.get(pt)
+                if bucket is None:by_part[pt]=[other]
+                else:bucket.append(other)
+        return by_part
 
     def __getattr__(self,name):
         legacy=self.__dict__.get('legacy')
@@ -340,7 +359,32 @@ class ExpandedCoordinator:
         # physically ahead clear before the following train reverses.
         return any(current.spans[r][0]>progress+1e-5 for r in body & current.spans.keys())
 
+    def begin_dispatch_tick(self):
+        self._tick_active=False
+        self.cleanup()
+        self.direction_protection.cleanup()
+        self._dispatch_active=True
+        self._tick_rolling_by_part=self._build_rolling_by_part()
+
+    def note_dispatch_start(self,v,route):
+        by_part=self.__dict__.get('_tick_rolling_by_part')
+        if by_part is not None and route is not None:
+            parts=getattr(route,'_parts_set',None)
+            if parts is None:
+                parts=frozenset(s['part_id'] for s in route.segments)
+                route._parts_set=parts
+            for pt in parts:
+                bucket=by_part.get(pt)
+                if bucket is None:by_part[pt]=[v]
+                elif v not in bucket:bucket.append(v)
+
+    def end_dispatch_tick(self):
+        self._dispatch_active=False
+        self._tick_rolling_by_part=None
+
     def cleanup(self):
+        if self._tick_active or self.__dict__.get('_dispatch_active'):
+            return
         for v,(task,_,_) in list(self.admission_queue.items()):
             current=self.e.pending.get(v,(None,))[0] or self.e.rolling.states.get(v,{}).get('task')
             if current is not task:self.admission_queue.pop(v)
@@ -434,12 +478,35 @@ class ExpandedCoordinator:
     def opposing_moving_train(self,vehicle,pieces,route_res=None,routes=None):
         """Return an active moving train whose authorized remaining path opposes pieces."""
         rolling=getattr(self.e,'rolling',None)
-        if not rolling:
+        if not rolling or not pieces:
             return None
-        for other,state in sorted(rolling.states.items()):
-            if other==vehicle or self._physically_blocks(vehicle,other):
+        want_parts={p[0] for p in pieces}
+        by_part=self.__dict__.get('_tick_rolling_by_part') if (self._tick_active or self.__dict__.get('_dispatch_active')) else None
+        states=rolling.states
+        if by_part is not None:
+            candidates=set()
+            for pt in want_parts:
+                bucket=by_part.get(pt)
+                if bucket:candidates.update(bucket)
+            if not candidates:
+                return None
+            iter_items=((other,states[other]) for other in sorted(candidates) if other in states)
+        else:
+            iter_items=sorted(states.items())
+        for other,state in iter_items:
+            if other==vehicle:
                 continue
-            route=state['route'];task=state['task']
+            route=state['route']
+            if by_part is None:
+                parts=getattr(route,'_parts_set',None)
+                if parts is None:
+                    parts=frozenset(s['part_id'] for s in route.segments)
+                    route._parts_set=parts
+                if not (want_parts & parts):
+                    continue
+            if self._physically_blocks(vehicle,other):
+                continue
+            task=state['task']
             if routes and self.e.positions.get(vehicle,(None,))[0]==self.e.positions.get(other,(None,))[0] and self.ahead_of_claim(vehicle,[routes[0]],other,[route]):
                 continue
             if self.is_oneway_mainline(other,task,route):

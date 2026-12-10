@@ -89,7 +89,16 @@ class Protection:
     def parked(self,part,centre,vehicle=None):
         h=self.length_for(vehicle)/2
         assert centre-h>=-1e-6 and centre+h<=self.lengths[part]+1e-6,(part,centre)
-        return self.interval_resources(part,centre-h,centre+h)
+        cache=self.__dict__.get('_parked_cache')
+        if cache is None or self._indexed_groups is not self.groups:
+            cache={};self._parked_cache=cache
+        key=(part,centre,h)
+        res=cache.get(key)
+        if res is None:
+            res=frozenset(self.interval_resources(part,centre-h,centre+h))
+            if len(cache)<65536:
+                cache[key]=res
+        return res
     def can_acquire(self,vehicle,resources):
         owner=self.owner
         for r in resources:
@@ -294,6 +303,14 @@ class Engine:
         if self.boundary_manager is not None:
             self.boundary_manager.try_admit()
         order=sorted(self.pending,key=lambda v:(self.pending[v][1],v<=self.cursor,v))
+        coord=self.coordinator
+        has_dtick=coord is not None and hasattr(coord,'begin_dispatch_tick')
+        if has_dtick:coord.begin_dispatch_tick()
+        try:
+            self._dispatch_loop(order,speed_requests,service_actions,coord if has_dtick else None)
+        finally:
+            if has_dtick:coord.end_dispatch_tick()
+    def _dispatch_loop(self,order,speed_requests,service_actions,dtick_coord):
         for v in order:
             task,age=self.pending[v]
             if getattr(self,'controlled_stops',None) and self.controlled_stops.blocked(v):continue
@@ -328,6 +345,7 @@ class Engine:
                         self.rolling.start(v,task,age,routes[0],speed_fraction=speed_requests[v][choice],**kwargs)
                     else:self.rolling.start(v,task,age,routes[0],**kwargs)
                     del self.pending[v];self.cursor=v
+                    if dtick_coord is not None:dtick_coord.note_dispatch_start(v,routes[0])
                     break
                 needed=set().union(*(r.resources for r in routes))
                 if not self.p.can_acquire(v,needed):continue
