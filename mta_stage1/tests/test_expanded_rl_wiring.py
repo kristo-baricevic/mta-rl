@@ -37,12 +37,17 @@ class MiniExpandedSim:
     def initialize(self):
         def program():
             self.records['T1'] = dict(vehicle_id='V1', arrival_s=None)
+            bridge = getattr(self, 'passenger_bridge', None)
+            if bridge:
+                bridge.stop('T1', 'S0', self.engine.now, 5.0)
             yield Task(
                 'service:T1:0',
                 [[dict(segments=[dict(part_id='track', from_m=500.0, to_m=2500.0, length_m=2000.0, speed_cap_m_s=20.0)])]],
-                0.0,
+                5.0 if bridge else 0.0,
             )
             self.stops.append(dict(instance_id='T1', stop_id='S1', arrival_s=self.engine.now))
+            if bridge:
+                bridge.arrive('T1', 'S1', self.engine.now)
             self.records['T1']['arrival_s'] = self.engine.now
 
         self.engine.add('V1', program(), 'track', 500.0)
@@ -136,4 +141,39 @@ def test_begin_scoring_resets_archived_scored_completed_count():
     pax.begin_scoring(0.0)
     assert pax._archived_scored_completed_count == 0
     pax.audit_counts()
+
+
+def test_local_stop_and_local_transfer_rewards_assign_per_vehicle_credit():
+    """local_stop credits only the train completing a stop; local_transfer subtracts own onboard time."""
+    leg = Leg(service='A', origin='S0', destination='S1', intended_trip='T1')
+    pax_factory = lambda sim: JourneyPassengers(
+        (Journey('J1', 60, 0.0, (leg,)),),
+        {'T1': 'A'},
+        capacity={'V1': 200},
+        boarding_rate={'V1': 60.0},
+        alighting_rate={'V1': 60.0},
+    )
+    env_stop = PlannedEnvironment(lambda: MiniExpandedSim(200.0), passenger_factory=pax_factory, reward_mode='local_stop', part=2)
+    env_tr = PlannedEnvironment(lambda: MiniExpandedSim(200.0), passenger_factory=pax_factory, reward_mode='local_transfer', part=2)
+    obs_stop = env_stop.reset()
+    obs_tr = env_tr.reset()
+
+    from planned_controllers import depart_when_allowed
+    r_stop = 0.0
+    r_tr = 0.0
+    while not env_stop.done:
+        res = env_stop.step(depart_when_allowed(obs_stop))
+        r_stop += res.rewards['V1']
+        obs_stop = res.observations
+    while not env_tr.done:
+        res = env_tr.step(depart_when_allowed(obs_tr))
+        r_tr += res.rewards['V1']
+        obs_tr = res.observations
+
+    # Train V1 completed exactly 1 stop -> local_stop reward == 1.0 (not divided by N)
+    assert r_stop == 1.0
+    # local_transfer is 1.0 minus 0.1 * onboard_passenger_minutes (> 0 riders onboard)
+    assert r_tr < 1.0
+    assert env_tr.motion.passengers.vehicle_person_seconds['V1'] > 0.0
+
 

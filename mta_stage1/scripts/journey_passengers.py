@@ -58,6 +58,7 @@ class JourneyPassengers:
             if not isinstance(key,tuple) or len(key)!=2 or any(not isinstance(k,str) or not k for k in key):raise ValueError('Service/platform rate key required')
             if type(value) not in (int,float) or not math.isfinite(value) or not 0<value<=1:raise ValueError('Invalid open-car rate factor')
         self.now=0.;self.person_seconds=0.;self.successes=0;self.events=[];self.sequence=0
+        self.vehicle_successes=Counter();self.vehicle_person_seconds=defaultdict(float)
         self.open={};self.departed=set();self.loads=Counter();self.timeline=[]
         self.active_open=set();self.open_by_stop=defaultdict(set)
         self.vehicle_loads=Counter();self.vehicle_alighting_until={};self.calls={}
@@ -331,7 +332,9 @@ class JourneyPassengers:
             trip,pid=args;p=self.portions[pid];s=self.open[trip]
             if s['busy']!=pid:raise RuntimeError('Invalid boarding completion')
             self._index(p,-1);p.state='onboard';s['busy']=None;self.boarding_until.pop(trip,None);self._index(p,1)
-            if p.leg>0 and self.groups[p.root].legs[p.leg].intended_trip==trip and self._is_scored_portion(p):self.successes+=p.count
+            if p.leg>0 and self.groups[p.root].legs[p.leg].intended_trip==trip and self._is_scored_portion(p):
+                self.successes+=p.count
+                self.vehicle_successes[self.duties[trip]['vehicle_id']]+=p.count
             self._notify(trip=trip)
         elif kind=='alight':
             trip,stop=args;end=self.now
@@ -380,8 +383,14 @@ class JourneyPassengers:
 
     def _advance(self,time):
         if time<self.now-1e-7:raise ValueError('Passenger clock reversed')
-        count=sum(n for state,n in self.scored_counts.items() if state not in ('not_started','completed'))
-        self.person_seconds+=count*(time-self.now);self.now=time
+        dt=time-self.now
+        if dt>0:
+            count=sum(n for state,n in self.scored_counts.items() if state not in ('not_started','completed'))
+            self.person_seconds+=count*dt
+            vps=self.vehicle_person_seconds
+            for v,n in self.vehicle_loads.items():
+                if n:vps[v]+=n*dt
+        self.now=time
 
     def advance(self,time,before_decision=False):
         while True:
@@ -537,6 +546,7 @@ class JourneyPassengers:
             )
             self.scored_counts['not_started']+=scored_total-self._stream_scored_loaded_count
         self.person_seconds=0.;self.successes=0
+        self.vehicle_successes=Counter();self.vehicle_person_seconds=defaultdict(float)
 
     def snapshot(self):
         return dict(now=self.now,person_seconds=self.person_seconds,successes=self.successes,

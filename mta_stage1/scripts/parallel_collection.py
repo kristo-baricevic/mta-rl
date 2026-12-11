@@ -23,6 +23,7 @@ def worker(connection,index,spec,seed,snapshot=None):
                        Config(seed=seed,observation_version=spec.get('observation_version','punctuality_v3')))
         episode=0;buffer=deque();journal=[];simulated=0.
         planned=spec.get('planned_training',False)
+        active_only=bool(spec.get('active_only_transitions',False))
         refresh_interval=int(spec.get('refresh_ticks',1000))
         if refresh_interval<1:raise ValueError('Positive refresh_ticks required')
         ticks=0;model_version=None;refresh_tick=-refresh_interval
@@ -67,9 +68,12 @@ def worker(connection,index,spec,seed,snapshot=None):
                 if not getattr(env.sim.engine,'serializable_programs',False):journal.append(actions)
                 simulated+=step.elapsed_s;ticks+=1
                 for trip,o in before.items():
+                    if active_only and not getattr(o,'active',True):continue
+                    next_o=step.observations.get(trip)
+                    ended_local=active_only and next_o is not None and not getattr(next_o,'active',True)
                     row=dict(trip_id=f'{index}/{episode}/{trip}',observation=o,action=actions[trip],
-                        reward=step.rewards[trip],next_observation=step.observations.get(trip),
-                        terminated=step.terminated[trip],truncated=step.truncated[trip],elapsed_s=step.elapsed_s,
+                        reward=step.rewards[trip],next_observation=None if ended_local else next_o,
+                        terminated=step.terminated[trip] or ended_local,truncated=step.truncated[trip],elapsed_s=step.elapsed_s,
                         policy_version=model_version)
                     if planned:
                         examples=priority_returns.add(row);priorities=[]

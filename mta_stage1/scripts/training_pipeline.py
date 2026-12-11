@@ -48,7 +48,7 @@ def validate_manifest(manifest):
 def run_training(manifest,output_dir,*,reward_mode):
     """Same scenarios, architecture, allowance and collector for either reward."""
     validate_manifest(manifest)
-    if reward_mode not in ('stop','transfer'):raise ValueError('Unknown comparison reward')
+    if reward_mode not in ('stop','transfer','local_stop','local_transfer'):raise ValueError('Unknown comparison reward')
     out=Path(output_dir);out.mkdir(parents=True,exist_ok=False)
     encoded=json.dumps(manifest,sort_keys=True,allow_nan=False).encode();identity=hashlib.sha256(encoded).hexdigest()
     config=Config.planned(manifest['seed']);learner=Learner(config)

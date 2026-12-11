@@ -36,7 +36,7 @@ class SharedReward:
     def __init__(self,fleet,mode='transfer',eta=1.,passenger_minute_cost=.1,unfinished_cost=1.):
         self.fleet=tuple(sorted(fleet));self.mode=mode;self.ended=False
         if not self.fleet or len(set(self.fleet))!=len(self.fleet):raise ValueError('Fixed nonempty fleet required')
-        if mode not in ('transfer','stop'):raise ValueError('Unknown reward mode')
+        if mode not in ('transfer','stop','local_stop','local_transfer'):raise ValueError('Unknown reward mode')
         self.eta=eta;self.time_cost=passenger_minute_cost;self.unfinished_cost=unfinished_cost;self.history=[]
 
     def interval(self,stops,connections,person_seconds,unfinished,terminal):
@@ -77,6 +77,10 @@ class PlannedEnvironment:
         self.fleet=tuple(sorted(v for v in self.sim.engine.initial_positions if v not in bg))
         self.reward=SharedReward(self.fleet,self.reward_mode)
         self.holding={};self._passenger_totals=(0,0.)
+        self._veh_successes={};self._veh_person_seconds={}
+        if self.motion.passengers is not None:
+            self._veh_successes=dict(getattr(self.motion.passengers,'vehicle_successes',{}))
+            self._veh_person_seconds=dict(getattr(self.motion.passengers,'vehicle_person_seconds',{}))
         self.omitted_transfer_slots=0
         return self.observe()
 
@@ -177,6 +181,27 @@ class PlannedEnvironment:
         if self.part==1:
             return RLStep({} if self.done else self.observe(),{t:step.rewards[t] for t in before},
                 {t:self.done or step.terminated[t] for t in before},{t:False for t in before},step.elapsed_s,self.done)
+        if self.reward_mode in ('local_stop','local_transfer'):
+            stops_by_v={}
+            for ev in self.motion.reward_events[cursor:]:
+                vid=self.motion.duties[ev['trip_id']]['vehicle_id']
+                stops_by_v[vid]=stops_by_v.get(vid,0.)+ev['reward']
+            if self.reward_mode=='local_stop' or self.motion.passengers is None:
+                rewards={v:stops_by_v.get(v,0.) for v in self.fleet}
+            else:
+                pax=self.motion.passengers
+                cur_succ=pax.vehicle_successes
+                cur_psec=pax.vehicle_person_seconds
+                eta=self.reward.eta;tcost=self.reward.time_cost
+                rewards={}
+                for v in self.fleet:
+                    ds=cur_succ.get(v,0)-self._veh_successes.get(v,0)
+                    dp=cur_psec.get(v,0.)-self._veh_person_seconds.get(v,0.)
+                    rewards[v]=stops_by_v.get(v,0.)+eta*ds-tcost*(dp/60.)
+                self._veh_successes=dict(cur_succ)
+                self._veh_person_seconds=dict(cur_psec)
+            return RLStep({} if self.done else self.observe(),rewards,{v:self.done for v in self.fleet},
+                          {v:False for v in self.fleet},step.elapsed_s,self.done)
         connections=seconds=unfinished=0
         if self.motion.passengers:
             stats=self.motion.passengers.summary()
